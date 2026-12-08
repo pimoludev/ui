@@ -1,0 +1,86 @@
+export const metadata = {
+  "slug": "0.1.0-beta.13",
+  "title": "0.1.0-beta.13",
+  "status": "Preview",
+  "date": "2026-12-08",
+  "tag": "v0.1.0-beta.13",
+  "summary": "Accessible presets, cached avatars, native file forms and GitHub starters.",
+  "notice": "This preview records the verified source state. All five packages are published on npm at 0.1.0-beta.13 with the latest and beta tags. Pimolu UI remains a beta release. The human design and assistive-technology reviews stay open."
+};
+
+<ReleaseSection id="highlights" label="At a glance" title="What matters in beta.13">
+
+- **Every preset meets WCAG AA for standard text and functional control borders.** The luxury and adaptive control borders, the monochrome muted text, and the cartoon, neo-brutalism, adaptive and glass soft foregrounds were corrected. Glass control borders remain a documented translucent exception.
+- **A text-safe primary accent.** `--pimolu-primary-text` (also exposed as `--pimolu-link`) styles text and icons; `--pimolu-primary` remains the solid fill. Thirty-one component stylesheets use the new accent role.
+- **Cached avatars appear after hydration.** Avatar reads the actual image element when it is already complete, instead of waiting for a load event that may never fire.
+- **FileUpload and Dropzone submit with native forms.** The new `name` and `form` props mirror the controlled file list into a hidden native input, so a native form or Next.js Server Action receives the uploads.
+- **Starters are on the site.** Quick Start and the homepage link the Next.js, React + Vite and Dashboard starters on GitHub.
+
+</ReleaseSection>
+
+<ReleaseSection id="packages" label="npm beta" title="Published packages">
+
+- Five library packages share the 0.1.0-beta.13 version: design-tokens, themes, core, react and web-styles.
+- All five are published on npm. The latest and beta dist-tags point to 0.1.0-beta.13.
+- Install the React surface with npm install @pimolu/react@beta @pimolu/web-styles@beta.
+- The tag v0.1.0-beta.13 marks the source state.
+
+```bash
+npm install @pimolu/react@beta @pimolu/web-styles@beta
+```
+
+</ReleaseSection>
+
+<ReleaseSection id="added" label="Added" title="Additive tokens, form support and starters">
+
+- `--pimolu-primary-text`, `--pimolu-link` and `--pimolu-link-hover` expose the text-safe primary accent. `--pimolu-primary` remains the solid fill, so existing solid buttons and primary surfaces keep their behavior.
+- `FileUpload` and `Dropzone` accept `name` and `form`. A hidden native input mirrors the controlled list through `DataTransfer`; without `name`, both components remain controlled widgets and `onFilesChange` stays the source of truth.
+- The Quick Start adds a Start from a starter section for the Next.js, React + Vite and Dashboard GitHub starters. The homepage links the same three starting points.
+
+</ReleaseSection>
+
+<ReleaseSection id="changed" label="Changed" title="Accessibility, documentation and release hygiene">
+
+- Non-Default preset control borders and text foregrounds meet WCAG AA contrast. The theme contrast matrix covers text, focus and functional control borders for every preset and both modes.
+- The Button reference now explains that icon-only actions pass their visible icon through `startIcon` or `endIcon` and keep an `aria-label`; `children` are visually hidden in icon-only mode. The runtime API is unchanged.
+- Public guides and component references no longer contain the internal beta, workspace and palette-history notes. Release history remains in the release pages.
+- The five packages include their MIT LICENSE, clean `dist` before packing, exclude `vitest.config` declarations, and `release:pack-check` checks the licence and rejects the config declarations from the tarball.
+- `packages/themes` prepack rebuilds design-tokens first because design-tokens writes `themes/dist/themes.json` and `styles.css`. Pack-check validates required files after prepack.
+- READMEs, catalog status overrides, documentation sources, playground pages and website tests reflect the new counts, examples and references.
+
+</ReleaseSection>
+
+<ReleaseSection id="fixed" label="Fixed" title="Cached images and verification">
+
+- Avatar reveals an image that finished loading before hydration, matching Image's cached-image handling. Tests cover a cached image and a completed broken image.
+- The TiltedCarousel CSS variables have static defaults, so the theme audit reports no undefined-variable warnings. Inline component values still win.
+- `pack-check` verifies the required files in the packed tarball after prepack instead of reading a local `dist` that prepack may have just rebuilt.
+
+</ReleaseSection>
+
+<ReleaseSection id="evidence" label="Evidence" title="What was verified">
+
+- `pnpm verify` passes with 1,626 React tests, 14 theme tests, 38 CSS tests, typecheck, the theme audit and the playground build.
+- The website passes 54 documentation tests, lint, typecheck and builds 480 pages.
+- The five packages pass `release:pack-check` with the expected version, entry points, contents and MIT licence.
+
+</ReleaseSection>
+
+<ReleaseSection id="migration" label="Migration" title="Upgrading from beta.12">
+
+- No component, prop or hook was removed. The new tokens and the `name`/`form` file-input props are additive.
+- Use `--pimolu-primary-text` for text and icons on the primary accent. `--pimolu-primary` remains the solid fill. The `--pimolu-link` and `--pimolu-link-hover` aliases are available when an application needs a shared link color.
+- FileUpload and Dropzone keep their controlled behavior without `name`. Set `name` to submit with a native form or Next.js Server Action; a native form needs `encType="multipart/form-data"`.
+- The component status baseline now matches beta.13, so no reference keeps an Updated badge from the previous cycle.
+
+</ReleaseSection>
+
+<ReleaseSection id="limits" label="Preview" title="Known limits">
+
+- This is a beta: component APIs and visual tokens may still change before 0.1.0 stable.
+- Glass control borders remain translucent by design; verify them against the actual backdrop of your application.
+- The human design review and the assistive-technology review remain open. Automated checks are not a screen-reader or WCAG certification.
+- The website preview deployment remains blocked until a provider and credentials are configured; the production build is verified locally.
+- React Native, Angular, direct CDN adapters and a Pimolu MCP server remain future directions.
+
+</ReleaseSection>

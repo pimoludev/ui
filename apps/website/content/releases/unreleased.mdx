@@ -3,14 +3,12 @@ export const metadata = {
   "title": "Unreleased",
   "status": "Development",
   "summary": "What the source workspace holds after the latest preview, and what still blocks a stable release.",
-  "notice": "These notes track the source workspace after 0.1.0-beta.12. The published preview is listed separately."
+  "notice": "These notes track the source workspace after 0.1.0-beta.13. The published preview is listed separately."
 };
 
 <ReleaseSection id="workspace" label="Available in the workspace" title="The workspace">
 
-- Builds on the **0.1.0-beta.12** preview, which added TiltedCarousel, inactive carousel and modal surfaces, and sitemap freshness.
-
-- Installation guides and README commands recommend `@latest` for npm and pnpm. Quick start keeps exact-version examples with `--save-exact` and explains the optional beta channel and lockfile behavior.
+- Builds on the **0.1.0-beta.13** preview, which corrected preset contrast, revealed cached avatars, added native `name`/`form` support to FileUpload and Dropzone, documented icon-only buttons and linked the GitHub starters.
 
 - 137 React component families, from everyday controls to data surfaces, application layouts and media, with seven visual presets and light/dark modes.
 
@@ -18,31 +16,13 @@ export const metadata = {
 
 - Stable anchored placement shared by Select, Combobox, MultiSelect, TreeSelect, Cascader, Mentions, DropdownMenu, Menubar, Popover, Tooltip, HoverCard, DatePicker and DateRangePicker, with focus loops that skip hidden, inert and disabled controls.
 
-</ReleaseSection>
-
-<ReleaseSection id="audit-corrections" label="Audit corrections" title="Contrast, packaging and documentation">
-
-- In the source workspace after beta.12, non-Default presets keep normal text, primary accent text and functional control borders at WCAG AA contrast. The luxury and adaptive control borders, the monochrome muted text, and the cartoon, neo-brutalism, adaptive and glass soft foregrounds were corrected. Text and icons that use the primary accent now read `--pimolu-primary-text` (also exposed as `--pimolu-link`); `--pimolu-primary` remains the solid fill. Glass control borders remain translucent by design and are a documented exception.
-
-- Package builds now include the MIT LICENSE file and clean `dist` before packing, so the next published tarball contains the licence and no stale files.
-
-- The reference copy now states that TiltedCarousel, dialog focus management, modal trigger focus, popover scrolling and select resizing ship in 0.1.0-beta.12.
-
-- Avatar reveals an image that finished loading before hydration, matching Image's cached-image handling.
-
-- FileUpload and Dropzone accept `name` and `form`; the selected files are mirrored into a hidden native input so a native form or Next.js Server Action receives them. Use `encType="multipart/form-data"` on a native form; Server Actions handle it automatically. Without `name`, they remain controlled widgets and you can build `FormData` from `onFilesChange`.
-
-- The Button reference now explains that icon-only actions pass their visible icon through `startIcon` or `endIcon` and keep an `aria-label`; `children` are visually hidden in icon-only mode.
-
-- The Quick Start now links the Next.js, React + Vite and Dashboard starters on GitHub, and the homepage points to the same three starting points.
-
-- A contrast matrix in the theme tests now checks text roles and functional control borders for every preset and mode.
+- `--pimolu-primary-text` and `--pimolu-link` provide a text-safe primary accent; `--pimolu-primary` remains the solid fill. FileUpload and Dropzone accept `name` and `form` for native forms and Next.js Server Actions.
 
 </ReleaseSection>
 
 <ReleaseSection id="before-release" label="Still in progress" title="Before a stable release">
 
-- The library packages are published on npm at 0.1.0-beta.12. Install the recommended release with pnpm add @pimolu/react@latest @pimolu/web-styles@latest; latest currently resolves to a beta. A component-copy CLI is not announced.
+- The library packages are published on npm at 0.1.0-beta.13. Install the recommended release with pnpm add @pimolu/react@latest @pimolu/web-styles@latest; latest currently resolves to a beta. A component-copy CLI is not announced.
 
 - The 5–8 person design review and the assistive-technology review remain necessary before 0.1.0 stable. Automated axe and accessibility-tree checks are not a screen-reader certification.
 
@@ -51,6 +31,8 @@ export const metadata = {
 - Carousel navigation is measured and rendered on the client after mount; the server HTML does not contain arrows or dots.
 
 - Block previews use local sample state; they do not call real payments, email or authentication services.
+
+- The website preview deployment remains blocked until a provider and credentials are configured.
 
 - React Native, Angular, direct CDN adapters and a Pimolu MCP server remain future directions.
 

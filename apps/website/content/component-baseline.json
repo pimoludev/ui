@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-beta.12",
+  "version": "0.1.0-beta.13",
   "references": [
     "theme-builder",
     "button",
@@ -156,7 +156,7 @@
       ]
     },
     "button": {
-      "fingerprint": "1420a4be8a6eab658c473d730415c1b44093912359338f658a497928038e4d59",
+      "fingerprint": "a922a1dc0f638b61e16ad8ae82cd5b454c53cdf2e6ceec0a508361de1edb4a3f",
       "exports": [
         "Button",
         "buttonVariantMap"
@@ -208,7 +208,7 @@
       ]
     },
     "tabs": {
-      "fingerprint": "6b47507b0bffa895b9dcea3d6f07310c9a09219429e6ac43d7f9298bb2cc2737",
+      "fingerprint": "2c37b21fd973549de5d2dd85ae9eb021d2a89247653d600ee584ddad88d51e34",
       "exports": [
         "Tabs",
         "TabsList",
@@ -225,14 +225,14 @@
       ]
     },
     "link": {
-      "fingerprint": "578e8b3c3df940af5e5a0e29a7d43dc0a923c43477b7d857908ed7461824bc43",
+      "fingerprint": "129e9a81355583caf4951d7a09f0d6da5d870029d317024de2580b1273555765",
       "exports": [
         "Link",
         "linkVariantMap"
       ]
     },
     "accordion": {
-      "fingerprint": "fe6dd29c6d39d5f479df02fbff3d2df3278bf46a89b5e4573c048b27d562e76e",
+      "fingerprint": "9ccbf79d0d31c8088a3999412f7b65185478ee24362b1c7c42328f146a8d4785",
       "exports": [
         "Accordion",
         "AccordionItem",
@@ -252,14 +252,14 @@
       ]
     },
     "pagination": {
-      "fingerprint": "4b50f8ca15b9fb6dc408560b4b7ae52e9d8b23758d3ac3880b298a1a0bf91f08",
+      "fingerprint": "bfd1dea9dd5cc21486e63d37802a08fcdeacb90b4925fcfcce564a3bf6496b30",
       "exports": [
         "Pagination",
         "paginationVariantMap"
       ]
     },
     "stepper": {
-      "fingerprint": "fb2ef58061370f7d633df87a965270d0372287a69c5831a9c93fb25a965cbeb4",
+      "fingerprint": "d4c34ea5b7ffb4ab48f06849f571b0d5d99f2a4215cff56175c18512fa9a222e",
       "exports": [
         "Stepper",
         "StepperItem"
@@ -289,7 +289,7 @@
       ]
     },
     "table-of-contents": {
-      "fingerprint": "690b86e006a6dab111fea7022b25447552dfe1e5abebe9d8cd401f08d3dad4ef",
+      "fingerprint": "49759c8f2414d040d6cffc2f9ade0e23bc8865123c8118009e8b6ade19c0351f",
       "exports": [
         "TableOfContents"
       ]
@@ -302,7 +302,7 @@
       ]
     },
     "combobox": {
-      "fingerprint": "f22d5516eaa888b420fe97cb40b5c87e10c4bb1f79513367edece50f3774c5cb",
+      "fingerprint": "83f92d35ecf273ab122504a42b0cd99bea2ed06856154c45a5fa64f4d43acff7",
       "exports": [
         "Combobox",
         "comboboxVariantMap"
@@ -333,7 +333,7 @@
       ]
     },
     "multi-select": {
-      "fingerprint": "ead85633bc2b4a5209290f01814bb20d9698cb43615c1e5b76362b829de8c003",
+      "fingerprint": "f7beb888207216172dce3156812159cd241923adbc9c7331ecfbaf67fdf7056f",
       "exports": [
         "MultiSelect",
         "multiSelectVariantMap"
@@ -356,7 +356,7 @@
       ]
     },
     "select": {
-      "fingerprint": "1c8eb379ec6ff27ae90b368b7489e1d226623504cb1975a1202d2c313f45641b",
+      "fingerprint": "415ebdf7de2a541902468609fa150f13c6d0109b3b2a073b5529bfc24eb5666c",
       "exports": [
         "Select",
         "selectVariantMap"
@@ -426,20 +426,20 @@
       ]
     },
     "file-upload": {
-      "fingerprint": "938565420202b58110aa72834cc6f2d3d2625e00bae53ec5aab3f398b4ea0cb3",
+      "fingerprint": "d499c5bc5cad5e103f325314138a07bcfc70e6fe04db2fd83572ac22bd750d08",
       "exports": [
         "FileUpload",
         "formatFileSize"
       ]
     },
     "dropzone": {
-      "fingerprint": "06c0fa4be68401de39e2c5356b8e83bee3ee6deaa49bc96ecab606566eca322d",
+      "fingerprint": "e327df915094ca9fb26df3e394a278277ee0898d4a525e6128e9bfc0d4ef242a",
       "exports": [
         "Dropzone"
       ]
     },
     "color-picker": {
-      "fingerprint": "0e1a6a247643bd06974efa8a45f0531844e0cead4ad1aa356a05c2ac621342bf",
+      "fingerprint": "4c98478bc792cbbcc9c0234ee9943496c6da64d607f4c197e55dcc65f0311294",
       "exports": [
         "ColorPicker",
         "DEFAULT_COLOR_PICKER_VALUE",
@@ -471,7 +471,7 @@
       ]
     },
     "tree-select": {
-      "fingerprint": "6ae99c7cd2e373e415b995943584223037252c43678cf160c12a8d1ad64b56d8",
+      "fingerprint": "fb1fb0cc405af203ac9a40e7f637beea171ee947b7575fcec56149b3d3d834bd",
       "exports": [
         "TreeSelect"
       ]
@@ -492,7 +492,7 @@
       ]
     },
     "form-submit": {
-      "fingerprint": "53d8f034a06bf89c517375d1b52aca6f2f7188ab10bfd1d5292bec927af9deb4",
+      "fingerprint": "0fb8dce29113fbdc910dbcab6ded6a4b2d640ac2b126f80573340f4363d9f3c0",
       "exports": [
         "FormSubmit"
       ]
@@ -523,25 +523,25 @@
       ]
     },
     "mentions": {
-      "fingerprint": "f1908f2810fa04e883c0b17433f9cc11f2a04dffdb1a6d9c826d02064105e3c6",
+      "fingerprint": "9e547ae0b627c6d24e09227eeda467ed16652397827cda330b17ee024662efa1",
       "exports": [
         "Mentions"
       ]
     },
     "cascader": {
-      "fingerprint": "0439a0cd08e7a23ef434381f209568672d68198a7daec858a2ad297109cadb97",
+      "fingerprint": "62518c0fa755d15fb112f28057be18767a135b78b2b993981a977fa407121446",
       "exports": [
         "Cascader"
       ]
     },
     "transfer": {
-      "fingerprint": "10550f9ba744b157ccb3272db03af1dc969f7d966b2a076518fd4f47dfa24cda",
+      "fingerprint": "b7242b94c16a43267ecccae7d0ce92b26998477d6a9a2a21a54049e532ad8b66",
       "exports": [
         "Transfer"
       ]
     },
     "avatar": {
-      "fingerprint": "05f9b22c8737c2826142a85c43323c43079fde682c376aac5f10010f496280b5",
+      "fingerprint": "b1cfebf34be7b89bf85bf0ddbc79af4b1ea3d55611283cbdf539f869b4057e8d",
       "exports": [
         "Avatar",
         "getAvatarInitials",
@@ -599,13 +599,13 @@
       ]
     },
     "data-table": {
-      "fingerprint": "fef290affd1b3b1ca701cb1d4714ef20d4248c51bb18d0c6d1e5c3cf4c08634b",
+      "fingerprint": "119271182c854f0bb197dc44f99f81238f023b6130c845002ceb6d5a6a06f14a",
       "exports": [
         "DataTable"
       ]
     },
     "data-grid": {
-      "fingerprint": "b5bf9c8d32295274ea098aee80ca92126e7cbb7c8867d7d592b8712dcd34bb0f",
+      "fingerprint": "b92b0382d6ab29cf5924bffe5e25a84a9bcaa9f619091fe59c50a78a64cfe087",
       "exports": [
         "DataGrid"
       ]
@@ -653,13 +653,13 @@
       ]
     },
     "stat": {
-      "fingerprint": "76a4ae059febd6d99393ff1c64a07f500219af3e9d12e832d056195c7eb13fa8",
+      "fingerprint": "51d331d9fe933498a90f59dfa39786920fbc76caa4ebb2a3ed376a90c8187038",
       "exports": [
         "Stat"
       ]
     },
     "timeline": {
-      "fingerprint": "92a331891da0bf4e74e5a8838e0401606d99b31ed564f947c5a659bdb07e4d7a",
+      "fingerprint": "4dd17d24499eb2cc2b0abbec0b72ce92087519b24b571f7c5867d5c6b15ccf89",
       "exports": [
         "Timeline",
         "TimelineItem",
@@ -701,7 +701,7 @@
       ]
     },
     "peek-carousel": {
-      "fingerprint": "c5709d37ef33f3dfc71adfd57686abcce81bfafecfa72449515e148e0ac29526",
+      "fingerprint": "4f3b21266393183537675ceea887484f56d57187dc5eed85ab921ed55db0022d",
       "exports": [
         "PeekCarousel"
       ]
@@ -719,7 +719,7 @@
       ]
     },
     "tilted-carousel": {
-      "fingerprint": "a968c8f47652b970714a658debc7160de2c3202862f7656c491ed224c29092b7",
+      "fingerprint": "61598111eaafb1aaf028337f1d11bbc4b6b28d4c6d61253b62368c56e67e7b2f",
       "exports": [
         "TiltedCarousel"
       ]
@@ -737,7 +737,7 @@
       ]
     },
     "tree-view": {
-      "fingerprint": "4fb454675d56762f686d45ff83bef6ab1c8ea65fed4f5be75de9c87c3b47d209",
+      "fingerprint": "3d46e33dd545b18c73e07be22c433f50d16da242cf67c2c318195116fe0ec43e",
       "exports": [
         "TreeView"
       ]
@@ -810,7 +810,7 @@
       ]
     },
     "typography": {
-      "fingerprint": "5c250d224ea09c5e4dc7b10e2f3a2d4d806fe4f37ab7673bc3f22e3911ee35e4",
+      "fingerprint": "0b65b99ab020905c099a99dd10d692fcfed1ae0b1bba5b59098bedaf59abbe3e",
       "exports": [
         "Text",
         "Paragraph",
@@ -819,13 +819,13 @@
       ]
     },
     "prose": {
-      "fingerprint": "b0c482e105b7849028e85041f59bc4eb9a28ec35dfd170c24313ae2395e8ee4d",
+      "fingerprint": "2c0bb9a65c34ab2bb7e786f3eef892a4052a04b42067cc1f6c41e420ef8f99f5",
       "exports": [
         "Prose"
       ]
     },
     "anchor": {
-      "fingerprint": "c13ab28d87ed211031d792214b31b2e47ba51ff09b53a60778ad58d9c75a85e6",
+      "fingerprint": "a628aaeb5bbe17641721975fc44a12b023d896a5846385860b48fe997ecaeb5c",
       "exports": [
         "Anchor"
       ]
@@ -883,14 +883,14 @@
       ]
     },
     "page-header": {
-      "fingerprint": "30ff0bca770bd0631eb3a2e18d91e05839a8004fb0a07953c97a397b1f3f22c3",
+      "fingerprint": "a41d4217297f3b7dc901aaca2f9a81455ff42215ed1037aa82bed8b90d88a793",
       "exports": [
         "PageHeader",
         "pageHeaderVariantMap"
       ]
     },
     "hero": {
-      "fingerprint": "c9a9daf79ca1f5f0ee026eac2aa9c0b4bafaf62f767e9e55a2c497b9bfe9958c",
+      "fingerprint": "6be6a4a59e965f56f13c1160002ca0970d1bf85aa2f2ea71c3ac3863f0639bf6",
       "exports": [
         "Hero",
         "HeroContent",
@@ -1163,7 +1163,7 @@
       ]
     },
     "toast": {
-      "fingerprint": "40927a0d9342c11ad56baacabea2932e01e5bb26795fc53f82540077b9b2aa7c",
+      "fingerprint": "5db5b92423c67d8a6f1dc484593a287329891568adb5d24eb83cb561a20b2217",
       "exports": [
         "Toaster",
         "toast",
@@ -1182,7 +1182,7 @@
       ]
     },
     "notification-center": {
-      "fingerprint": "420b04491497539c2685480dc9ce2caaced91a13d1dedaf544fd2921bd5001d8",
+      "fingerprint": "e1e2024393fd39d611d52768a9fde472cd7b4b4208a469ab0ee44f5e6aacf589",
       "exports": [
         "NotificationCenter"
       ]

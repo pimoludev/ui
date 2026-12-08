@@ -59,7 +59,7 @@ grammar and the Identity Kit direction live in
   root verify. Other examples and non-React registries are not implemented yet.
 - The five library packages (`@pimolu/design-tokens`, `@pimolu/themes`,
   `@pimolu/core`, `@pimolu/react`, `@pimolu/web-styles`) are published on npm
-  at `0.1.0-beta.12`; both `latest` and `beta` dist-tags point to it.
+  at `0.1.0-beta.13`; both `latest` and `beta` dist-tags point to it.
   `@pimolu/react` is a single ESM bundle with `"use client"` and declarations;
   `@pimolu/core` compiles to ESM. Install the beta with
   `pnpm add @pimolu/react@beta @pimolu/web-styles@beta`. The website stays
@@ -242,7 +242,7 @@ runs in an isolated preview document to prevent the outer tab styles from changi
 `ScrollOutline` controls TableOfContents for catalogue categories and article sections; article
 outlines are keyed by route. Application-layout CSS details are not shown to readers.
 `SiteAppearance` owns header preset selection and the light/dark icon toggle; device mode remains
-available in its popup. `/themes` redirects to `/docs/theming`. Search has 318 destinations and the sitemap 325 paths.
+available in its popup. `/themes` redirects to `/docs/theming`. Search has 319 destinations and the sitemap 326 paths.
 The docs generator runs `scripts/simplify-example.mjs` on all 745 copied examples: variant maps are
 expanded at build time, Playground layout classes become Tailwind utilities and sibling sections
 receive a gap. Supplemental previews render the same generated modules. Tests compile every copied
@@ -277,11 +277,11 @@ Its larger palette-panel geometry is local website CSS, not a public Popover API
 anchors before the usual docs generator runs. `content/releases.ts` is only a typed
 adapter over the generated index; generated MDX modules remain Server Components with
 Pimolu component mappings. Fenced code uses the client CodeBlock for copy support.
-The repository preview is `0.1.0-beta.12` and is tagged `v0.1.0-beta.12`; the root
+The repository preview is `0.1.0-beta.13` and is tagged `v0.1.0-beta.13`; the root
 `CHANGELOG.md` is the release source of truth. All five library packages are published on npm
 at this version; the public website has no deployment yet. `/llms.txt` maps the actual guides, component references and articles; the AI
 guide states that a Pimolu MCP server is future work.
-The search index contains 314 generated entries plus four top-level destinations. Source files,
+The search index contains 315 generated entries plus four top-level destinations. Source files,
 validation scope and actual screenshots are recorded in the website's implementation progress.
 
 Quick start targets consumers of the published npm packages, with React 18/19,
@@ -386,7 +386,7 @@ brand colour, radius and density are previewed on real components in light or
 dark, with a WCAG contrast readout and CSS/JSON/usage exports. It generates an
 application override and adds no second theming API to the published packages.
 The theming guide and quick start link to it, the header and footer list it, and
-the sitemap and search index include it (318 destinations, 325 sitemap paths).
+the sitemap and search index include it (319 destinations, 326 sitemap paths).
 
 The Default palette decision is closed: slate/indigo stays the committed Default,
 Ink & Signal is not adopted, Mineral is not pursued and no eighth preset is

@@ -1,5 +1,12 @@
 # Pimolu Website — État et vérifications
 
+## Release 0.1.0-beta.13 — 8 décembre 2026
+
+- Synchronisation de la racine, du site et des cinq packages sur 0.1.0-beta.13, dépendances internes et lockfile compris.
+- Changelog bilingue et release MDX beta.13 avec section At a glance, packages, ajouts, changements, correctifs, preuves, migration et limites. La page Unreleased repart de beta.13.
+- Baseline des statuts avancée à beta.13, overrides `updated` supprimés et catalogue régénéré sans badge obsolète.
+- Validation : `pnpm verify` (1 626 tests React, 14 tests thèmes, 38 tests CSS), 54 tests de documentation, lint, typecheck, build site de 480 pages, `release:pack-check` et suite Chromium.
+
 ## Audit complet et corrections — 8 décembre 2026
 
 - Audit lecture seule du monorepo : `pnpm verify` vert (1 616 tests React, 14 tests thèmes, 38 tests CSS, typecheck, audit thèmes 0 erreur/0 warning, lint, skills, build playground), 54 tests de documentation, build site de 479 pages, pack-check des cinq packages.

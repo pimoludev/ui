@@ -4,40 +4,56 @@ All notable changes to Pimolu UI. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
-- EN: Avatar now reveals an image that finished loading before hydration,
-  matching Image's cached-image handling. FileUpload and Dropzone accept
-  `name`/`form` and mirror their controlled file list into a hidden native
-  input for native forms and Next.js Server Actions. The Button reference now
-  documents that icon-only actions pass their visible icon through
-  `startIcon`/`endIcon` and keep an `aria-label`.
-- FR : Avatar révèle désormais une image terminée avant l'hydratation, comme le
-  fait déjà Image pour les images en cache. FileUpload et Dropzone acceptent
-  `name`/`form` et recopient leur liste de fichiers contrôlée dans un input
-  natif caché pour les formulaires natifs et les Server Actions Next.js. La
-  référence Button précise que les actions icon-only passent leur icône visible
-  par `startIcon`/`endIcon` et conservent un `aria-label`.
+## [0.1.0-beta.13] — 2026-12-08
+
+Preview release. Tag: `v0.1.0-beta.13`. All five library packages are published on
+npm at this version with `latest` and `beta` dist-tags. The website builds 480
+pages, including 143 component references across 137 source families. Pimolu UI
+remains a beta release: the human design review and the assistive-technology
+review stay open.
 
 - EN: Accessibility and release hygiene pass. Non-Default presets now keep normal
   text, primary accent text (through `--pimolu-primary-text` and
   `--pimolu-link`) and functional control borders at WCAG AA contrast; glass
   control borders remain a documented translucent exception. Theme tests cover
-  every preset and mode. The five library packages now include their MIT
-  LICENSE file, so the next published tarballs contain it; package builds clean
-  `dist` before packing, and `vitest.config` declarations are no longer emitted.
-  Documentation now reflects that TiltedCarousel, dialog focus management, modal
-  trigger focus, popover scrolling and select resizing ship in 0.1.0-beta.12.
+  every preset and mode, and 31 component stylesheets use the text-safe primary
+  accent while `--pimolu-primary` remains the solid fill.
 - FR : Passe d'accessibilité et d'hygiène de release. Les presets non-Default
   conservent désormais un texte normal, le texte d'accent primaire (via
   `--pimolu-primary-text` et `--pimolu-link`) et des bordures de contrôle
   fonctionnelles au contraste WCAG AA ; les bordures du preset glass restent une
   exception translucide documentée. Les tests de thèmes couvrent chaque preset
-  et chaque mode. Les cinq packages de la bibliothèque incluent désormais leur
-  fichier MIT LICENSE, afin que les prochains tarballs publiés le contiennent ;
-  les builds nettoient `dist` avant le pack et les déclarations `vitest.config`
-  ne sont plus émises. La documentation indique désormais que TiltedCarousel, la
-  gestion du focus des dialogues, le focus des déclencheurs de modal, le
-  défilement des popovers et le redimensionnement des select sont livrés dans
-  0.1.0-beta.12.
+  et chaque mode, et 31 feuilles de composants utilisent l'accent primaire
+  texte-safe tandis que `--pimolu-primary` reste le remplissage solide.
+- EN: Avatar reveals an image that finished loading before hydration, matching
+  Image's cached-image handling. FileUpload and Dropzone accept `name`/`form`
+  and mirror their controlled file list into a hidden native input for native
+  forms and Next.js Server Actions. The Button reference documents that icon-only
+  actions pass their visible icon through `startIcon`/`endIcon` and keep an
+  `aria-label`.
+- FR : Avatar révèle une image terminée avant l'hydratation, comme le fait déjà
+  Image pour les images en cache. FileUpload et Dropzone acceptent `name`/`form`
+  et recopient leur liste de fichiers contrôlée dans un input natif caché pour
+  les formulaires natifs et les Server Actions Next.js. La référence Button
+  précise que les actions icon-only passent leur icône visible par
+  `startIcon`/`endIcon` et conservent un `aria-label`.
+- EN: The Quick Start links the Next.js, React + Vite and Dashboard GitHub
+  starters, and the homepage points to the same three starting points. Public
+  guides and references no longer contain the internal beta, workspace and
+  palette-history notes; release history remains in `/releases`. The five
+  packages include their MIT LICENSE, clean `dist` before packing, exclude
+  `vitest.config` declarations, and `release:pack-check` checks the licence and
+  rejects the config declarations from the tarball. No component, prop or hook
+  was removed; the new tokens and file-input props are additive.
+- FR : Le Quick Start lie les starters GitHub Next.js, React + Vite et Dashboard,
+  et l'accueil renvoie aux trois mêmes points de départ. Les guides et
+  références publics ne contiennent plus les notes internes de beta, workspace
+  et historique de palette ; l'historique des versions reste dans `/releases`.
+  Les cinq packages incluent leur LICENSE MIT, nettoient `dist` avant le pack,
+  excluent les déclarations `vitest.config`, et `release:pack-check` vérifie la
+  licence et rejette les déclarations de configuration du tarball. Aucun
+  composant, prop ou hook n'a été supprimé ; les nouveaux tokens et props de
+  fichier sont additifs.
 
 ## [0.1.0-beta.12] — 2026-11-27
 
