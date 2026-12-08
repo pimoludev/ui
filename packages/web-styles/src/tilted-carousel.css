@@ -4,6 +4,13 @@
 /* A horizontal rail of separate, slightly rotated cards with visible gaps. */
 .pimolu-tilted-carousel {
   --pimolu-tilted-default-width: min(32%, 280px);
+
+  /* Static defaults document the inline values written by the React component.
+     The inline style still wins, so tilt, slideWidth and viewportHeight remain
+     fully configurable without a build step. */
+  --pimolu-tilted-tilt: 3deg;
+  --pimolu-tilted-slide-width: var(--pimolu-tilted-default-width);
+  --pimolu-tilted-viewport-height: clamp(260px, 40vw, 380px);
 }
 
 .pimolu-tilted-carousel .pimolu-carousel__viewport[data-effect="tilted"] {

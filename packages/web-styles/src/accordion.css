@@ -98,7 +98,7 @@
 }
 
 .pimolu-accordion__trigger:hover:not(:disabled) {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-accordion--ghost
@@ -138,7 +138,7 @@
 
 .pimolu-accordion__trigger[data-state="open"]
   .pimolu-accordion__chevron {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   transform: rotate(180deg);
 }

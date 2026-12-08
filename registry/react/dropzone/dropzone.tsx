@@ -1,6 +1,7 @@
 "use client";
 import { usePartClasses } from "../internal/use-part-classes";
 import { mergeClasses } from "../internal/merge-classes";
+import { useFormFileInput } from "../internal/use-form-file-input";
 
 
 import {
@@ -212,6 +213,9 @@ export const Dropzone = forwardRef<
     maxFiles,
     maxSize,
 
+    name,
+    form,
+
     disabled = false,
     label,
     description,
@@ -252,6 +256,8 @@ export const Dropzone = forwardRef<
   >([]);
 
   const currentFiles = isControlled ? files : internalFiles;
+
+  const formInputRef = useFormFileInput(currentFiles, name);
 
   const hasError = Boolean(error);
 
@@ -462,6 +468,20 @@ export const Dropzone = forwardRef<
         aria-describedby={describedBy}
         onChange={handleInputChange}
       />
+
+      {name && (
+        <input
+          ref={formInputRef}
+          className="pimolu-dropzone__form-input"
+          type="file"
+          name={name}
+          form={form}
+          multiple={multiple}
+          disabled={disabled}
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+      )}
 
       <button
         type="button"

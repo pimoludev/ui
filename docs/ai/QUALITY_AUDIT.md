@@ -6,8 +6,8 @@ accessibility review as complete.
 
 ## Playground and visual coverage
 
-- The router currently has **138 pages** (136 component families plus Overview,
-  Design Lab and ThemeBuilder). The generated CSS and presets expose
+- The router currently has **139 pages** (137 component families plus Overview
+  and Design Lab). The generated CSS and presets expose
   **seven** styles: default, adaptive, cartoon, glass, luxury, monochrome and
   neo-brutalism.
 - A Chromium smoke scan mounted the **113 routes present at the time** and
@@ -18,7 +18,7 @@ accessibility review as complete.
   components added afterwards still need the same scan. This scan did **not**
   judge contrast, spacing, motion, keyboard behavior or individual component
   overflow.
-- `e2e/preset-parity.spec.ts` mounts all 142 component references in seven
+- `e2e/preset-parity.spec.ts` mounts all 143 component references in seven
   presets × light/dark at 1440 px and 390 px in Chromium, and
   `pnpm --dir apps/website audit:presets` records the complete matrix on demand.
   It checks page-level overflow, hydration errors and runtime exceptions only;
@@ -28,8 +28,8 @@ accessibility review as complete.
   keeps navigable shortcuts visible at desktop width; mobile uses an opening
   bar. The other 112 pages still need a detailed visual review in each mode.
 - The Playground loads its pages lazily. The largest minified JavaScript chunk
-  fell from about 1.14 MB to about 664 kB. Vite still warns above 500 kB;
-  analyse the shared React/component chunk before splitting it further.
+  is about 795 kB (222 kB gzip). Vite warns above 500 kB; analyse the shared
+  React/component chunk before splitting it further.
 
 ## Browser media and generated output
 
@@ -64,7 +64,7 @@ screen-reader or keyboard quality across all presets.
 
 ## Next work, in order
 
-1. Review the 131 pages visually, page by page, in seven presets and both
+1. Review the remaining pages visually, page by page, in seven presets and both
    modes; add targeted RTL, forced-colors and reduced-motion interaction checks.
 2. Complete the seven focused browser and assistive-technology audits above
    with regression tests.

@@ -2,7 +2,7 @@
   {
     "file": "modal-anatomy.tsx",
     "title": "Triggers, focus and dismissal",
-    "description": "A non-focusable span trigger receives tabIndex and a button role. Focus moves inside the panel, Tab stays contained and Escape returns it to the trigger. Source workspace addition; not yet published on npm."
+    "description": "A non-focusable span trigger receives tabIndex and a button role. Focus moves inside the panel, Tab stays contained and Escape returns it to the trigger. Available since 0.1.0-beta.12."
   },
   {
     "file": "modal-sizes.tsx",

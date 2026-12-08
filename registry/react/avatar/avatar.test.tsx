@@ -90,6 +90,87 @@ describe("Pimolu Avatar", () => {
     ).toBeNull();
   });
 
+  it("reveals a cached image after hydration", () => {
+    const complete = vi.spyOn(
+      HTMLImageElement.prototype,
+      "complete",
+      "get"
+    ).mockReturnValue(true);
+    const naturalWidth = vi.spyOn(
+      HTMLImageElement.prototype,
+      "naturalWidth",
+      "get"
+    ).mockReturnValue(400);
+
+    try {
+      render(
+        <Avatar
+          name="Marie Laurent"
+          src="/avatars/cached.png"
+        />
+      );
+
+      const avatar = screen.getByRole("img", {
+        name: "Marie Laurent",
+      });
+
+      expect(avatar).toHaveAttribute(
+        "data-state",
+        "loaded"
+      );
+
+      expect(
+        avatar.querySelector(".pimolu-avatar__fallback")
+      ).toBeNull();
+    } finally {
+      complete.mockRestore();
+      naturalWidth.mockRestore();
+    }
+  });
+
+  it("does not treat a completed broken image as loaded", () => {
+    const complete = vi.spyOn(
+      HTMLImageElement.prototype,
+      "complete",
+      "get"
+    ).mockReturnValue(true);
+    const naturalWidth = vi.spyOn(
+      HTMLImageElement.prototype,
+      "naturalWidth",
+      "get"
+    ).mockReturnValue(0);
+
+    try {
+      render(
+        <Avatar
+          name="Jean Dupont"
+          src="/avatars/missing.png"
+        />
+      );
+
+      const avatar = screen.getByRole("img", {
+        name: "Jean Dupont",
+      });
+
+      expect(avatar).toHaveAttribute(
+        "data-state",
+        "loading"
+      );
+
+      expect(avatar).toHaveTextContent("JD");
+
+      fireEvent.error(avatar.querySelector("img")!);
+
+      expect(avatar).toHaveAttribute(
+        "data-state",
+        "error"
+      );
+    } finally {
+      complete.mockRestore();
+      naturalWidth.mockRestore();
+    }
+  });
+
   it("displays initials when an image fails", () => {
     const onImageError = vi.fn();
 

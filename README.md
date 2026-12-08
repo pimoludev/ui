@@ -41,6 +41,8 @@ The design system has two complementary layers. A colour theme gives meaning to 
 
 Radius (`sharp`, `medium`, `round`), density (`compact`, `comfortable`, `spacious`) and `brandColor` can be configured independently through `PimoluProvider`. Density adjusts box metrics without shrinking text or icons. A custom brand colour does not automatically recalculate the foreground or guarantee contrast: verify the resulting text, hover and focus states.
 
+In the source workspace after beta.12, every preset keeps its standard text roles, primary accent text and functional control borders at WCAG AA contrast. Glass control borders remain translucent by design and are a documented exception; verify them against your own backdrop. Text and icons that use the primary accent read `--pimolu-primary-text` (also exposed as `--pimolu-link`), while `--pimolu-primary` remains the solid fill.
+
 ```html
 <div data-pimolu-theme="dark" data-pimolu-style="glass">
   <button class="pimolu-button pimolu-button--primary pimolu-button--solid pimolu-button--md">
@@ -153,7 +155,7 @@ The integration guides show how to use Pimolu UI with Next.js. Five independent 
 
 ## Customization
 
-The published beta includes an opt-in `@pimolu/web-styles/layered.css` entry and typed `classNames` part hooks across all 136 component families, including compound descendants and portalled surfaces. Public props, semantic CSS variables and named parts let you refine components without copying their implementation. The existing CSS entry and class targets remain supported.
+The published beta includes an opt-in `@pimolu/web-styles/layered.css` entry and typed `classNames` part hooks across all 137 component families, including compound descendants and portalled surfaces. Public props, semantic CSS variables and named parts let you refine components without copying their implementation. The existing CSS entry and class targets remain supported.
 
 `styles.css` is the simplest entry. To ship only what a page uses, import `@pimolu/web-styles/tokens.css` plus the per-family sheets you need, for example `@pimolu/web-styles/button.css`. Never load `styles.css` or `layered.css` together with `tokens.css` or `themes.css`.
 
@@ -191,7 +193,7 @@ A dedicated read-only auditor guards the theme system specifically. It confirms 
 
 ## Project status
 
-Pimolu UI is under active development and has published its latest public preview, **`0.1.0-beta.12`**. The token pipeline, two color themes, seven visual presets and 136 React component families are present, with component tests and playground pages. The React registry is the current focus; other platform registries are not implemented yet. The five library packages are available on npm at `0.1.0-beta.12`, with both `latest` and `beta` tags:
+Pimolu UI is under active development and has published its latest public preview, **`0.1.0-beta.12`**. The token pipeline, two color themes, seven visual presets and 137 React component families are present, with component tests and playground pages. The React registry is the current focus; other platform registries are not implemented yet. The five library packages are available on npm at `0.1.0-beta.12`, with both `latest` and `beta` tags:
 
 ```bash
 pnpm add @pimolu/react@latest @pimolu/web-styles@latest
@@ -199,13 +201,13 @@ pnpm add @pimolu/react@latest @pimolu/web-styles@latest
 
 Browse all five packages in the [Pimolu npm organization](https://www.npmjs.com/org/pimolu).
 
-The [public website](https://pimolu.com) includes guides, 142 live component references, a searchable illustrated catalogue, MDX articles and releases, and a showcase of real projects. Its Next.js App Router source is in `apps/website`.
+The [public website](https://pimolu.com) includes guides, 143 live component references, a searchable illustrated catalogue, MDX articles and releases, and a showcase of real projects. Its Next.js App Router source is in `apps/website`.
 
 This is still a beta. APIs and visual tokens may evolve; complex-component assistive-technology reviews and the full visual quality audit remain open. Automated browser checks do not establish complete accessibility conformance. See the [quality audit](docs/ai/QUALITY_AUDIT.md), [website accessibility audit](apps/website/ACCESSIBILITY_AUDIT.md) and [changelog](CHANGELOG.md) for coverage and limits.
 
 ## Design direction and next steps
 
-Since **0.1.0-beta.8**, the published Default uses the **slate/indigo** palette: the earlier background, surface, primary, hover and status colours in both modes, with light secondary text darkened to `#607087` for contrast on muted surfaces. The newer DM Sans / Newsreader / IBM Plex Mono roles, radii, spacing, motion and layouts remain, and the functional `control-border` plus the soft accent roles stay available. **This is the committed Default direction**, not a placeholder: the beta.7 Ink & Signal palette was explored and is not adopted, and no eighth preset is added. When upgrading from beta.7, review colours, radii and typography in your application; the other named presets keep their own palettes.
+Since **0.1.0-beta.8**, the published Default uses the **slate/indigo** palette: the earlier background, surface, primary, hover and status colours in both modes, with light secondary text darkened to `#607087` for contrast on muted surfaces. The newer DM Sans / Newsreader / IBM Plex Mono roles, radii, spacing, motion and layouts remain, and the functional `control-border` plus the soft accent roles stay available. **This is the committed Default direction**, not a placeholder: the beta.7 Ink & Signal palette was explored and is not adopted, and no eighth preset is added. When upgrading from beta.7, review colours, radii and typography in your application; the other named presets keep their own character and palette roles, with functional control borders and soft foregrounds corrected for contrast in the source workspace after beta.12.
 
 The **Identity Kit** is now available on the website at [pimolu.com/identity-kit](https://pimolu.com/identity-kit). It starts from a preset, then adjusts the brand colour, radius and density, previews real components and exports CSS variables and JSON. It is a website tool in the source workspace: it generates an override for your application and does not add a second theming API to the published packages.
 

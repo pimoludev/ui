@@ -20,13 +20,25 @@ import {
 
 function RequestAttachments() {
   const [files, setFiles] = useState<File[]>([]);
+  const [submitted, setSubmitted] = useState<string[]>([]);
 
   return (
     <form
       className="pg-stack"
-      onSubmit={(event) => event.preventDefault()}
+      onSubmit={(event) => {
+        event.preventDefault();
+
+        const data = new FormData(event.currentTarget);
+
+        setSubmitted(
+          data.getAll("attachments").map((value) =>
+            value instanceof File ? value.name : String(value)
+          )
+        );
+      }}
     >
       <FileUpload
+        name="attachments"
         label="Project attachments"
         description="Brief, references and signed scope. PDF, PNG or JPG, up to 5 MB each."
         accept=".pdf,image/png,image/jpeg"
@@ -55,7 +67,10 @@ function RequestAttachments() {
             appearance="ghost"
             size="sm"
             disabled={files.length === 0}
-            onClick={() => setFiles([])}
+            onClick={() => {
+              setFiles([]);
+              setSubmitted([]);
+            }}
           >
             Clear
           </Button>
@@ -69,6 +84,12 @@ function RequestAttachments() {
           </Button>
         </div>
       </div>
+
+      <p className="pg-meta">
+        {submitted.length === 0
+          ? "No submission yet."
+          : `FormData received: ${submitted.join(", ")}`}
+      </p>
     </form>
   );
 }
@@ -116,7 +137,7 @@ export function FileUploadPage() {
 
       <Section
         title="Controlled"
-        hint="files and onFilesChange own the list; rejected files stay out of it and are explained below the field."
+        hint="files and onFilesChange own the list; name mirrors it into a hidden input so the form reads the selected files from FormData."
       >
         <div className="pg-grid pg-grid--two">
           <Card>

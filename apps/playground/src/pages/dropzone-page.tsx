@@ -20,10 +20,25 @@ import {
 
 function BrandAssets() {
   const [files, setFiles] = useState<File[]>([]);
+  const [submitted, setSubmitted] = useState<string[]>([]);
 
   return (
-    <div className="pg-stack">
+    <form
+      className="pg-stack"
+      onSubmit={(event) => {
+        event.preventDefault();
+
+        const data = new FormData(event.currentTarget);
+
+        setSubmitted(
+          data.getAll("brand-assets").map((value) =>
+            value instanceof File ? value.name : String(value)
+          )
+        );
+      }}
+    >
       <Dropzone
+        name="brand-assets"
         label="Brand assets"
         description="SVG, PNG, JPG or WEBP. Drop up to 6 files, 8 MB each."
         accept=".svg,image/png,image/jpeg,image/webp"
@@ -48,17 +63,36 @@ function BrandAssets() {
             : `${files.length} asset(s) added`}
         </Badge>
 
-        <Button
-          type="button"
-          size="sm"
-          appearance="ghost"
-          disabled={files.length === 0}
-          onClick={() => setFiles([])}
-        >
-          Clear assets
-        </Button>
+        <div className="pg-row">
+          <Button
+            type="button"
+            size="sm"
+            appearance="ghost"
+            disabled={files.length === 0}
+            onClick={() => {
+              setFiles([]);
+              setSubmitted([]);
+            }}
+          >
+            Clear assets
+          </Button>
+
+          <Button
+            type="submit"
+            size="sm"
+            disabled={files.length === 0}
+          >
+            Submit assets
+          </Button>
+        </div>
       </div>
-    </div>
+
+      <p className="pg-meta">
+        {submitted.length === 0
+          ? "No submission yet."
+          : `FormData received: ${submitted.join(", ")}`}
+      </p>
+    </form>
   );
 }
 
@@ -72,7 +106,7 @@ export function DropzonePage() {
 
       <Section
         title="Controlled"
-        hint="files and onFilesChange own the list. The zone stays visible so more assets can be added."
+        hint="files and onFilesChange own the list. name mirrors it into a hidden input so the form reads the selected files from FormData."
       >
         <div className="pg-grid pg-grid--two">
           <Card>

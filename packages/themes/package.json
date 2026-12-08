@@ -23,7 +23,8 @@
     "build:presets": "node scripts/build-presets.mjs",
     "build:visuals": "node scripts/build-visuals.mjs",
     "build:default": "node scripts/build-default.mjs",
-    "prepack": "pnpm build:default && pnpm build:presets && pnpm build:visuals",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "pnpm clean && pnpm --dir ../design-tokens build && pnpm build:default && pnpm build:presets && pnpm build:visuals",
     "test": "node --test"
   },
   "exports": {

@@ -106,7 +106,7 @@ export function ButtonPage() {
 
       <Section
         title="States and content"
-        hint="Loading, disabled, icons and icon-only buttons."
+        hint="Loading, disabled, icons and icon-only buttons. iconOnly hides children; pass the icon through startIcon and keep an aria-label."
       >
         <div className="pg-row">
           <Button loading>Loading</Button>

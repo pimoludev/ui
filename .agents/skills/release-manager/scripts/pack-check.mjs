@@ -1,29 +1,29 @@
 #!/usr/bin/env node
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
 const packages = [
   {
     path: "packages/design-tokens",
-    required: ["dist/tokens.json", "dist/tokens.css"],
+    required: ["LICENSE", "dist/tokens.json", "dist/tokens.css"],
   },
   {
     path: "packages/themes",
-    required: ["dist/styles.css", "dist/presets.js", "dist/visual.css", "style-presets.css"],
+    required: ["LICENSE", "dist/styles.css", "dist/presets.js", "dist/visual.css", "style-presets.css"],
   },
   {
     path: "packages/core",
-    required: ["dist/index.js", "dist/index.d.ts"],
+    required: ["LICENSE", "dist/index.js", "dist/index.d.ts"],
   },
   {
     path: "registry/react",
-    required: ["dist/index.js", "dist/index.d.ts"],
+    required: ["LICENSE", "dist/index.js", "dist/index.d.ts"],
   },
   {
     path: "packages/web-styles",
-    required: ["dist/pimolu.css", "dist/pimolu.min.css"],
+    required: ["LICENSE", "dist/pimolu.css", "dist/pimolu.min.css"],
   },
 ];
 
@@ -62,9 +62,6 @@ for (const entry of packages) {
       failures.push(`${label} dependency ${dependency} is ${spec}, expected ${version}`);
     }
   }
-  for (const file of entry.required) {
-    if (!existsSync(path.join(root, entry.path, file))) failures.push(`${label} is missing ${file}`);
-  }
 
   try {
     const packed = runPack(entry.path);
@@ -77,6 +74,8 @@ for (const entry of packages) {
       const tests = files.filter((file) => /\.(test|spec)\.[jt]sx?$/.test(file));
       if (tests.length) failures.push(`${label} ships test files: ${tests.slice(0, 3).join(", ")}`);
     }
+    const buildConfig = files.filter((file) => /(^|\/)vitest\.config\.(d\.ts|d\.ts\.map)$/.test(file));
+    if (buildConfig.length) failures.push(`${label} ships build config declarations: ${buildConfig.join(", ")}`);
     console.log(
       `- ${label}@${packed.version}: ${packed.entryCount} files, ${packed.size} B packed, ${packed.unpackedSize} B unpacked`
     );

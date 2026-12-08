@@ -1,7 +1,9 @@
 import { CustomizationExample } from "./avatar-customization-demo";
+import { useState } from "react";
 import {
   Avatar,
   AvatarGroup,
+  Button,
   Card,
   CardContent,
   CardDescription,
@@ -29,6 +31,36 @@ const widerTeam = [
   "Nicolas Martin",
   "Sophie Bernard",
 ];
+
+function CachedAvatar() {
+  const [mountKey, setMountKey] = useState(0);
+
+  return (
+    <div className="pg-stack">
+      <div className="pg-row">
+        <Avatar
+          key={mountKey}
+          name="Jean Dupont"
+          src="/avatars/jean.svg"
+          size="xl"
+        />
+
+        <Button
+          size="sm"
+          appearance="outline"
+          onClick={() => setMountKey((key) => key + 1)}
+        >
+          Remount cached image
+        </Button>
+      </div>
+
+      <p className="pg-meta">
+        The remounted image is served from the browser cache. Its
+        load event may not fire again; the avatar still reveals it.
+      </p>
+    </div>
+  );
+}
 
 export function AvatarPage() {
   return (
@@ -95,6 +127,13 @@ export function AvatarPage() {
             loading="eager"
           />
         </div>
+      </Section>
+
+      <Section
+        title="Cached images"
+        hint="A remounted image can already be complete before its load event is attached. The avatar checks the element after mount."
+      >
+        <CachedAvatar />
       </Section>
 
       <Section

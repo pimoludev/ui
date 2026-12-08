@@ -126,7 +126,7 @@
 }
 
 .pimolu-table-of-contents__link[aria-current="location"] {
-  border-inline-start-color: var(--pimolu-primary);
+  border-inline-start-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   background: color-mix(
     in srgb,
@@ -134,7 +134,7 @@
     transparent
   );
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font-weight: 600;
 }

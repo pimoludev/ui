@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import ts from "typescript";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -120,7 +120,7 @@ test("all component, setup and standalone guide examples typecheck independently
     assert.doesNotMatch(source, /\b\w*VariantMap\b|\boptionsOf\b|\bpg-[\w-]+/, `${key}: private demo machinery in copied code`);
     return [path.join(website, "__snippets__", `${key}.tsx`).replaceAll("\\", "/"), source];
   }));
-  assert.equal(sources.size, 741 + Object.keys(setupExamples).length);
+  assert.equal(sources.size, 745 + Object.keys(setupExamples).length);
   const config = ts.readConfigFile(path.join(website, "tsconfig.json"), ts.sys.readFile);
   const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, website);
   options.incremental = false;
@@ -199,4 +199,23 @@ test("direct component references precede longer names and prose matches without
   assert.ok(position("components/select") < position("customization"));
   assert.deepEqual(ordered.map((entry) => entry.slug).sort(), index.map((entry) => entry.slug).sort());
   assert.equal(index[0], first);
+});
+
+test("current component copy does not describe shipped features as unpublished", async () => {
+  const additionalDir = new URL("../content/additional/", import.meta.url);
+  const authored = [
+    "../content/extended-components.ts",
+    "../content/component-setups.ts",
+    "../content/compound-setups.ts",
+    "../content/navbar-menu-setup.ts",
+    "../content/docs.ts",
+  ];
+  const additionalFiles = (await readdir(additionalDir)).filter((name) => name.endsWith(".json"));
+  const sources = await Promise.all([
+    ...authored.map((file) => readFile(new URL(file, import.meta.url), "utf8")),
+    ...additionalFiles.map((file) => readFile(new URL(file, additionalDir), "utf8")),
+  ]);
+  for (const source of sources) {
+    assert.doesNotMatch(source, /not yet published|ahead of publication/i);
+  }
 });

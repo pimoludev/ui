@@ -60,31 +60,36 @@ test("non-Default presets explicitly isolate the new semantic roles", async () =
   for (const file of files) {
     const palette = await read(`../src/presets/${file}`);
     for (const mode of ["light", "dark"]) {
-      const previousBorder = file === "adaptive.json" ? (mode === "light" ? "#8A93A8" : "#5A6378") : palette[mode].border;
-      assert.equal(palette[mode].controlBorder, previousBorder, `${file}: keep its existing functional border when defined`);
+      assert.ok(palette[mode].controlBorder, `${file}: explicit functional border`);
+      assert.ok(palette[mode].primarySoft, `${file}: explicit soft surface`);
+      assert.ok(palette[mode].primarySoftForeground, `${file}: explicit soft foreground`);
       assert.equal(palette[mode].primarySoft, palette[mode].muted);
-      assert.equal(palette[mode].primarySoftForeground, palette[mode].primary);
     }
     assert.deepEqual(pimoluPresets[file.replace(".json", "")], palette);
   }
 });
 
 test("Ink & Signal preserves all previously published non-Default palette values", async () => {
-  // Frozen beta.6 palette fingerprints, excluding only newly introduced roles.
+  // Frozen beta.6 palette fingerprints, excluding only newly introduced roles
+  // and the roles corrected for WCAG contrast: functional control borders,
+  // soft foregrounds and monochrome muted text. Their values are owned by the
+  // accessibility tests above.
   // Future intentional palette changes must explicitly review this contract.
   const fingerprints = {
-    adaptive: "e60104d1866df214cb46140e10c96808058bb5b0cbfea2b172af0b51b9a0ab05",
+    adaptive: "5b58cbd69db565067fbe7f500ba44c924c7d08c6cfa3ea7cbf52591e18f7fc27",
     cartoon: "97a2b5833d22ffcf7a67cebcc5e34994a6894389e6c13c71c64a2789d111716c",
     glass: "60dc6b07b475f3258bc636f7b0320ae545ff46aa01b7b2ee1a4ab02013f7bdd1",
     luxury: "5d4c2d40c10dffe6533a1a3f828309ba9b31cc7666d770dbe493f9b4307d921a",
-    monochrome: "5b829423fcc0e8de22a522d67f1fe072dfcf864373f543338ef6a69534d9316b",
+    monochrome: "4aba7d1d78b3ecc07dff9a8fbe118459459db4c257e2ea80ae46d820d553c21b",
     "neo-brutalism": "e3595fea56c463b8914ebd8835c43aaa56182205861799565b2a04bbd77ee2ff",
   };
   for (const [name, expected] of Object.entries(fingerprints)) {
     const source = await read(`../src/presets/${name}.json`);
+    const correctedRoles = new Set(["primarySoft", "primarySoftForeground", "controlBorder"]);
+    if (name === "monochrome") correctedRoles.add("mutedForeground");
     const previous = Object.fromEntries(["light", "dark"].map((mode) => [mode,
       Object.fromEntries(Object.entries(source[mode]).filter(([key]) =>
-        !["primarySoft", "primarySoftForeground"].includes(key) && (key !== "controlBorder" || name === "adaptive")
+        !correctedRoles.has(key)
       ).sort(([a], [b]) => a.localeCompare(b))),
     ]));
     assert.equal(createHash("sha256").update(JSON.stringify(previous)).digest("hex"), expected, name);

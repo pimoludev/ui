@@ -188,9 +188,9 @@ button.pimolu-stepper__button {
 
 .pimolu-stepper__item[data-state="active"]
   .pimolu-stepper__marker {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   box-shadow: 0 0 0 3px
     color-mix(
@@ -202,7 +202,7 @@ button.pimolu-stepper__button {
 
 .pimolu-stepper__item[data-state="complete"]
   .pimolu-stepper__marker {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   background: var(--pimolu-primary);
   color: var(--pimolu-primary-foreground);
@@ -210,9 +210,9 @@ button.pimolu-stepper__button {
 
 button.pimolu-stepper__button:hover
   .pimolu-stepper__marker {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 /* =========================================

@@ -116,7 +116,7 @@
 .pimolu-anchor .pimolu-anchor__link:hover {
   background: var(--pimolu-muted);
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   opacity: 1;
 }

@@ -164,7 +164,7 @@
 .pimolu-hero__eyebrow {
   margin: 0;
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font-size: 0.75rem;
   font-weight: 700;

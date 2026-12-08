@@ -19,7 +19,7 @@
     "secondaryForeground": "#17213b",
     "controlBorder": "rgba(255, 255, 255, 0.75)",
     "primarySoft": "rgba(255, 255, 255, 0.65)",
-    "primarySoftForeground": "#6265ef"
+    "primarySoftForeground": "#4f46e5"
   },
   "dark": {
     "primary": "#818cf8",
@@ -41,6 +41,6 @@
     "secondaryForeground": "#f8fafc",
     "controlBorder": "rgba(255, 255, 255, 0.18)",
     "primarySoft": "rgba(51, 65, 85, 0.65)",
-    "primarySoftForeground": "#818cf8"
+    "primarySoftForeground": "#a5b4fc"
   }
 }

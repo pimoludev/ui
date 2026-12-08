@@ -4,5 +4,11 @@
     "title": "Named-part customization",
     "description": "Use typed named-part hooks on this real composition. Dashed boundaries illustrate the customized root; built-in focus states remain.",
     "append": true
+  },
+  {
+    "file": "file-upload-form.tsx",
+    "title": "Native form submission",
+    "description": "Set name to mirror the selected files into a hidden input. The form reads them with FormData, so a native action or Next.js Server Action receives the uploads.",
+    "append": true
   }
 ]

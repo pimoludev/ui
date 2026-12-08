@@ -20,6 +20,26 @@ export const metadata = {
 
 </ReleaseSection>
 
+<ReleaseSection id="audit-corrections" label="Audit corrections" title="Contrast, packaging and documentation">
+
+- In the source workspace after beta.12, non-Default presets keep normal text, primary accent text and functional control borders at WCAG AA contrast. The luxury and adaptive control borders, the monochrome muted text, and the cartoon, neo-brutalism, adaptive and glass soft foregrounds were corrected. Text and icons that use the primary accent now read `--pimolu-primary-text` (also exposed as `--pimolu-link`); `--pimolu-primary` remains the solid fill. Glass control borders remain translucent by design and are a documented exception.
+
+- Package builds now include the MIT LICENSE file and clean `dist` before packing, so the next published tarball contains the licence and no stale files.
+
+- The reference copy now states that TiltedCarousel, dialog focus management, modal trigger focus, popover scrolling and select resizing ship in 0.1.0-beta.12.
+
+- Avatar reveals an image that finished loading before hydration, matching Image's cached-image handling.
+
+- FileUpload and Dropzone accept `name` and `form`; the selected files are mirrored into a hidden native input so a native form or Next.js Server Action receives them. Use `encType="multipart/form-data"` on a native form; Server Actions handle it automatically. Without `name`, they remain controlled widgets and you can build `FormData` from `onFilesChange`.
+
+- The Button reference now explains that icon-only actions pass their visible icon through `startIcon` or `endIcon` and keep an `aria-label`; `children` are visually hidden in icon-only mode.
+
+- The Quick Start now links the Next.js, React + Vite and Dashboard starters on GitHub, and the homepage points to the same three starting points.
+
+- A contrast matrix in the theme tests now checks text roles and functional control borders for every preset and mode.
+
+</ReleaseSection>
+
 <ReleaseSection id="before-release" label="Still in progress" title="Before a stable release">
 
 - The library packages are published on npm at 0.1.0-beta.12. Install the recommended release with pnpm add @pimolu/react@latest @pimolu/web-styles@latest; latest currently resolves to a beta. A component-copy CLI is not announced.

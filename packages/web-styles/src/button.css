@@ -206,6 +206,10 @@
   text-underline-offset: 3px;
 }
 
+.pimolu-button--link.pimolu-button--primary {
+  color: var(--pimolu-link, var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary))));
+}
+
 .pimolu-button--link:hover:not(:disabled) {
   text-decoration-thickness: 2px;
 }

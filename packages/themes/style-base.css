@@ -16,6 +16,11 @@
   --pimolu-neutral-hover: var(--pimolu-muted-foreground);
   --pimolu-neutral-foreground: var(--pimolu-background);
 
+  /* Text-safe primary accent. --pimolu-primary remains the solid fill. */
+  --pimolu-primary-text: var(--pimolu-primary-soft-foreground, var(--pimolu-primary));
+  --pimolu-link: var(--pimolu-primary-text);
+  --pimolu-link-hover: var(--pimolu-primary-text);
+
   /* Borders */
 
   --pimolu-control-border-width: 1px;

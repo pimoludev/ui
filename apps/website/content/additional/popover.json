@@ -8,7 +8,7 @@
   {
     "file": "popover-tall-content.tsx",
     "title": "Scrollable side panel",
-    "description": "Long content scrolls inside the panel, including when placed to the left or right. Source workspace after beta.7; not yet published on npm.",
+    "description": "Long content scrolls inside the panel, including when placed to the left or right. Available since 0.1.0-beta.12.",
     "append": true
   }
 ]

@@ -26,8 +26,8 @@ Do not use for pure component logic changes with no token/theme impact.
 Pimolu has **two distinct layers** — see `references/theme-system.md` for the full map:
 1. **Color themes** — `light` / `dark`, defined once as semantic aliases in
    `packages/themes/src/themes.json`. Not one file per theme.
-2. **Style presets** — `default`, `monochrome`, `cartoon`, `glass`, `luxury`,
-   `neo-brutalism`, each expressed by **two platform-neutral data sources**:
+2. **Style presets** — `default`, `adaptive`, `monochrome`, `cartoon`, `glass`,
+   `luxury`, `neo-brutalism`, each expressed by **two platform-neutral data sources**:
    - a colour palette `packages/themes/src/presets/<name>.json` (all except `default`),
    - a visual token set `packages/themes/src/visual/<name>.json` (keys are the exact
      `--pimolu-<key>` suffix, used verbatim; `dark` only carries overrides).

@@ -10,9 +10,9 @@ Use when exports, prop types, defaults, package entry points or peer/dependency
 ranges change.
 
 ## Public surface in this repo
-- `registry/react/index.ts` — the source entry for `@pimolu/react` (exports
-  `Button`, `PimoluProvider` and their types); the published package resolves
-  `dist/index.js` and `dist/index.d.ts`.
+- `registry/react/index.ts` — the source entry for `@pimolu/react` (exports the
+  React component families, their types and the provider); the published package
+  resolves `dist/index.js` and `dist/index.d.ts`.
 - `packages/core/index.ts` — the source entry for `@pimolu/core`
   (`createVariants`, `VariantProps`); the published package resolves `dist/`.
 - `packages/design-tokens/package.json` — exports `./tokens.json`, `./tokens.css`.

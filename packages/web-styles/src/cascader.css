@@ -95,11 +95,11 @@
 }
 
 .pimolu-cascader__trigger:hover:not(:disabled) {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-cascader__trigger:focus-visible {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   outline: 2px solid var(
     --pimolu-focus-ring,
@@ -331,7 +331,7 @@
 }
 
 .pimolu-cascader__option--selected {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
   font-weight: 500;
 }
 
@@ -352,7 +352,7 @@
 .pimolu-cascader__check {
   flex: 0 0 auto;
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font-size: 0.8125rem;
   line-height: 1;

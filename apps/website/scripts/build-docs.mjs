@@ -4,6 +4,7 @@ import { formReferences } from "../content/form-references.ts";
 import { blocks, blockClassification } from "../content/blocks.ts";
 import { normalizeDemoAssets } from "./website-demo-assets.mjs";
 import { readFile, writeFile, mkdir, readdir, cp } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -225,6 +226,12 @@ for (const component of catalog) {
   catch (error) { if (error.code === "ENOENT") component.stylesheet = null; else throw error; }
   const files = await readdir(path.join(root, component.source));
   component.tests = files.filter((name) => name.includes(".test.")).map((name) => `${component.source}/${name}`);
+  if (component.family.endsWith("-carousel")) {
+    const sharedTest = "registry/react/internal/carousel/carousel-families.test.tsx";
+    if (!component.tests.includes(sharedTest) && existsSync(path.join(root, sharedTest))) {
+      component.tests.push(sharedTest);
+    }
+  }
 }
 
 for (const entry of docNavigation) {
@@ -235,7 +242,7 @@ for (const entry of docNavigation) {
     ...entry, href: entry.slug.startsWith("components/") ? `/${entry.slug}` : entry.slug ? `/docs/${entry.slug}` : "/docs",
     keywords: component
       ? [...component.usage, ...component.accessibility, ...(setup ? [setup.title, ...setup.paragraphs, ...setup.examples.flatMap((example) => [example.title ?? "", ...(example.paragraphs ?? [])]), ...(setup.notes ?? [])] : []), ...api[component.family].flatMap((group) => group.rows.map((row) => `${row.name} ${row.description}`))]
-      : guide.sections.flatMap((section) => [section.title, ...section.paragraphs]),
+      : guide.sections.flatMap((section) => [section.title, ...section.paragraphs, ...(section.links?.flatMap((link) => [link.label, link.description ?? ""]) ?? [])]),
   });
 }
 

@@ -19,5 +19,11 @@
     "title": "Named-part customization",
     "description": "Apply local classes to stable named parts without replacing built-in states. Panel classes follow portalled content.",
     "append": true
+  },
+  {
+    "file": "button-icon-only.tsx",
+    "title": "Icon-only actions",
+    "description": "Pass the visible icon through startIcon or endIcon and keep an aria-label. children are visually hidden in icon-only mode.",
+    "append": true
   }
 ]

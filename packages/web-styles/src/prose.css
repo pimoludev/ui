@@ -170,7 +170,7 @@
 .pimolu-prose :where(a) {
   border-radius: 2px;
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font-weight: 500;
 

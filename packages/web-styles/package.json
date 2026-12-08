@@ -20,7 +20,8 @@
   ],
   "scripts": {
     "build:css": "node scripts/build.mjs",
-    "prepack": "pnpm build:css",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "pnpm clean && pnpm build:css",
     "test:css": "node --test"
   },
   "exports": {

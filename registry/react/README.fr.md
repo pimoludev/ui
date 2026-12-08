@@ -2,7 +2,7 @@
 
 **Un système. Votre signature.**
 
-Une bibliothèque de composants React pilotée par les tokens, pensée pour les interfaces qui doivent sembler intentionnelles. Pimolu fournit 129 familles de composants, sept presets visuels, des thèmes clair et sombre et une personnalisation typée par parties, sans runtime CSS-in-JS.
+Une bibliothèque de composants React pilotée par les tokens, pensée pour les interfaces qui doivent sembler intentionnelles. Pimolu fournit 137 familles de composants, sept presets visuels, des thèmes clair et sombre et une personnalisation typée par parties, sans runtime CSS-in-JS.
 
 [Documentation](https://pimolu.com/components) · [Démarrage rapide](https://pimolu.com/docs/quick-start) · [Personnalisation](https://github.com/pimoludev/ui/blob/main/docs/CUSTOMIZATION.md) · [Source](https://github.com/pimoludev/ui/tree/main/registry/react)
 
@@ -21,7 +21,7 @@ Une bibliothèque de composants React pilotée par les tokens, pensée pour les 
 
 | | |
 | --- | --- |
-| Composants | 136 familles React |
+| Composants | 137 familles React |
 | Thèmes | Clair, sombre et système |
 | Presets | default, adaptive, cartoon, glass, luxury, monochrome, neo-brutalism |
 | Style | CSS natif, variables CSS, couches optionnelles |
@@ -72,7 +72,7 @@ Le package est ESM uniquement. Son entrée inclut `"use client"` pour être impo
 | Surfaces et overlays | Card, Dialog, Drawer, Popover, Tooltip, Toast, Alert, Banner |
 | Navigation et layout | Navbar, Sidebar, Tabs, Breadcrumbs, Pagination, DashboardLayout, AppShell |
 | Données et productivité | Table, DataTable, DataGrid, TreeTable, Chart, Scheduler, Gantt, Kanban, FileManager |
-| Contenu et médias | Typography, Prose, CodeBlock, Carousel, ThumbnailCarousel, CoverflowCarousel, PeekCarousel, StackCarousel, ArcCarousel, MultiCarousel, VideoPlayer, AudioPlayer, PDFViewer, Lightbox |
+| Contenu et médias | Typography, Prose, CodeBlock, Carousel, ThumbnailCarousel, CoverflowCarousel, PeekCarousel, StackCarousel, ArcCarousel, TiltedCarousel, MultiCarousel, VideoPlayer, AudioPlayer, PDFViewer, Lightbox |
 
 ## Personnaliser une partie, pas un sélecteur
 

@@ -558,7 +558,7 @@
   background: var(--pimolu-primary);
   color: var(--pimolu-primary-foreground, #fff);
 
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 /* DISABLED OPTION */

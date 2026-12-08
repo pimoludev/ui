@@ -9,5 +9,5 @@
     "outDir": "dist"
   },
   "include": ["index.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx", "test", "dist", "node_modules"]
+  "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx", "test", "dist", "node_modules", "vitest.config.ts"]
 }

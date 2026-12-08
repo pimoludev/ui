@@ -4,5 +4,11 @@
     "title": "Named-part customization",
     "description": "Use typed named-part hooks on this real composition. Dashed boundaries illustrate the customized root; built-in focus states remain.",
     "append": true
+  },
+  {
+    "file": "avatar-cached.tsx",
+    "title": "Cached images",
+    "description": "A remounted image can already be complete before its load event is attached. Avatar reads the element after mount, so the picture appears without waiting for another load event.",
+    "append": true
   }
 ]

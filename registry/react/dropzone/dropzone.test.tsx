@@ -28,6 +28,57 @@ function dragData(files: File[] = [], types = ["Files"]) {
   return { dataTransfer: { files, types } };
 }
 
+function mockDataTransfer() {
+  const instances: Array<{
+    items: { add: ReturnType<typeof vi.fn> };
+    files: object;
+  }> = [];
+
+  class MockDataTransfer {
+    items = { add: vi.fn() };
+    files = { mockFileList: true };
+
+    constructor() {
+      instances.push(this);
+    }
+  }
+
+  vi.stubGlobal(
+    "DataTransfer",
+    MockDataTransfer as unknown as typeof DataTransfer
+  );
+
+  const descriptor = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    "files"
+  );
+
+  Object.defineProperty(HTMLInputElement.prototype, "files", {
+    configurable: true,
+    get(this: HTMLInputElement & { __mockFiles?: object }) {
+      return this.__mockFiles ?? descriptor?.get?.call(this);
+    },
+    set(this: HTMLInputElement & { __mockFiles?: object }, value: object) {
+      this.__mockFiles = value;
+    },
+  });
+
+  return {
+    instances,
+    restore() {
+      vi.unstubAllGlobals();
+
+      if (descriptor) {
+        Object.defineProperty(
+          HTMLInputElement.prototype,
+          "files",
+          descriptor
+        );
+      }
+    },
+  };
+}
+
 function mockObjectUrls() {
   const createObjectURL = vi.fn(() => "blob:preview");
   const revokeObjectURL = vi.fn();
@@ -390,5 +441,99 @@ describe("Pimolu Dropzone", () => {
     fireEvent.drop(zone, dragData([next]));
 
     expect(onFilesChange).not.toHaveBeenCalled();
+  });
+
+  it("mirrors the selected files into a hidden form input", () => {
+    const mock = mockDataTransfer();
+    const file = makeFile("brand.png");
+
+    try {
+      const { container } = render(
+        <form>
+          <Dropzone
+            name="assets"
+            defaultFiles={[file]}
+          />
+        </form>
+      );
+
+      const hidden = container.querySelector(
+        'input[name="assets"]'
+      ) as HTMLInputElement;
+
+      expect(hidden).toHaveAttribute("type", "file");
+      expect(hidden).toHaveAttribute("aria-hidden", "true");
+      expect(hidden).toHaveAttribute("tabindex", "-1");
+      expect(hidden).toHaveAttribute("multiple");
+      expect(mock.instances[0].items.add).toHaveBeenCalledWith(file);
+      expect(hidden.files).toBe(mock.instances[0].files);
+    } finally {
+      mock.restore();
+    }
+  });
+
+  it("does not render a hidden form input without a name", () => {
+    const { container } = render(<Dropzone />);
+
+    expect(
+      container.querySelectorAll('input[type="file"]')
+    ).toHaveLength(1);
+
+    expect(
+      container.querySelector("input[name]")
+    ).toBeNull();
+  });
+
+  it("updates the hidden form input when the controlled list changes", () => {
+    const mock = mockDataTransfer();
+    const first = makeFile("first.png");
+    const second = makeFile("second.png");
+
+    try {
+      const { rerender } = render(
+        <Dropzone
+          name="assets"
+          files={[first]}
+        />
+      );
+
+      rerender(
+        <Dropzone
+          name="assets"
+          files={[first, second]}
+        />
+      );
+
+      const latest = mock.instances.at(-1)!;
+
+      expect(latest.items.add).toHaveBeenCalledTimes(2);
+      expect(latest.items.add).toHaveBeenNthCalledWith(1, first);
+      expect(latest.items.add).toHaveBeenNthCalledWith(2, second);
+    } finally {
+      mock.restore();
+    }
+  });
+
+  it("forwards form and disabled to the hidden form input", () => {
+    const mock = mockDataTransfer();
+
+    try {
+      const { container } = render(
+        <Dropzone
+          name="assets"
+          form="brand-form"
+          disabled
+        />
+      );
+
+      const hidden = container.querySelector(
+        'input[name="assets"]'
+      ) as HTMLInputElement;
+
+      expect(hidden).toHaveAttribute("form", "brand-form");
+      expect(hidden).toBeDisabled();
+    } finally {
+      mock.restore();
+    }
   });
 });

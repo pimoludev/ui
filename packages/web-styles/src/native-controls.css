@@ -92,12 +92,12 @@
 
 .pimolu-native-checkbox:checked,
 .pimolu-native-checkbox:indeterminate {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
   background: var(--pimolu-primary);
 }
 
 .pimolu-native-checkbox:hover:not(:disabled) {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-native-checkbox:checked::after {

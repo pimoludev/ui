@@ -251,7 +251,7 @@
 }
 
 .pimolu-data-grid__sort-button:hover {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-data-grid__sort-button:focus-visible {
@@ -272,7 +272,7 @@
 }
 
 .pimolu-data-grid__sort-icon[data-active="true"] {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 /* =========================================
@@ -594,7 +594,7 @@
 }
 
 .pimolu-data-grid__page-size-select:hover {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-data-grid__page-size-select:focus-visible {

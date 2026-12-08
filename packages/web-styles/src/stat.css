@@ -60,7 +60,7 @@
     transparent
   );
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-stat__icon svg {

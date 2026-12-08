@@ -40,6 +40,8 @@ Le design system repose sur deux couches complémentaires. Un thème de couleurs
 
 Le rayon (`sharp`, `medium`, `round`), la densité (`compact`, `comfortable`, `spacious`) et `brandColor` se configurent indépendamment avec `PimoluProvider`. La densité ajuste les dimensions des boîtes sans réduire le texte ni les icônes. Une couleur de marque personnalisée ne recalcule pas automatiquement le premier plan et ne garantit pas le contraste : vérifiez le texte obtenu, le survol et le focus.
 
+Dans l'espace de travail source après la beta.12, chaque preset conserve ses rôles de texte standards, le texte d'accent primaire et des bordures de contrôle fonctionnelles au contraste WCAG AA. Les bordures du preset glass restent translucides par choix et constituent une exception documentée ; vérifiez-les sur votre propre fond. Le texte et les icônes qui utilisent l'accent primaire lisent `--pimolu-primary-text` (aussi exposé comme `--pimolu-link`), tandis que `--pimolu-primary` reste le remplissage solide.
+
 ```html
 <div data-pimolu-theme="dark" data-pimolu-style="glass">
   <button class="pimolu-button pimolu-button--primary pimolu-button--solid pimolu-button--md">
@@ -152,7 +154,7 @@ Les guides d’intégration expliquent comment utiliser Pimolu UI avec Next.js. 
 
 ## Personnalisation
 
-La bêta publiée comprend une entrée optionnelle `@pimolu/web-styles/layered.css` et des hooks de parties typés `classNames` sur les 136 familles, leurs sous-composants composés et leurs surfaces en portail. Les props publiques, les variables CSS sémantiques et les parties nommées permettent d'adapter les composants sans copier leur implémentation. Les anciennes entrées CSS et cibles de classes restent compatibles.
+La bêta publiée comprend une entrée optionnelle `@pimolu/web-styles/layered.css` et des hooks de parties typés `classNames` sur les 137 familles, leurs sous-composants composés et leurs surfaces en portail. Les props publiques, les variables CSS sémantiques et les parties nommées permettent d'adapter les composants sans copier leur implémentation. Les anciennes entrées CSS et cibles de classes restent compatibles.
 
 `styles.css` reste l'entrée la plus simple. Pour ne charger que le nécessaire, importez `@pimolu/web-styles/tokens.css` puis les feuilles des familles utilisées, par exemple `@pimolu/web-styles/button.css`. Ne chargez jamais `styles.css` ou `layered.css` avec `tokens.css` ou `themes.css`.
 
@@ -192,7 +194,7 @@ Un auditeur dédié, en lecture seule, protège spécifiquement le système de t
 
 ## État du projet
 
-Pimolu UI est en développement actif et a publié sa dernière prévisualisation publique, **`0.1.0-beta.12`**. La chaîne de tokens, deux thèmes de couleur, sept presets visuels et 136 familles de composants React sont présents, avec des tests et des pages de démonstration. Le registre React est la priorité actuelle ; les autres registres de plateforme ne sont pas encore implémentés. Les cinq packages de la bibliothèque sont disponibles sur npm en `0.1.0-beta.12`, avec les tags `latest` et `beta` :
+Pimolu UI est en développement actif et a publié sa dernière prévisualisation publique, **`0.1.0-beta.12`**. La chaîne de tokens, deux thèmes de couleur, sept presets visuels et 137 familles de composants React sont présents, avec des tests et des pages de démonstration. Le registre React est la priorité actuelle ; les autres registres de plateforme ne sont pas encore implémentés. Les cinq packages de la bibliothèque sont disponibles sur npm en `0.1.0-beta.12`, avec les tags `latest` et `beta` :
 
 ```bash
 pnpm add @pimolu/react@latest @pimolu/web-styles@latest
@@ -200,13 +202,13 @@ pnpm add @pimolu/react@latest @pimolu/web-styles@latest
 
 Retrouvez les cinq packages dans l'[organisation Pimolu sur npm](https://www.npmjs.com/org/pimolu).
 
-Le [site public](https://pimolu.com) comprend des guides, 142 références de composants interactives, un catalogue illustré avec recherche, des articles et releases en MDX et un showcase de projets réels. Son code Next.js App Router se trouve dans `apps/website`.
+Le [site public](https://pimolu.com) comprend des guides, 143 références de composants interactives, un catalogue illustré avec recherche, des articles et releases en MDX et un showcase de projets réels. Son code Next.js App Router se trouve dans `apps/website`.
 
 Le projet reste en bêta. Les API et tokens visuels peuvent évoluer ; les revues avec technologies d'assistance des composants complexes et l'audit visuel complet restent ouverts. Les contrôles navigateur automatisés ne constituent pas une garantie complète de conformité d'accessibilité. Consultez l'[audit qualité](docs/ai/QUALITY_AUDIT.md), l'[audit d'accessibilité du site](apps/website/ACCESSIBILITY_AUDIT.md) et le [changelog](CHANGELOG.md) pour la couverture et les limites.
 
 ## Direction visuelle et prochaines étapes
 
-Depuis **0.1.0-beta.8**, le Default publié utilise la palette **slate/indigo** : les couleurs précédentes de fond, surface, primaire, survol et statuts dans les deux modes, avec le texte secondaire clair assombri à `#607087` pour le contraste sur les surfaces atténuées. Les rôles DM Sans / Newsreader / IBM Plex Mono, les rayons, les espacements, les animations et les mises en page récents restent en place, tout comme `control-border` et les rôles d'accent doux. **C'est la direction Default assumée**, pas une solution provisoire : la palette Ink & Signal testée en beta.7 n'est pas adoptée et aucun huitième preset n'est ajouté. Lors d'une mise à jour depuis beta.7, vérifiez les couleurs, les rayons et la typographie dans votre application ; les autres presets nommés conservent leurs palettes.
+Depuis **0.1.0-beta.8**, le Default publié utilise la palette **slate/indigo** : les couleurs précédentes de fond, surface, primaire, survol et statuts dans les deux modes, avec le texte secondaire clair assombri à `#607087` pour le contraste sur les surfaces atténuées. Les rôles DM Sans / Newsreader / IBM Plex Mono, les rayons, les espacements, les animations et les mises en page récents restent en place, tout comme `control-border` et les rôles d'accent doux. **C'est la direction Default assumée**, pas une solution provisoire : la palette Ink & Signal testée en beta.7 n'est pas adoptée et aucun huitième preset n'est ajouté. Lors d'une mise à jour depuis beta.7, vérifiez les couleurs, les rayons et la typographie dans votre application ; les autres presets nommés conservent leur caractère et leurs rôles de palette, avec des bordures de contrôle fonctionnelles et des premiers plans doux corrigés pour le contraste dans l'espace de travail source après la beta.12.
 
 L'**Identity Kit** est disponible sur le site à l'adresse [pimolu.com/identity-kit](https://pimolu.com/identity-kit). Il part d'un preset, ajuste la couleur de marque, le rayon et la densité, prévisualise de vrais composants puis exporte des variables CSS et du JSON. C'est un outil du site dans le workspace source : il génère une surcharge pour votre application et n'ajoute pas une seconde API de thème aux packages publiés.
 

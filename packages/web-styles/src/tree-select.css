@@ -96,11 +96,11 @@
 }
 
 .pimolu-tree-select__trigger:hover:not(:disabled) {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-tree-select__trigger:focus-visible {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   outline: 2px solid var(
     --pimolu-focus-ring,
@@ -329,7 +329,7 @@
     var(--pimolu-background)
   );
 
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   outline: 2px solid var(
     --pimolu-focus-ring,
@@ -399,7 +399,7 @@
 }
 
 .pimolu-tree-select__option--selected {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
   font-weight: 500;
 }
 
@@ -475,7 +475,7 @@
 .pimolu-tree-select__check {
   flex: none;
 
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font-size: 0.8125rem;
   line-height: 1;

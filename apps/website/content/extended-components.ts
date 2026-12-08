@@ -99,8 +99,8 @@ export const extendedComponents = [
     "description": "Switch between a few mutually exclusive views.",
     "usage": [
       "Keep options short and use a Select when the list becomes long.",
-      "The workspace adds a CSS sliding indicator. Use animated=false to disable it, classNames.indicator to customize its surface, and --pimolu-segmented-indicator-duration / --pimolu-segmented-indicator-easing for timing. Reduced motion always wins.",
-      "Options stay on one track and overflow remains scrollable. showScrollbar changes only the native bar visibility, never wrapping or scroll access. For vertical scrolling, use orientation=vertical and a bounded style.maxHeight. These additions ship in 0.1.0-beta.4."
+      "A native CSS sliding indicator is available. Use animated=false to disable it, classNames.indicator to customize its surface, and --pimolu-segmented-indicator-duration / --pimolu-segmented-indicator-easing for timing. Reduced motion always wins.",
+      "Options stay on one track and overflow remains scrollable. showScrollbar changes only the native bar visibility, never wrapping or scroll access. For vertical scrolling, use orientation=vertical and a bounded style.maxHeight."
     ],
     "accessibility": [
       "Name the control and ensure selected state remains clear without color."
@@ -167,7 +167,7 @@ export const extendedComponents = [
     "description": "Grouped destinations for a product navigation bar.",
     "usage": [
       "Use navigation links with actual destinations rather than command handlers.",
-      "In the source workspace after npm beta.7, openOnHover opts in to mouse disclosure after a short delay without moving focus. The default remains click-only. Click/touch, ArrowDown, Escape and named-part customization remain available; hover menus close when focus leaves the navigation."
+      "openOnHover opts in to mouse disclosure after a short delay without moving focus. The default remains click-only. Click/touch, ArrowDown, Escape and named-part customization remain available; hover menus close when focus leaves the navigation."
     ],
     "accessibility": [
       "Label the navigation region and check keyboard opening, dismissal and focus return."
@@ -418,7 +418,8 @@ export const extendedComponents = [
     },
     "description": "Attach supporting documents to a request.",
     "usage": [
-      "Accepted types and size checks improve feedback; validate uploads again on the server."
+      "Accepted types and size checks improve feedback; validate uploads again on the server.",
+      "Set name to mirror the selected files into a hidden file input and submit them with a native form or Next.js Server Action. Without name, build FormData from onFilesChange. A native form needs encType=\"multipart/form-data\"."
     ],
     "accessibility": [
       "Keep a labelled file-input path, clear rejection messages and accessible removal actions."
@@ -431,7 +432,8 @@ export const extendedComponents = [
     },
     "description": "Upload and review a collection of brand assets.",
     "usage": [
-      "Support file selection as well as dragging, and keep upload/network state in the application."
+      "Support file selection as well as dragging, and keep upload/network state in the application.",
+      "Set name to mirror the selected files into a hidden file input and submit them with a native form or Next.js Server Action. Without name, build FormData from onFilesChange. A native form needs encType=\"multipart/form-data\"."
     ],
     "accessibility": [
       "Keyboard users need the same file-picker path and rejection information as pointer users."
@@ -601,7 +603,8 @@ export const extendedComponents = [
     },
     "description": "People and teams with image and fallback identities.",
     "usage": [
-      "Use fallbacks for unavailable images and keep group overflow informative."
+      "Use fallbacks for unavailable images and keep group overflow informative.",
+      "A server-rendered or cached image can complete before hydration attaches its load event. Avatar checks the element after mount and reveals the picture without waiting for onLoad."
     ],
     "accessibility": [
       "Provide useful names when the avatar conveys identity; decorative portraits can have empty alternative text."
@@ -723,7 +726,7 @@ export const extendedComponents = [
       "Keep navigation explicit; autoplay must be optional and pauseable when enabled. Touch swipes, dots and controls stay synchronized in RTL; horizontal arrow keys mirror the reading direction.",
       "Choose Carousel for a straightforward gallery with timed autoplay. TiltedCarousel offers continuous scroll for decorative rails. The other layouts advance on user input.",
       "showControlsOnMobile={false} hides the arrows below 640px when a swipe-first layout is enough; dots and the keyboard remain. Arrows centre on the visible viewport rather than the footer row.",
-      "The current workspace also omits the autoplay button when there is only one slide."
+      "The autoplay button is also omitted when there is only one slide."
     ],
     "accessibility": [
       "Test previous/next and slide announcements, and respect reduced-motion preferences."
@@ -740,8 +743,7 @@ export const extendedComponents = [
       "Compose ThumbnailCarousel with CarouselContent, CarouselSlide, CarouselPrevious, CarouselNext, CarouselThumbnails and CarouselThumbnail. The rail and the arrow keys use the same engine state.",
       "Pass loop, index/defaultIndex and onIndexChange like the other families. gap controls the slide spacing; the thumbnail rail keeps its own compact spacing.",
       "Thumbnail images use a 1 / 1 crop by default, adjustable with --pimolu-carousel-thumbnail-aspect-ratio, so mixed source ratios keep a uniform rail. classNames.thumbnailImage targets the image; classNames.thumbnail remains the button.",
-      "In the current workspace, a single image renders without arrows or a thumbnail rail.",
-      "Available since 0.1.0-beta.9: the carousel families install from the published packages."
+      "a single image renders without arrows or a thumbnail rail.",
     ],
     "accessibility": [
       "Every thumbnail is a real button with aria-current, so pointer and keyboard users can switch the collection.",
@@ -758,8 +760,7 @@ export const extendedComponents = [
     "usage": [
       "CoverflowCarousel positions every slide from the active index instead of scrolling a track. Use CarouselContent, CarouselSlide and the shared controls.",
       "The active card and immediate neighbours stay interactive. Cards rendered farther behind them are skipped by the keyboard and assistive technology.",
-      "In the current workspace, a single slide renders without arrows or pagination.",
-      "Available since 0.1.0-beta.9: the carousel families install from the published packages."
+      "a single slide renders without arrows or pagination.",
     ],
     "accessibility": [
       "Check that arrow keys, dots and buttons move one shared index and that hidden cards are not announced as current.",
@@ -777,8 +778,7 @@ export const extendedComponents = [
       "PeekCarousel keeps a scroll-snap rail while the active card is centred. Use CarouselSlide for each card and the shared controls for navigation.",
       "The family defaults to centred alignment and a compact slide width, so the next and previous cards stay visible. gap controls the space between cards.",
       "slideWidth accepts any CSS length, for example min(320px, 78vw), when the default peeking card is too wide. showControlsOnMobile={false} hides the arrows below 640px.",
-      "In the current workspace, a single slide renders without arrows or pagination.",
-      "Available since 0.1.0-beta.9: the carousel families install from the published packages."
+      "a single slide renders without arrows or pagination.",
     ],
     "accessibility": [
       "Swipe, dots, buttons and arrow keys must keep the same active card; check the active slide's aria-current.",
@@ -795,8 +795,7 @@ export const extendedComponents = [
     "usage": [
       "StackCarousel positions every slide from the active index. Compose CarouselContent, CarouselSlide, the shared controls and CarouselDots.",
       "Only the top card is interactive. Its underlying cards come forward through the carousel controls and are skipped by the keyboard until they reach the top.",
-      "In the current workspace, a single slide renders without arrows or pagination.",
-      "Available since 0.1.0-beta.9: the carousel families install from the published packages."
+      "a single slide renders without arrows or pagination.",
     ],
     "accessibility": [
       "Verify that pointer-inert cards are not reachable by Tab and that the active card is announced once.",
@@ -813,8 +812,7 @@ export const extendedComponents = [
     "usage": [
       "ArcCarousel fans the cards around the active index. Use CarouselContent, CarouselSlide and the shared controls; gap changes the card spacing.",
       "Below 640px the outer cards leave the stage and the active pair remains visible. The active card stays upright and closest to the viewer.",
-      "In the current workspace, a single slide renders without arrows or pagination.",
-      "Available since 0.1.0-beta.9: the carousel families install from the published packages."
+      "a single slide renders without arrows or pagination.",
     ],
     "accessibility": [
       "Check the active card, dots and arrow buttons at narrow widths where outer cards are hidden.",
@@ -834,7 +832,7 @@ export const extendedComponents = [
       "Use autoScroll for decorative cards. The rail stays manual if cards contain common interactive elements or explicit HTML IDs. Extra copies are visual only and hidden from assistive technology. autoScrollDirection sets the physical direction and speed sets pixels per second.",
       "The automatic rail runs only when its cards overflow. It pauses on hover or focus. Its built-in button returns to manual navigation while paused; customize it with pauseLabel, resumeLabel and classNames.playback. Reduced motion keeps the manual controls available.",
       "In manual mode, swiping, arrows, dots and keyboard navigation share the same page index. Use index and onIndexChange to control it. Navigation is omitted when the cards fit. On narrow screens, the controls sit below the cards to keep the card content clear.",
-      "TiltedCarousel and its stylesheet @pimolu/web-styles/tilted-carousel.css are available in the current workspace ahead of publication."
+      "TiltedCarousel and its stylesheet @pimolu/web-styles/tilted-carousel.css are available since 0.1.0-beta.12."
     ],
     "accessibility": [
       "Give the rail an aria-label. Focus the viewport to use ArrowLeft, ArrowRight, Home or End. Use the pause button to turn continuous motion off."
@@ -850,10 +848,9 @@ export const extendedComponents = [
     "usage": [
       "MultiCarousel shows slidesPerView cards at once. Use CarouselContent, CarouselSlide and the shared controls for paging.",
       "The track keeps one active index while several cards remain visible. gap controls the space between cards; loop wraps the page navigation.",
-      "In the current workspace, a product rail with slidesPerView={3} or {4} keeps each card at its column width on wide screens, even after a filter leaves only one or two products. The cards centre as a group when they fit.",
+      "a product rail with slidesPerView={3} or {4} keeps each card at its column width on wide screens, even after a filter leaves only one or two products. The cards centre as a group when they fit.",
       "Arrows and pagination appear only when the rail has a reachable second page. They update when the container resizes or products are added or removed, and the active page resets to the nearest valid page when the current one disappears. Remove any local flex-grow workaround after upgrading to a release that includes this fix.",
       "slideAppearance=\"plain\" removes the built-in slide border, background and clipping when each application card owns its frame and hover transform. showControlsOnMobile={false} hides the arrows below 640px; swipe, dots and the keyboard remain.",
-      "Available since 0.1.0-beta.9: the carousel families install from the published packages."
     ],
     "accessibility": [
       "Verify that the visible page, dots and previous/next controls describe the same selection at every viewport width.",
@@ -1470,7 +1467,6 @@ export const extendedComponents = [
     "usage": [
       "Compose ModalTrigger and ModalContent with a title and description. Size caps the panel from sm to xl; Dialog remains the lighter name for the same interaction in existing applications.",
       "Use open/onOpenChange when your workflow owns dismissal. ModalClose wraps an existing button without creating a nested button, and a non-focusable trigger child receives tabIndex and a button role automatically.",
-      "Available since 0.1.0-beta.9: the Modal family installs from the published packages."
     ],
     "accessibility": [
       "Use ModalTitle to name the panel and ModalDescription for context. Focus is trapped, Escape and the overlay dismiss by default, the page cannot scroll behind the panel, and focus returns to the trigger.",

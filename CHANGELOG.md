@@ -4,6 +4,41 @@ All notable changes to Pimolu UI. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+- EN: Avatar now reveals an image that finished loading before hydration,
+  matching Image's cached-image handling. FileUpload and Dropzone accept
+  `name`/`form` and mirror their controlled file list into a hidden native
+  input for native forms and Next.js Server Actions. The Button reference now
+  documents that icon-only actions pass their visible icon through
+  `startIcon`/`endIcon` and keep an `aria-label`.
+- FR : Avatar révèle désormais une image terminée avant l'hydratation, comme le
+  fait déjà Image pour les images en cache. FileUpload et Dropzone acceptent
+  `name`/`form` et recopient leur liste de fichiers contrôlée dans un input
+  natif caché pour les formulaires natifs et les Server Actions Next.js. La
+  référence Button précise que les actions icon-only passent leur icône visible
+  par `startIcon`/`endIcon` et conservent un `aria-label`.
+
+- EN: Accessibility and release hygiene pass. Non-Default presets now keep normal
+  text, primary accent text (through `--pimolu-primary-text` and
+  `--pimolu-link`) and functional control borders at WCAG AA contrast; glass
+  control borders remain a documented translucent exception. Theme tests cover
+  every preset and mode. The five library packages now include their MIT
+  LICENSE file, so the next published tarballs contain it; package builds clean
+  `dist` before packing, and `vitest.config` declarations are no longer emitted.
+  Documentation now reflects that TiltedCarousel, dialog focus management, modal
+  trigger focus, popover scrolling and select resizing ship in 0.1.0-beta.12.
+- FR : Passe d'accessibilité et d'hygiène de release. Les presets non-Default
+  conservent désormais un texte normal, le texte d'accent primaire (via
+  `--pimolu-primary-text` et `--pimolu-link`) et des bordures de contrôle
+  fonctionnelles au contraste WCAG AA ; les bordures du preset glass restent une
+  exception translucide documentée. Les tests de thèmes couvrent chaque preset
+  et chaque mode. Les cinq packages de la bibliothèque incluent désormais leur
+  fichier MIT LICENSE, afin que les prochains tarballs publiés le contiennent ;
+  les builds nettoient `dist` avant le pack et les déclarations `vitest.config`
+  ne sont plus émises. La documentation indique désormais que TiltedCarousel, la
+  gestion du focus des dialogues, le focus des déclencheurs de modal, le
+  défilement des popovers et le redimensionnement des select sont livrés dans
+  0.1.0-beta.12.
+
 ## [0.1.0-beta.12] — 2026-11-27
 
 Preview release. Tag: `v0.1.0-beta.12`. All five library packages are published on
@@ -22,7 +57,7 @@ review stay open.
   navigateur SEO vérifie que chaque `<loc>` a un `<lastmod>` valide et qu'aucune
   route d'aperçu n'est indexée.
 
-- EN: In the source workspace, not yet published on npm, `TiltedCarousel` joins
+- EN: New in 0.1.0-beta.12, `TiltedCarousel` joins
   the carousel families. It arranges slides in a scroll-snap rail with visible
   gaps, each card keeping a deterministic tilt, and reuses the shared
   `CarouselProvider` engine, named parts and accessible controls. `tilt` sets
@@ -38,8 +73,7 @@ review stay open.
   page never leaves an empty rail. The stylesheet is
   available as `@pimolu/web-styles/tilted-carousel.css` and the website
   reference includes live playground examples.
-- FR : Dans l'espace de travail source, pas encore publié sur npm,
-  `TiltedCarousel` rejoint les familles de carrousels. Il dispose les
+- FR : Nouveau dans 0.1.0-beta.12, `TiltedCarousel` rejoint les familles de carrousels. Il dispose les
   diapositives sur un rail à défilement avec des espaces visibles, chaque carte
   conservant une inclinaison déterministe, et réutilise le moteur
   `CarouselProvider`, les parties nommées et les commandes accessibles

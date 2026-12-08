@@ -185,7 +185,7 @@
   border-radius: var(--pimolu-radius-sm, 4px);
 
   background: transparent;
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font: inherit;
   font-size: 0.8125rem;

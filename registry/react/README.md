@@ -2,7 +2,7 @@
 
 **One system. Your signature.**
 
-A token-first React component library for interfaces that need to feel intentional. Pimolu ships 136 component families, seven visual presets, light and dark themes, and typed named-part styling without a CSS-in-JS runtime.
+A token-first React component library for interfaces that need to feel intentional. Pimolu ships 137 component families, seven visual presets, light and dark themes, and typed named-part styling without a CSS-in-JS runtime.
 
 [Documentation](https://pimolu.com/components) · [Quick start](https://pimolu.com/docs/quick-start) · [Identity Kit](https://pimolu.com/identity-kit) · [Showcase](https://pimolu.com/showcase) · [Customization](https://github.com/pimoludev/ui/blob/main/docs/CUSTOMIZATION.md) · [Source](https://github.com/pimoludev/ui/tree/main/registry/react)
 
@@ -21,14 +21,14 @@ A token-first React component library for interfaces that need to feel intention
 
 | | |
 | --- | --- |
-| Components | 136 React families |
+| Components | 137 React families |
 | Themes | Light, dark and system |
 | Presets | default, adaptive, cartoon, glass, luxury, monochrome, neo-brutalism |
 | Styling | Plain CSS, CSS variables, optional cascade layers |
 | Customization | Typed `classNames` on every family and compound part |
 | Framework | React 18 and 19, Next.js App Router |
 | Distribution | ESM, TypeScript declarations, `"use client"` entry |
-| Package size | One tree-shakeable ESM entry; shared or per-component CSS |
+| Package size | One compiled ESM entry; shared or per-component CSS |
 
 ## Install
 
@@ -90,7 +90,7 @@ Per-family sheets include the shared motion policy, so a standalone `motion.css`
 | Surfaces and overlays | Card, Dialog, Drawer, Popover, Tooltip, Toast, Alert, Banner |
 | Navigation and layout | Navbar, Sidebar, Tabs, Breadcrumbs, Pagination, DashboardLayout, AppShell |
 | Data and productivity | Table, DataTable, DataGrid, TreeTable, Chart, Scheduler, Gantt, Kanban, FileManager |
-| Content and media | Typography, Prose, CodeBlock, Carousel, ThumbnailCarousel, CoverflowCarousel, PeekCarousel, StackCarousel, ArcCarousel, MultiCarousel, VideoPlayer, AudioPlayer, PDFViewer, Lightbox |
+| Content and media | Typography, Prose, CodeBlock, Carousel, ThumbnailCarousel, CoverflowCarousel, PeekCarousel, StackCarousel, ArcCarousel, TiltedCarousel, MultiCarousel, VideoPlayer, AudioPlayer, PDFViewer, Lightbox |
 
 ## Customize a part, not a selector
 

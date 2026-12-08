@@ -39,6 +39,16 @@ export interface PimoluDropzoneProps
   onFilesChange?: (files: File[]) => void;
 
   /**
+   * Native form field name. When set, the selected files are mirrored into a
+   * hidden file input so a native form or Next.js Server Action receives them.
+   * Omit it to keep Dropzone as a controlled widget.
+   */
+  name?: string;
+
+  /** Associates the hidden form input with a form outside this component. */
+  form?: string;
+
+  /**
    * Native accept string, for example `"image/*,.pdf"`. Used both by the
    * file input and by the validation of dropped or selected files.
    */

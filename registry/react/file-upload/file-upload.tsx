@@ -17,6 +17,7 @@ import type {
 } from "./file-upload.types";
 
 import { FilePreview } from "../internal/file-preview";
+import { useFormFileInput } from "../internal/use-form-file-input";
 
 /* =========================================
    HELPERS
@@ -200,6 +201,9 @@ export const FileUpload = forwardRef<
     maxFiles,
     maxSize,
 
+    name,
+    form,
+
     disabled = false,
     label,
     description,
@@ -238,6 +242,8 @@ export const FileUpload = forwardRef<
   >([]);
 
   const currentFiles = isControlled ? files : internalFiles;
+
+  const formInputRef = useFormFileInput(currentFiles, name);
 
   const hasError = Boolean(error);
 
@@ -390,6 +396,20 @@ export const FileUpload = forwardRef<
         aria-describedby={describedBy}
         onChange={handleInputChange}
       />
+
+      {name && (
+        <input
+          ref={formInputRef}
+          className="pimolu-file-upload__form-input"
+          type="file"
+          name={name}
+          form={form}
+          multiple={multiple}
+          disabled={disabled}
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+      )}
 
       {currentFiles.length === 0 ? (
         <div className={mergeClasses("pimolu-file-upload__empty", partClasses.empty)}>

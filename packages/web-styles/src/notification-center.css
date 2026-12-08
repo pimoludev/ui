@@ -145,7 +145,7 @@
   border: 0;
 
   background: transparent;
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font: inherit;
   font-size: 0.75rem;
@@ -217,7 +217,7 @@
 }
 
 .pimolu-notification-center__tab[aria-selected="true"] {
-  border-block-end-color: var(--pimolu-primary);
+  border-block-end-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   color: var(--pimolu-foreground);
 }
@@ -354,7 +354,7 @@
 }
 
 .pimolu-notification-center__item-title--button:hover {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-notification-center__item-title--button:focus-visible {
@@ -420,7 +420,7 @@
   border: 0;
 
   background: transparent;
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   font: inherit;
   font-size: 0.6875rem;

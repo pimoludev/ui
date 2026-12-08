@@ -175,7 +175,7 @@
 }
 
 .pimolu-data-table__sort-button:hover {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-data-table__sort-button:focus-visible {
@@ -196,7 +196,7 @@
 }
 
 .pimolu-data-table__sort-icon[data-active="true"] {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 /* =========================================

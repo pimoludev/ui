@@ -1,5 +1,28 @@
 # Audit technique d’accessibilité — 21 octobre 2026
 
+## Contraste des presets — 8 décembre 2026
+
+Un calcul WCAG 2.x a couvert les sept presets en clair et en sombre : paires de texte, anneau de focus et bordures de contrôle fonctionnelles. Les corrections suivantes sont dans l'espace de travail source après beta.12 :
+
+- luxury : `controlBorder` `#d8c9b3` → `#968b7c` en clair, `#675743` → `#7b6850` en sombre.
+- adaptive : `controlBorder` `#8A93A8` → `#868fa3` en clair, `#5A6378` → `#5d667c` en sombre ; `primarySoftForeground` sombre `#7C77F0` → `#807bf7`.
+- monochrome : `mutedForeground` clair `#737373` → `#707070`.
+- cartoon : `primarySoftForeground` clair `#ffbd2e` → `#8b6719`.
+- neo-brutalism : `primarySoftForeground` clair `#dfff57` → `#627026`.
+- glass : `primarySoftForeground` `#6265ef` → `#4f46e5` en clair, `#818cf8` → `#a5b4fc` en sombre.
+
+Les paires de texte atteignent 4,5:1 et les bordures de contrôle fonctionnelles 3:1 sur les surfaces opaques. Le texte et les icônes d'accent primaire utilisent `--pimolu-primary-text` (alias `--pimolu-link`), qui résout une nuance lisible ; `--pimolu-primary` reste le remplissage solide. Le preset glass conserve une bordure translucide décorative : c'est une exception documentée, à vérifier sur le fond réel de l'application.
+
+Validation : `pnpm test:themes` exécute désormais la matrice de contraste complète. Limite : ce calcul ne remplace pas une revue visuelle de chaque preset ni un test avec lecteur d'écran. Les combinaisons de ton `link` ou `outline` sur les rôles warning et success restent à vérifier individuellement, car elles utilisent la couleur du ton comme texte.
+
+## Boutons icon-only et images en cache — 8 décembre 2026
+
+La référence Button précise désormais que l'icône visible d'un bouton `iconOnly` passe par `startIcon` ou `endIcon`, que `children` sont masqués visuellement et qu'un `aria-label` reste nécessaire. Aucun changement de comportement : l'API et les tests existants étaient déjà corrects, la documentation était incomplète.
+
+Avatar vérifie désormais l'élément image après le montage lorsque `complete` et `naturalWidth` indiquent une image déjà chargée. Une image en cache ou rendue côté serveur ne reste donc plus bloquée sur les initiales. Le test dédié couvre l'image en cache et l'image cassée déjà complète.
+
+FileUpload et Dropzone acceptent `name` et `form` et recopient la liste contrôlée dans un input natif caché via `DataTransfer`, pour les formulaires natifs et les Server Actions Next.js. Sans `name`, le comportement contrôlé existant est inchangé.
+
 ## Galeries à une page et restauration du focus — 25 novembre 2026
 
 Les variantes de carrousel ne rendent plus de flèches ni de pagination quand une

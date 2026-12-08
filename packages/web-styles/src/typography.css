@@ -122,7 +122,7 @@
 }
 
 .pimolu-typography--tone-primary {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-typography--tone-success {

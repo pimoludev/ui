@@ -170,7 +170,7 @@
 }
 
 .pimolu-transfer__search-input:focus-visible {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   outline: 2px solid var(
     --pimolu-focus-ring,
@@ -368,7 +368,7 @@
 
 .pimolu-transfer__move:hover:not(:disabled) {
   background: var(--pimolu-muted);
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-transfer__move:focus-visible {

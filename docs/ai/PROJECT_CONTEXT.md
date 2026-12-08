@@ -1,6 +1,6 @@
 # Pimolu UI — technical context
 
-Updated: 2026-11-05. This folder describes the local repository and is the
+Updated: 2026-12-08. This folder describes the local repository and is the
 starting point for the next sessions. Re-read the relevant source before any
 change: these notes do not replace it. Product positioning, the Pimolu design
 grammar and the Identity Kit direction live in
@@ -14,14 +14,14 @@ grammar and the Identity Kit direction live in
 - Two colour modes (`light`, `dark`) plus `system`; seven presets: `default`,
   `monochrome`, `cartoon`, `glass`, `luxury`, `neo-brutalism` and `adaptive`
   (candidate palette, not yet adopted as Default).
-- 136 React component families exported by `registry/react/index.ts`, each shown
+- 137 React component families exported by `registry/react/index.ts`, each shown
   in the playground. The website's Next.js guide documents App Router integration;
   framework starter templates are maintained in separate repositories.
 - Three design dimensions are independent of the preset: radius
   (`data-pimolu-radius`), density (`data-pimolu-density`) and a brand colour
   carried by `PimoluProvider`.
 - `apps/website` is the Next.js App Router site: workspace integration,
-  homepage, guides under `/docs`, an illustrated catalog and **142 live component
+  homepage, guides under `/docs`, an illustrated catalog and **143 live component
   references** under `/components`, a development-status `/releases` page and a
   `/showcase` collection of real projects authored in `content/showcase.ts`.
   `/blocks` lists 141 authored compositions, including 17 authentication
@@ -86,6 +86,17 @@ documentation, developer tooling, AI integrations and MCP. Those targets are not
 features present in the repository.
 
 ## Latest library and website iteration
+
+- Audit corrections after beta.12: every preset now keeps normal text, primary
+  accent text and functional control borders at WCAG AA contrast (glass borders
+  remain a documented translucent exception); the five packages ship their MIT
+  LICENSE and clean `dist` before packing; `vitest.config` declarations are
+  excluded; the website copy no longer describes beta.12 features as unpublished;
+  counters are 137 source families and 143 references. Avatar also reveals cached
+  images after hydration, FileUpload and Dropzone accept native `name`/`form`
+  submission, and the Button reference documents icon-only `startIcon` usage.
+  See `ACCESSIBILITY_AUDIT.md` for the contrast matrix and `CHANGELOG.md` for the
+  bilingual summary.
 
 - Ink & Signal ships in npm beta.7. After that release, the source workspace
   restores the Default slate/indigo colors from commit f01aca8 in light and dark,
@@ -184,7 +195,7 @@ features present in the repository.
 - Kanban full columns no longer mark operable cards aria-disabled. Capacity checks remain on additions/moves.
 - Scheduler exposes one grid Tab entry, arrows including RTL, Home/End, Control+Home/End and F2/Escape.
   Returning from a cell action with Shift+Tab restores grid navigation. Timed events are separate controls.
-- Website references now provide **at least four examples per reference, 667 total**. Additional compositions are extracted
+- Website references now provide **741 component example snippets and 745 copied snippets including guides**. Additional compositions are extracted
   from Playground sections or authored in `apps/website/components/docs/additional/`, selected by
   `apps/website/content/additional/*.json`. Generator: `scripts/build-additional-examples.mjs` in that app.
   Generated files remain ignored. Source API accepts generated ids only; unknown previews return 404.
@@ -193,7 +204,7 @@ features present in the repository.
 ### Website reader experience
 
 Customization additions available in 0.1.0-beta.4: opt-in
-`@pimolu/web-styles/layered.css`; typed additive `classNames` maps across all 136
+`@pimolu/web-styles/layered.css`; typed additive `classNames` maps across all 137
 families and their rendered subcomponents; panel
 `style` on the two modal content components. Select's styled trigger now honors
 its existing `style` prop. Legacy class targets and the plain CSS entry remain.
@@ -231,8 +242,8 @@ runs in an isolated preview document to prevent the outer tab styles from changi
 `ScrollOutline` controls TableOfContents for catalogue categories and article sections; article
 outlines are keyed by route. Application-layout CSS details are not shown to readers.
 `SiteAppearance` owns header preset selection and the light/dark icon toggle; device mode remains
-available in its popup. `/themes` redirects to `/docs/theming`. Search has 314 destinations and the sitemap 321 paths.
-The docs generator runs `scripts/simplify-example.mjs` on all 532 copied examples: variant maps are
+available in its popup. `/themes` redirects to `/docs/theming`. Search has 318 destinations and the sitemap 325 paths.
+The docs generator runs `scripts/simplify-example.mjs` on all 745 copied examples: variant maps are
 expanded at build time, Playground layout classes become Tailwind utilities and sibling sections
 receive a gap. Supplemental previews render the same generated modules. Tests compile every copied
 snippet as an independent TypeScript module. TabsDemo owns presentation controls; TabsExample is
@@ -247,7 +258,7 @@ DropdownMenu focuses the first enabled command from its actual portal mount call
 preventScroll, rather than an effect that can run before the portal exists.
 
 Website examples also run through `apps/website/scripts/format-example.mjs` (syntax-aware wrapping
-and TypeScript indentation). All 532 outputs must be stable, independently compilable and have no
+and TypeScript indentation). All 745 outputs must be stable, independently compilable and have no
 line over 140 characters. Preserve the exact values of strings and embedded assets when wrapping.
 A viewport-edge SplitButton demonstration is in its Playground page; the website browser regression
 checks menu visibility, disabled commands, initial focus, Escape and RTL.
@@ -301,7 +312,7 @@ live in `AGENTS.md` and `.agents/skills/`.
 ### Website demo navigation and compact appearance (2026-10-22)
 
 `readyExample` in `apps/website/components/docs/example-ready.tsx` provides the common website-only
-link boundary for all 532 examples. It cancels site/external navigation, including React portals,
+link boundary for all 745 examples. It cancels site/external navigation, including React portals,
 without stopping component event handlers; valid example-local fragments and genuine downloads
 remain functional. Keep this mechanism out of the generated copyable snippets and public library.
 The site header is sticky; section/sidebar/outline offsets account for its height. The appearance
@@ -322,9 +333,9 @@ remounts. See the newest website IMPLEMENTATION_PROGRESS entry for executed chec
 
 ## Navigation and chart references (2026-10-24)
 
-The library still exports 136 source families. The website splits the existing
+The library still exports 137 source families. The website splits the existing
 Chart family into BarChart, LineChart, AreaChart, DonutChart and Sparkline (133
-references / 532 component examples). `/components/chart` is a chart selection
+references / 741 component examples). `/components/chart` is a chart selection
 guide, and old chart preview addresses redirect while preserving appearance.
 The generator uses `source` / `playgroundFamily` rather than inventing folders.
 
@@ -375,12 +386,12 @@ brand colour, radius and density are previewed on real components in light or
 dark, with a WCAG contrast readout and CSS/JSON/usage exports. It generates an
 application override and adds no second theming API to the published packages.
 The theming guide and quick start link to it, the header and footer list it, and
-the sitemap and search index include it (314 destinations, 321 sitemap paths).
+the sitemap and search index include it (318 destinations, 325 sitemap paths).
 
 The Default palette decision is closed: slate/indigo stays the committed Default,
 Ink & Signal is not adopted, Mineral is not pursued and no eighth preset is
 added. DESIGN_DIRECTION.md, DESIGN_SYSTEM.md, both READMEs and the website guides
-state the same decision. The npm README now reports 136 families (it said 129),
+state the same decision. The npm README now reports 137 families (it said 129),
 links the Identity Kit and the published starters, and documents per-family CSS
 entry points next to `styles.css`.
 

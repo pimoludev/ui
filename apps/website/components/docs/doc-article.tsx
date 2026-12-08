@@ -50,6 +50,12 @@ export function DocArticle({ slug, initialSettings }: { slug: string; initialSet
       {guide ? guide.sections.map((section) => <section key={section.id} id={section.id} className="docs-section docs-guide-section">
         <h2>{section.title}</h2>
         {section.paragraphs.map((text) => <p key={text}>{emphasizeGuideText(slug, text).map((part, index) => part.kind === "code" ? <code key={index}>{part.text}</code> : part.kind === "important" ? <strong key={index}>{part.text}</strong> : part.text)}</p>)}
+        {section.links?.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {section.links.map((link) => <li key={link.href} className="rounded-lg border border-border p-4">
+            <Link href={link.href} external={link.href.startsWith("http")}>{link.label}</Link>
+            {link.description && <p className="text-sm text-muted mt-2">{link.description}</p>}
+          </li>)}
+        </ul> : null}
         {slug === "colors" && section.id === "palette" && <ColorReference />}
         {slug === "agents" && section.id === "llms" && <Link href="/llms.txt">Open the documentation map →</Link>}
         {slug === "agents" && section.id === "context" && <Link href="https://github.com/pimoludev/ui/blob/dev/AGENTS.md" external>Repository agent instructions</Link>}

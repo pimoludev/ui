@@ -69,6 +69,23 @@
   white-space: nowrap;
 }
 
+.pimolu-file-upload__form-input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* =========================================
    EMPTY STATE
 ======================================== */
@@ -164,7 +181,7 @@
 }
 
 .pimolu-file-upload__trigger:hover:not(:disabled) {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   background: var(--pimolu-muted);
 }

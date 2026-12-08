@@ -1,5 +1,26 @@
 # Pimolu Website — État et vérifications
 
+## Audit complet et corrections — 8 décembre 2026
+
+- Audit lecture seule du monorepo : `pnpm verify` vert (1 616 tests React, 14 tests thèmes, 38 tests CSS, typecheck, audit thèmes 0 erreur/0 warning, lint, skills, build playground), 54 tests de documentation, build site de 479 pages, pack-check des cinq packages.
+- Contrastes : bordures de contrôle luxury/adaptive, texte atténué monochrome, premiers plans doux cartoon/neo-brutalism/adaptive/glass et texte d'accent primaire corrigés ; `--pimolu-primary-text` (alias `--pimolu-link`) sépare le texte de l'accent du remplissage solide. La matrice de contraste des thèmes couvre chaque preset et chaque mode.
+- Packaging : LICENSE MIT dans les cinq packages, nettoyage de `dist` avant le pack, exclusion de `vitest.config` des déclarations, garde-fous dans `release:pack-check`.
+- Documentation : mentions « not yet published » corrigées, compteurs 137 familles / 143 références, TiltedCarousel ajouté au README npm, badges Updated pour les références touchées.
+- Limites : la revue visuelle complète, les tests Playwright/axe et les lecteurs d'écran restent à exécuter ; le découpage tree-shaking du bundle est différé.
+
+## Starters et nettoyage éditorial — 8 décembre 2026
+
+- Quick Start : nouvelle section « Start from a starter » avec les starters GitHub Next.js, React + Vite et Dashboard, rendus comme liens de guide. L'accueil ajoute une ligne vers les trois mêmes starters.
+- Nettoyage éditorial : les guides et références ne contiennent plus les notes internes de version, de workspace ou de décision de palette (« Since beta.8 », « ships in 0.1.0-beta.4 », « current workspace », historique Ink & Signal, etc.). Le comportement actuel et les conseils d'usage sont conservés.
+- Validation : tests de documentation, typecheck, build site de 479 pages.
+
+## Avatar, FileUpload/Dropzone et Button — 8 décembre 2026
+
+- Avatar vérifie l'élément image après le montage (`complete` + `naturalWidth`) : une image en cache ou rendue côté serveur n'attend plus un `onLoad` qui ne viendra pas. Deux tests couvrent l'image en cache et l'image cassée déjà complète ; le playground ajoute un remontage d'image en cache et le site un exemple dédié.
+- FileUpload et Dropzone acceptent `name` et `form`. Un input natif caché reçoit la liste contrôlée via `DataTransfer`, ce qui permet une soumission `<form action={serverAction}>` ou `FormData`. Sans `name`, le comportement contrôlé reste identique. Les tests couvrent le miroir, l'absence de `name`, la mise à jour de la liste et l'état désactivé ; le playground et le site montrent la lecture `FormData`.
+- Button : la référence et l'exemple icon-only précisent que l'icône visible passe par `startIcon`/`endIcon` et que `children` sont masqués ; aucun changement de comportement. L'override `button` porte le badge Updated.
+- Validation : `pnpm typecheck`, 1 626 tests React au total (dont 40 ciblés Avatar/FileUpload/Dropzone), 54 tests de documentation, build site de 479 pages, `pnpm verify` et `release:pack-check`.
+
 ## Sitemap avec date de modification — 27 novembre 2026
 
 - `apps/website/app/sitemap.ts` émet `lastModified` pour les 323 URL du sitemap.

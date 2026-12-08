@@ -16,7 +16,7 @@
     "focusRing": "#926a35",
     "luxuryGold": "#b38a4a",
     "luxuryDivider": "#d8c9b3",
-    "controlBorder": "#d8c9b3",
+    "controlBorder": "#968b7c",
     "primarySoft": "#f1eae0",
     "primarySoftForeground": "#24211e"
   },
@@ -37,7 +37,7 @@
     "focusRing": "#e8cf9b",
     "luxuryGold": "#e8cf9b",
     "luxuryDivider": "#675743",
-    "controlBorder": "#675743",
+    "controlBorder": "#7b6850",
     "primarySoft": "#2d2822",
     "primarySoftForeground": "#e8cf9b"
   }

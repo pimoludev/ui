@@ -11,7 +11,7 @@
     "muted": "#F1F3F9",
     "mutedForeground": "#5C6479",
     "border": "#E4E7EF",
-    "controlBorder": "#8A93A8",
+    "controlBorder": "#868fa3",
     "focusRing": "#5B55E7",
     "surface": "#FFFFFF",
     "surfaceForeground": "#171B2B",
@@ -32,13 +32,13 @@
     "muted": "#1C2130",
     "mutedForeground": "#A7AEC0",
     "border": "#262B3A",
-    "controlBorder": "#5A6378",
+    "controlBorder": "#5d667c",
     "focusRing": "#8A85F0",
     "surface": "#161A26",
     "surfaceForeground": "#E8EAF2",
     "accent": "#2BC4AF",
     "accentForeground": "#062A25",
     "primarySoft": "#1C2130",
-    "primarySoftForeground": "#7C77F0"
+    "primarySoftForeground": "#807bf7"
   }
 }

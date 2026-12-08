@@ -64,6 +64,23 @@
   white-space: nowrap;
 }
 
+.pimolu-dropzone__form-input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* =========================================
    DROP ZONE
 ======================================== */
@@ -103,7 +120,7 @@
 }
 
 .pimolu-dropzone__zone:hover:not(:disabled) {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   background: var(--pimolu-muted);
 
@@ -115,7 +132,7 @@
 }
 
 .pimolu-dropzone__zone[data-dragging="true"] {
-  border-color: var(--pimolu-primary);
+  border-color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   background: var(--pimolu-muted);
 
@@ -149,7 +166,7 @@
 
 .pimolu-dropzone__zone[data-dragging="true"]
   .pimolu-dropzone__icon {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 .pimolu-dropzone__icon svg {

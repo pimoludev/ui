@@ -316,7 +316,7 @@
 }
 
 .pimolu-tabs--line > :where(.pimolu-tabs__list-wrap) > :where(.pimolu-tabs__list) > .pimolu-tabs__trigger[data-state="active"] {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   box-shadow:
     inset 0 -2px 0
@@ -324,7 +324,7 @@
 }
 
 .pimolu-tabs--line > :where(.pimolu-tabs__list-wrap) > :where(.pimolu-tabs__list) > .pimolu-tabs__trigger[data-state="active"]:hover {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 }
 
 /* Vertical: the underline moves to the trailing edge of the list. */
@@ -390,7 +390,7 @@
 }
 
 .pimolu-tabs--soft > :where(.pimolu-tabs__list-wrap) > :where(.pimolu-tabs__list) > .pimolu-tabs__trigger[data-state="active"] {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)));
 
   background: color-mix(
     in srgb,

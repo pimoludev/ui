@@ -5,6 +5,8 @@ import { mergeClasses } from "../internal/merge-classes";
 
 import {
   forwardRef,
+  useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -67,6 +69,8 @@ export const Avatar = forwardRef<
   const [imageState, setImageState] =
     useState<ImageState | null>(null);
 
+  const imageRef = useRef<HTMLImageElement>(null);
+
   /* Image status */
 
   const status =
@@ -80,6 +84,23 @@ export const Avatar = forwardRef<
     Boolean(src) && status !== "error";
 
   const showFallback = status !== "loaded";
+
+  /* A server-rendered or cached image can finish before hydration attaches
+     its load listener. Read the actual element after mount; do not synthesize
+     a consumer onLoad event. */
+  useEffect(() => {
+    const image = imageRef.current;
+
+    if (!src || !image?.complete || image.naturalWidth <= 0) {
+      return;
+    }
+
+    setImageState((current) =>
+      current?.src === src && current.status === "loaded"
+        ? current
+        : { src, status: "loaded" }
+    );
+  }, [src]);
 
   /* Classes */
 
@@ -105,6 +126,7 @@ export const Avatar = forwardRef<
       {showImage && (
         <img
           key={src}
+          ref={imageRef}
           className={mergeClasses("pimolu-avatar__image", partClasses.image)}
           src={src}
           alt=""

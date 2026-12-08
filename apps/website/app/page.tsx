@@ -70,7 +70,7 @@ export default function Home() {
             </h2>
             <div className="flex flex-wrap items-center gap-6">
               <Link href="/docs" className="home-cta">Find your starting point <span aria-hidden="true">↗</span></Link>
-              <Link href="https://github.com/pimoludev/ui" external variant="muted">View on GitHub</Link></div></div><p className="text-muted mt-8 max-w-2xl">Pimolu is growing in the open. Explore the source, try the components, and help shape what comes next.</p></div></section>
+              <Link href="https://github.com/pimoludev/ui" external variant="muted">View on GitHub</Link></div></div><p className="text-muted mt-8 max-w-2xl">Pimolu is growing in the open. Explore the source, try the components, and help shape what comes next.</p><p className="text-muted mt-3 max-w-2xl">Prefer a ready-made base? Start with the <Link href="https://github.com/pimoludev/nextjs-starter" external>Next.js</Link>, <Link href="https://github.com/pimoludev/react-vite-starter" external>React + Vite</Link> or <Link href="https://github.com/pimoludev/dashboard-starter" external>dashboard</Link> starter.</p></div></section>
     </main>
   );
 }

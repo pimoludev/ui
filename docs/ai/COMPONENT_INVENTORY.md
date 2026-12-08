@@ -2,7 +2,9 @@
 
 The paths below are relative to the repository root. Every listed family is
 exported from `registry/react/index.ts`, has a stylesheet in
-`packages/web-styles/src/`, tests inside its React folder and a page in
+`packages/web-styles/src/` (or reuses a shared one, as AlertDialog does with
+Dialog), tests inside its React folder (the seven carousel families share
+`registry/react/internal/carousel/carousel-families.test.tsx`) and a page in
 `apps/playground/src/pages/`. "Present and tested" attests an implementation and
 its tests, not an exhaustive accessibility certification or a frozen API.
 
@@ -148,7 +150,7 @@ its tests, not an exhaustive accessibility certification or a frozen API.
 
 The provider lives in `registry/react/provider/`; the positioning and portal
 utilities in `registry/react/internal/`. `Portal` is also exported publicly as a
-low-level utility. The playground pages cover the 136 families (AvatarGroup and
+low-level utility. The playground pages cover the 137 families (AvatarGroup and
 RadioGroup are shown with their family).
 No native, Angular or web registry exists yet: no component from those
 platforms may be announced as existing.

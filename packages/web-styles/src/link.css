@@ -4,7 +4,7 @@
 ========================================= */
 
 .pimolu-link {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-link, var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary))));
 
   font: inherit;
 
@@ -17,7 +17,7 @@
 }
 
 .pimolu-link--primary {
-  color: var(--pimolu-primary);
+  color: var(--pimolu-link, var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary))));
 }
 
 .pimolu-link--muted {
@@ -45,7 +45,7 @@
 }
 
 .pimolu-link--primary:hover {
-  color: var(--pimolu-primary-hover, var(--pimolu-primary));
+  color: var(--pimolu-link-hover, var(--pimolu-link, var(--pimolu-primary-text, var(--pimolu-primary-soft-foreground, var(--pimolu-primary)))));
 }
 
 .pimolu-link--muted:hover {
