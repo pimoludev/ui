@@ -63,7 +63,8 @@ grammar and the Identity Kit direction live in
   `@pimolu/react` is a single ESM bundle with `"use client"` and declarations;
   `@pimolu/core` compiles to ESM. Install the beta with
   `pnpm add @pimolu/react@beta @pimolu/web-styles@beta`. The website stays
-  private and has no public preview deployment.
+  private and is deployed from main at https://pimolu.com; no separate preview
+  deployment is configured.
 - The release version is chosen by `.agents/skills/release-manager` from the
   commit range and the audit state. `CHANGELOG.md` records the preview and its
   known limits.

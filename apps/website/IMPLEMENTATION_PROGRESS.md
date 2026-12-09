@@ -6,6 +6,7 @@
 - Changelog bilingue et release MDX beta.13 avec section At a glance, packages, ajouts, changements, correctifs, preuves, migration et limites. La page Unreleased repart de beta.13.
 - Baseline des statuts avancée à beta.13, overrides `updated` supprimés et catalogue régénéré sans badge obsolète.
 - Validation : `pnpm verify` (1 626 tests React, 14 tests thèmes, 38 tests CSS), 54 tests de documentation, lint, typecheck, build site de 480 pages, `release:pack-check` et suite Chromium.
+- Déploiement production déclenché depuis main : https://pimolu.com/releases/0.1.0-beta.13 répond 200 et sert beta.13.
 
 ## Audit complet et corrections — 8 décembre 2026
 
