@@ -18,7 +18,7 @@
 
 ## Starters et nettoyage éditorial — 8 décembre 2026
 
-- Quick Start : nouvelle section « Start from a starter » avec les starters GitHub Next.js, React + Vite et Dashboard, rendus comme liens de guide. L'accueil ajoute une ligne vers les trois mêmes starters.
+- Quick Start : nouvelle section « Start from a working base » avec les starters GitHub Next.js, React + Vite et Dashboard, rendus comme cartes de guide. L'accueil ajoute une ligne vers les trois mêmes starters.
 - Nettoyage éditorial : les guides et références ne contiennent plus les notes internes de version, de workspace ou de décision de palette (« Since beta.8 », « ships in 0.1.0-beta.4 », « current workspace », historique Ink & Signal, etc.). Le comportement actuel et les conseils d'usage sont conservés.
 - Validation : tests de documentation, typecheck, build site de 479 pages.
 

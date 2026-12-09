@@ -50,11 +50,17 @@ export function DocArticle({ slug, initialSettings }: { slug: string; initialSet
       {guide ? guide.sections.map((section) => <section key={section.id} id={section.id} className="docs-section docs-guide-section">
         <h2>{section.title}</h2>
         {section.paragraphs.map((text) => <p key={text}>{emphasizeGuideText(slug, text).map((part, index) => part.kind === "code" ? <code key={index}>{part.text}</code> : part.kind === "important" ? <strong key={index}>{part.text}</strong> : part.text)}</p>)}
-        {section.links?.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-          {section.links.map((link) => <li key={link.href} className="rounded-lg border border-border p-4">
-            <Link href={link.href} external={link.href.startsWith("http")}>{link.label}</Link>
-            {link.description && <p className="text-sm text-muted mt-2">{link.description}</p>}
-          </li>)}
+        {section.links?.length ? <ul className="docs-link-grid">
+          {section.links.map((link) => {
+            const external = link.href.startsWith("http");
+            const isGitHub = link.href.startsWith("https://github.com/");
+            return <li key={link.href} className="docs-link-card">
+              <Link href={link.href} external={external} showExternalIcon={false} className="docs-link-card-title">{link.label}{external && <span className="sr-only"> (opens in a new tab)</span>}</Link>
+              <span className="docs-link-card-icon" aria-hidden="true">{external ? "↗" : "→"}</span>
+              {link.description && <p className="docs-link-card-description">{link.description}</p>}
+              <span className="docs-link-card-action" aria-hidden="true">{isGitHub ? "View on GitHub" : "Open resource"} <span>→</span></span>
+            </li>;
+          })}
         </ul> : null}
         {slug === "colors" && section.id === "palette" && <ColorReference />}
         {slug === "agents" && section.id === "llms" && <Link href="/llms.txt">Open the documentation map →</Link>}

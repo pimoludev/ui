@@ -31,6 +31,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  usePimoluTheme,
   type PimoluDensity,
   type PimoluRadius,
   type PimoluStylePreset,
@@ -95,8 +96,10 @@ function mixHex(hex: string, target: string, amount: number) {
 }
 
 export function IdentityKit() {
+  const parent = usePimoluTheme();
   const [preset, setPreset] = useState<PimoluStylePreset>("default");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [themeOverride, setThemeOverride] = useState<"light" | "dark" | null>(null);
+  const theme = themeOverride ?? parent.resolvedTheme;
   const [radius, setRadius] = useState<PimoluRadius>("medium");
   const [density, setDensity] = useState<PimoluDensity>("comfortable");
   const [brandColor, setBrandColor] = useState("#4f46e5");
@@ -189,7 +192,7 @@ export function App() {
 
   function reset() {
     setPreset("default");
-    setTheme("light");
+    setThemeOverride(null);
     setRadius("medium");
     setDensity("comfortable");
     setBrandColor("#4f46e5");
@@ -246,7 +249,7 @@ export function App() {
                 { value: "dark", label: "Dark" },
               ]}
               value={theme}
-              onValueChange={(value) => setTheme(value as "light" | "dark")}
+              onValueChange={(value) => setThemeOverride(value as "light" | "dark")}
               fullWidth
             />
           </fieldset>
