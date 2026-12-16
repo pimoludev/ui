@@ -44,6 +44,33 @@ test("the Identity Kit previews real components and exports the current selectio
   await expect(page.locator(".pimolu-codeblock:visible").first()).toContainText('brandColor="#0f766e"');
 });
 
+test("the Identity Kit preview follows the site theme until a manual override", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await ready(page);
+  const stage = page.locator(".identity-kit-stage");
+  const site = page.locator(".site-root");
+  const toggle = page.locator('.site-appearance button[aria-label="Dark mode"]:visible');
+
+  await expect(stage).toHaveAttribute("data-pimolu-theme", "dark");
+  await toggle.click();
+  await expect(site).toHaveAttribute("data-pimolu-theme", "light");
+  await expect(stage).toHaveAttribute("data-pimolu-theme", "light");
+  await toggle.click();
+  await expect(site).toHaveAttribute("data-pimolu-theme", "dark");
+  await expect(stage).toHaveAttribute("data-pimolu-theme", "dark");
+
+  await page.getByRole("radio", { name: "Light", exact: true }).click();
+  await expect(stage).toHaveAttribute("data-pimolu-theme", "light");
+  await toggle.click();
+  await expect(site).toHaveAttribute("data-pimolu-theme", "light");
+  await toggle.click();
+  await expect(site).toHaveAttribute("data-pimolu-theme", "dark");
+  await expect(stage).toHaveAttribute("data-pimolu-theme", "light");
+
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect(stage).toHaveAttribute("data-pimolu-theme", "dark");
+});
+
 test("the Identity Kit keeps its contrast warning and fits mobile and desktop", async ({ page }) => {
   await ready(page);
   await page.getByRole("textbox", { name: "Brand colour hex value" }).fill("#fde68a");

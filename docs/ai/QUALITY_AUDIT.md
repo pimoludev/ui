@@ -15,21 +15,28 @@ accessibility review as complete.
   default forced colors, reduced motion and RTL at 1440 px, and default
   light/dark at 390 px. It found no page load error, runtime exception or
   page-level horizontal overflow. The 18 documentation, action and marketing
-  components added afterwards still need the same scan. This scan did **not**
+  components added afterwards still need the same Playground scan; the website
+  preset matrix below now includes all 143 references. This scan did **not**
   judge contrast, spacing, motion, keyboard behavior or individual component
   overflow.
 - `e2e/preset-parity.spec.ts` mounts all 143 component references in seven
   presets × light/dark at 1440 px and 390 px in Chromium, and
   `pnpm --dir apps/website audit:presets` records the complete matrix on demand.
-  It checks page-level overflow, hydration errors and runtime exceptions only;
-  contrast, spacing, motion and per-component overflow remain manual.
+  The latest complete run inspected **4,004 observations** (143 references ×
+  7 presets × light/dark × 1440/390) with **0 failures and 0 page errors**. It
+  checks page-level overflow, hydration errors and runtime exceptions only;
+  per-component overflow, contrast, spacing, motion and keyboard behavior
+  remain manual.
 - The DashboardLayout collapsed sidebar was inspected at desktop and mobile
   widths. A contact sheet covers its seven presets in light/dark. The rail now
   keeps navigable shortcuts visible at desktop width; mobile uses an opening
-  bar. The other 112 pages still need a detailed visual review in each mode.
+  bar. The other 112 pages still need a detailed human visual review in each
+  mode; the automated matrix below does not replace that review.
 - The Playground loads its pages lazily. The largest minified JavaScript chunk
-  is about 795 kB (222 kB gzip). Vite warns above 500 kB; analyse the shared
-  React/component chunk before splitting it further.
+  is **777.7 kB (215.4 kB gzip, 171.7 kB brotli)**; the largest lazy page chunk
+  is 28.1 kB. It contains React DOM, PimoluProvider and class tokens from the
+  full component catalog, so reducing it requires per-family entry points or
+  manual chunks rather than a local import change. Vite warns above 500 kB.
 
 ## Browser media and generated output
 
@@ -43,14 +50,25 @@ accessibility review as complete.
 - ImageCropper produced a PNG Blob from its crop button. The Playground's
   initial crop readout was aligned with the component's `defaultCrop`.
 - QRCode was exercised in Chromium; changing the input changed the rendered
-  SVG path. These are manual browser checks, not repeatable automated E2E
-  tests yet.
+  SVG path.
+- `e2e/media.spec.ts` now makes these four checks repeatable. The full run
+  passed **19 tests** in Chromium, Firefox and WebKit, with **2 WebKit skips**
+  because WebKit does not decode the WebM tour. It covers VideoPlayer playback,
+  duration and captions; AudioPlayer load, playback and timeline; the PDF
+  page-2 embed and the two-page local file; the ImageCropper bitmap result; and
+  the QRCode SVG redraw. It does not replace real iPhone/Safari hardware
+  validation.
 
 ## Complex-component accessibility review
 
 The seven components have unit tests and CSS sections for visible focus,
-forced colors and reduced motion. Those facts do not establish complete
-screen-reader or keyboard quality across all presets.
+forced colors and reduced motion. `apps/website/e2e/accessibility.spec.ts`
+also exercises their keyboard, RTL and focus paths in Chromium, Firefox and
+WebKit: **30 tests passed**. `pnpm --dir apps/website audit:a11y` inspected
+143 references in Default light with **0 unnamed controls, duplicate IDs or
+missing ARIA references**. These are automated structural checks, not a
+screen-reader review; the table below keeps the remaining assistive-technology
+and contrast judgment.
 
 | Component | Evidence checked | Remaining focused review |
 | --- | --- | --- |
@@ -66,11 +84,12 @@ screen-reader or keyboard quality across all presets.
 
 1. Review the remaining pages visually, page by page, in seven presets and both
    modes; add targeted RTL, forced-colors and reduced-motion interaction checks.
-2. Complete the seven focused browser and assistive-technology audits above
-   with regression tests.
-3. Make the four media/canvas browser checks repeatable without silently
-   adding a new dependency or test runner.
-4. Reduce the remaining shared Playground chunk after measuring its modules.
+2. Complete the seven focused assistive-technology and contrast reviews above;
+   automated keyboard, RTL and focus coverage is in place.
+3. Keep the media/canvas suite green and validate the same paths on real
+   iPhone/Safari hardware.
+4. Reduce the shared Playground chunk with per-family entry points or manual
+   chunks; the current module composition is measured above.
 5. Keep the DataTable/DataGrid and AppShell/DashboardLayout use cases distinct
    as documented in `DEVELOPMENT_GUIDE.md`.
 6. Only then assess new families such as RichTextEditor, MarkdownEditor, CodeEditor
