@@ -3,12 +3,12 @@ export const metadata = {
   "title": "Unreleased",
   "status": "Development",
   "summary": "What the source workspace holds after the latest preview, and what still blocks a stable release.",
-  "notice": "These notes track the source workspace after 0.1.0-beta.13. The published preview is listed separately."
+  "notice": "These notes track the source workspace after 0.1.0-beta.14. The published preview is listed separately."
 };
 
 <ReleaseSection id="workspace" label="Available in the workspace" title="The workspace">
 
-- Builds on the **0.1.0-beta.13** preview, which corrected preset contrast, revealed cached avatars, added native `name`/`form` support to FileUpload and Dropzone, documented icon-only buttons and linked the GitHub starters.
+- Builds on the **0.1.0-beta.14** preview, which made focus moves and scroll locking preserve the page, refined fullscreen menus, and aligned the Identity Kit theme with the site.
 
 - 137 React component families, from everyday controls to data surfaces, application layouts and media, with seven visual presets and light/dark modes.
 
@@ -16,15 +16,13 @@ export const metadata = {
 
 - Stable anchored placement shared by Select, Combobox, MultiSelect, TreeSelect, Cascader, Mentions, DropdownMenu, Menubar, Popover, Tooltip, HoverCard, DatePicker and DateRangePicker, with focus loops that skip hidden, inert and disabled controls.
 
-- `--pimolu-primary-text` and `--pimolu-link` provide a text-safe primary accent; `--pimolu-primary` remains the solid fill. FileUpload and Dropzone accept `name` and `form` for native forms and Next.js Server Actions.
-
-- Focus traps and modal surfaces preserve the page scroll position: initial focus and restoration use `preventScroll`, the scroll lock covers both the root element and the body, and drawer-mode Navbar no longer exposes `data-open` on the header. Drawer roots clip focus scrolling, frosted backdrop blur is scoped to the glass preset through `--pimolu-surface-backdrop-filter`, and fullscreen NavbarMenu panels animate with transform only.
+- `--pimolu-primary-text` and `--pimolu-link` provide a text-safe primary accent; `--pimolu-primary` remains the solid fill. FileUpload and Dropzone accept `name` and `form` for native forms and Next.js Server Actions. `--pimolu-surface-backdrop-filter` lets presets opt into a frosted surface filter; the glass preset defines it.
 
 </ReleaseSection>
 
 <ReleaseSection id="before-release" label="Still in progress" title="Before a stable release">
 
-- The library packages are published on npm at 0.1.0-beta.13. Install the recommended release with pnpm add @pimolu/react@latest @pimolu/web-styles@latest; latest currently resolves to a beta. A component-copy CLI is not announced.
+- The library packages are published on npm at 0.1.0-beta.14. Install the recommended release with pnpm add @pimolu/react@latest @pimolu/web-styles@latest; latest currently resolves to a beta. A component-copy CLI is not announced.
 
 - The 5–8 person design review and the assistive-technology review remain necessary before 0.1.0 stable. Automated axe and accessibility-tree checks are not a screen-reader certification.
 

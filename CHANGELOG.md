@@ -4,11 +4,25 @@ All notable changes to Pimolu UI. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.1.0-beta.14] — 2026-12-16
+
+Preview release. Tag: `v0.1.0-beta.14`. All five library packages are published on
+npm at this version with `latest` and `beta` dist-tags. The website builds 481
+pages, including 143 component references across 137 source families. Pimolu UI
+remains a beta release: the human design review and the assistive-technology
+review stay open.
+
 - EN: Focus traps and modal surfaces no longer move the page while moving focus. `useFocusTrap`, `DrawerSurface`, `DialogSurface` and the untrapped `FocusScope` branch call `focus({ preventScroll: true })` for initial focus and restoration, so a trigger above or below the viewport no longer snaps the page during Strict Mode effect replays or closing. The body scroll lock now locks both the root element and the body while keeping the scrollbar compensation. In `Navbar`, drawer mode no longer exposes `data-open` on the header, so content left outside `NavbarMenu` cannot expand the header behind the drawer.
 - FR : Les pièges de focus et les surfaces modales ne déplacent plus la page pendant les changements de focus. `useFocusTrap`, `DrawerSurface`, `DialogSurface` et la branche `FocusScope` sans piège appellent `focus({ preventScroll: true })` pour le focus initial et la restauration : un déclencheur hors du viewport ne ramène plus la page en haut lors du rejeu des effets en Strict Mode ou à la fermeture. Le verrou de défilement verrouille désormais l'élément racine et le body tout en conservant la compensation de barre de défilement. Dans `Navbar`, le mode tiroir n'expose plus `data-open` sur l'en-tête : un contenu resté hors de `NavbarMenu` ne peut plus agrandir l'en-tête derrière le tiroir.
 
 - EN: Drawer and modal CSS now clip their root drawer container (`overflow: clip` with a `hidden` fallback), scope frosted backdrop blur to presets that opt in through the new `--pimolu-surface-backdrop-filter` visual token (the glass preset defines it, opaque presets skip the blur layer), and animate fullscreen `NavbarMenu` panels with transform only so an opaque fullscreen panel no longer fades semi-transparent over the page.
 - FR : Le CSS des tiroirs et des modales découpe désormais le conteneur racine (`overflow: clip` avec repli `hidden`), réserve le flou d'arrière-plan aux presets qui l'activent via le nouveau token visuel `--pimolu-surface-backdrop-filter` (le preset glass le définit, les presets opaques évitent la couche de flou) et anime les panneaux `NavbarMenu` plein écran uniquement par transform, pour qu'un panneau opaque ne laisse plus voir la page à travers un fondu semi-transparent.
+
+- EN: The Identity Kit preview follows the resolved site colour mode until a manual override and Reset returns to the site theme. Quick Start starter links render as equal-height cards with a full-card link, an external arrow and a visible GitHub action; the handbook section is titled "Start from a working base".
+- FR : La prévisualisation de l'Identity Kit suit le mode de couleur résolu du site jusqu'à une surcharge manuelle, et Reset revient au thème du site. Les liens de starters du Quick Start deviennent des cartes de hauteur égale avec une carte entière cliquable, une flèche externe et une action GitHub visible ; la section du handbook s'intitule « Start from a working base ».
+
+- EN: `e2e/media.spec.ts` makes the VideoPlayer, AudioPlayer, PDFViewer, ImageCropper and QRCode browser checks repeatable. `docs/ai/QUALITY_AUDIT.md` records the 4,004-observation preset matrix, the 30 accessibility tests, the 19 media checks and the measured 777.7 kB shared Playground chunk, while the remaining human reviews stay open.
+- FR : `e2e/media.spec.ts` rend reproductibles les contrôles navigateur de VideoPlayer, AudioPlayer, PDFViewer, ImageCropper et QRCode. `docs/ai/QUALITY_AUDIT.md` consigne la matrice de 4 004 observations des presets, les 30 tests d'accessibilité, les 19 vérifications média et le chunk partagé du Playground mesuré à 777,7 kB, les revues humaines restant ouvertes.
 
 ## [0.1.0-beta.13] — 2026-12-08
 

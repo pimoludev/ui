@@ -1,0 +1,78 @@
+export const metadata = {
+  "slug": "0.1.0-beta.14",
+  "title": "0.1.0-beta.14",
+  "status": "Preview",
+  "date": "2026-12-16",
+  "tag": "v0.1.0-beta.14",
+  "summary": "Scroll-safe focus, mobile scroll locking, cleaner fullscreen menus and a theme-following Identity Kit.",
+  "notice": "This preview records the verified source state. All five packages are published on npm at 0.1.0-beta.14 with the latest and beta tags. Pimolu UI remains a beta release. The human design and assistive-technology reviews stay open."
+};
+
+<ReleaseSection id="highlights" label="At a glance" title="What matters in beta.14">
+
+- **Focus moves no longer move the page.** Modal, drawer, dialog and focus-scope activation and restoration use `preventScroll`, so a trigger outside the viewport no longer snaps the page back during Strict Mode effect replays or closing.
+- **The scroll lock covers mobile browsers.** Dialog, drawer, modal, lightbox and NavbarMenu lock and restore both `html` and `body` while keeping the scrollbar compensation, and nested surfaces release the lock only when the last one closes.
+- **Fullscreen menus no longer fade transparently.** Fullscreen `NavbarMenu` panels animate by transform only; the drawer root clips focus scrolling, and opaque presets skip the backdrop blur layer while the glass preset keeps frosted panels through `--pimolu-surface-backdrop-filter`.
+- **Identity Kit follows the site theme.** The preview tracks the resolved light or dark mode until you choose a mode; Reset returns to the site theme. Quick Start starter cards are rebuilt as equal-height cards.
+
+</ReleaseSection>
+
+<ReleaseSection id="packages" label="npm beta" title="Published packages">
+
+- Five library packages share the 0.1.0-beta.14 version: design-tokens, themes, core, react and web-styles.
+- All five are published on npm. The latest and beta dist-tags point to 0.1.0-beta.14.
+- Install the React surface with npm install @pimolu/react@beta @pimolu/web-styles@beta.
+- The tag v0.1.0-beta.14 marks the source state.
+
+```bash
+npm install @pimolu/react@beta @pimolu/web-styles@beta
+```
+
+</ReleaseSection>
+
+<ReleaseSection id="fixed" label="Fixed" title="Stable scroll, focus and menus">
+
+- `useFocusTrap`, `DrawerSurface`, `DialogSurface` and the untrapped `FocusScope` branch focus their initial target and restore the trigger with `preventScroll: true`.
+- `useBodyScrollLock` locks both the root element and the body, restores the previous inline values after the last surface closes, and keeps the scrollbar width compensation.
+- Drawer mode of `Navbar` no longer exposes `data-open` on the header, so content left outside `NavbarMenu` cannot expand the header behind the open drawer; inline collapsible menus keep their existing behavior.
+- `drawer.css` adds `overflow: clip` after `overflow: hidden` so the root container is never focus-scrollable. Fullscreen `NavbarMenu` panels use transform-only entry and exit keyframes; reduced motion still disables them.
+- Dialog, drawer and modal surfaces use the new `surface-backdrop-filter` visual token: opaque presets resolve to `none`, while the glass preset defines `blur(var(--pimolu-glass-blur))`.
+- The Identity Kit preview follows the resolved site color mode until a manual override; Reset clears the override.
+
+</ReleaseSection>
+
+<ReleaseSection id="changed" label="Changed" title="Website and verification">
+
+- Quick Start starter links render as equal-height cards with a full-card link, an external arrow and a visible GitHub action; inherited list markers, second-item margins and hover shadow are removed. The handbook section is titled "Start from a working base".
+- `e2e/media.spec.ts` makes the VideoPlayer, AudioPlayer, PDFViewer, ImageCropper and QRCode browser checks repeatable. `docs/ai/QUALITY_AUDIT.md` records the preset matrix, accessibility runs and media coverage while keeping the remaining human reviews open.
+- Component references for alert-dialog, dialog, drawer, focus-scope, lightbox, modal, navbar and tour display the Updated badge for this cycle.
+
+</ReleaseSection>
+
+<ReleaseSection id="evidence" label="Evidence" title="What was verified">
+
+- `pnpm verify` passes with 1,634 React tests, 14 theme tests, 39 CSS tests, typecheck, the theme audit and the playground build.
+- The website passes 54 documentation tests, lint, typecheck and builds 481 pages.
+- The five packages pass `release:pack-check` with the expected version, entry points, contents and MIT licence.
+- Chromium browser checks cover NavbarMenu partial and fullscreen animations, glass backdrop blur, drawer clipping, accessibility, media surfaces, Identity Kit theme following and the release page.
+
+</ReleaseSection>
+
+<ReleaseSection id="migration" label="Migration" title="Upgrading from beta.13">
+
+- No component, prop or hook was removed. Existing dialogs, drawers, modals, navbars and carousels keep their public APIs.
+- `--pimolu-surface-backdrop-filter` is additive. The glass preset sets it; if you maintain a custom translucent surface and want the frosted effect, set it to `blur(var(--pimolu-glass-blur))` or another filter value.
+- The component status baseline now matches beta.14, so no reference keeps an Updated badge from the previous cycle.
+
+</ReleaseSection>
+
+<ReleaseSection id="limits" label="Preview" title="Known limits">
+
+- This is a beta: component APIs and visual tokens may still change before 0.1.0 stable.
+- On older iOS versions, `overflow: hidden` can leave residual background inertia; a `position: fixed` body lock would be required there and is not applied by default.
+- Carousel navigation is measured and rendered on the client after mount; the server HTML does not contain arrows or dots.
+- The human design review and the assistive-technology review remain open. Automated checks are not a screen-reader or WCAG certification.
+- The production website is deployed from main at https://pimolu.com; no separate preview deployment is configured.
+- React Native, Angular, direct CDN adapters and a Pimolu MCP server remain future directions.
+
+</ReleaseSection>

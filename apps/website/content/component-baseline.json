@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-beta.13",
+  "version": "0.1.0-beta.14",
   "references": [
     "theme-builder",
     "button",
@@ -846,7 +846,7 @@
       ]
     },
     "navbar": {
-      "fingerprint": "e3a477ce995aab63e9e255066bcf1fc3fce1f442f3e6739f6dd792114e1251ce",
+      "fingerprint": "78ed926dee022eab885a58b2b75d8d48f53790e8b852b0a636171fc7978219a5",
       "exports": [
         "Navbar",
         "NavbarBrand",
@@ -977,7 +977,7 @@
       ]
     },
     "focus-scope": {
-      "fingerprint": "40cf17910ddae9d5ae55050e5cb8295c010bd13cc47b3b5325ef7880031488c6",
+      "fingerprint": "ba9c530d71ded4c3394cf8940001e10fde772ca1ebf5111791f579c11d2a30ff",
       "exports": [
         "FocusScope"
       ]
@@ -1009,7 +1009,7 @@
       ]
     },
     "dialog": {
-      "fingerprint": "928b8d811edc4fb4e9378cb09917045ef9b98e1711932c757a0f3f7364d8fd92",
+      "fingerprint": "a1d1b52d8488963521b873e63cf0ee74ec5c7596f37afe225883f4c47238b0e8",
       "exports": [
         "Dialog",
         "DialogTrigger",
@@ -1023,7 +1023,7 @@
       ]
     },
     "modal": {
-      "fingerprint": "a24811d1466e2348b399d1cf80d5ae80b94cff0ca3aa110526ac20ae409f909b",
+      "fingerprint": "c17f2513f54d88da464d40f6db9847a4404dda742ae917c222a42868249fc704",
       "exports": [
         "Modal",
         "ModalTrigger",
@@ -1114,7 +1114,7 @@
       ]
     },
     "drawer": {
-      "fingerprint": "14f86f9961effbf087197080eedcb8bb25b9134005fd14d86f6fb266bc965f5b",
+      "fingerprint": "2a48227d7bc4477c4462a77bd5b377728adac8156c950ac7ce6501381f8622fd",
       "exports": [
         "Drawer",
         "DrawerTrigger",
