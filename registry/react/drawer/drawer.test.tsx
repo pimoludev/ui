@@ -232,6 +232,36 @@ describe("Pimolu Drawer", () => {
     expect(trigger).toHaveFocus();
   });
 
+  it("moves and restores focus without scrolling the page", () => {
+    vi.useFakeTimers();
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    render(<Example />);
+
+    const trigger = screen.getByRole("button", {
+      name: "Open drawer",
+    });
+
+    trigger.focus();
+    focus.mockClear();
+
+    open();
+
+    expect(screen.getByRole("dialog")).toHaveFocus();
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+
+    focus.mockClear();
+
+    fireEvent.keyDown(screen.getByRole("dialog"), {
+      key: "Escape",
+    });
+
+    finishExit();
+
+    expect(trigger).toHaveFocus();
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    focus.mockRestore();
+  });
+
   it("keeps the drawer open when Escape and overlay dismissal are off", () => {
     vi.useFakeTimers();
 

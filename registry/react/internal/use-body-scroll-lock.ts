@@ -3,15 +3,17 @@
 import { useEffect } from "react";
 
 let lockCount = 0;
-let previousOverflow = "";
+let previousHtmlOverflow = "";
+let previousBodyOverflow = "";
 let previousPaddingRight = "";
 
 /**
  * Locks the document scroll while a modal surface is open.
  *
  * A counter keeps nested or simultaneously mounted dialogs from restoring the
- * page too early. The scrollbar width is compensated so the layout does not
- * jump when the bar disappears.
+ * page too early. Both the root element and the body are locked because mobile
+ * browsers scroll the root element, not the body. The scrollbar width is
+ * compensated so the layout does not jump when the bar disappears.
  */
 export function useBodyScrollLock(active: boolean): void {
   useEffect(() => {
@@ -20,15 +22,18 @@ export function useBodyScrollLock(active: boolean): void {
     if (typeof document === "undefined") return;
 
     if (lockCount === 0) {
+      const html = document.documentElement;
       const body = document.body;
 
-      previousOverflow = body.style.overflow;
+      previousHtmlOverflow = html.style.overflow;
+      previousBodyOverflow = body.style.overflow;
       previousPaddingRight = body.style.paddingRight;
 
       const scrollbarWidth =
         window.innerWidth -
-        document.documentElement.clientWidth;
+        html.clientWidth;
 
+      html.style.overflow = "hidden";
       body.style.overflow = "hidden";
 
       if (scrollbarWidth > 0) {
@@ -49,8 +54,10 @@ export function useBodyScrollLock(active: boolean): void {
       lockCount = Math.max(0, lockCount - 1);
 
       if (lockCount === 0) {
+        document.documentElement.style.overflow =
+          previousHtmlOverflow;
         document.body.style.overflow =
-          previousOverflow;
+          previousBodyOverflow;
         document.body.style.paddingRight =
           previousPaddingRight;
       }

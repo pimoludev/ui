@@ -1803,6 +1803,24 @@ test("Tailwind Preflight compatibility", async () => {
   );
 });
 
+test("drawer clips focus scrolling, skips opaque backdrop blur and animates fullscreen panels by transform", async () => {
+  const drawer = await load("drawer.css");
+  assert.match(drawer, /\.pimolu-drawer\s*\{[^}]*overflow:\s*hidden;[^}]*overflow:\s*clip;/s);
+  for (const file of ["drawer.css", "dialog.css", "modal.css"]) {
+    const css = await load(file);
+    assert.match(css, /backdrop-filter:\s*var\(--pimolu-surface-backdrop-filter,\s*none\)/);
+    assert.doesNotMatch(css, /backdrop-filter:\s*blur\(/);
+  }
+  const full = await load("pimolu.css");
+  assert.match(
+    full,
+    /\[data-pimolu-style=["']?glass["']?\]\s*\{[^}]*--pimolu-surface-backdrop-filter:\s*blur\(var\(--pimolu-glass-blur\)\)/s
+  );
+  const navbar = await load("navbar.css");
+  assert.match(navbar, /animation-name:\s*pimolu-navbar-fullscreen-in;/);
+  assert.doesNotMatch(navbar, /@keyframes pimolu-navbar-fullscreen-in\s*\{[^}]*opacity/s);
+});
+
 test("layered bundle fixes the order and separates tokens from components", async () => {
   const css = await load("layered.css");
 

@@ -1,1 +1,34 @@
-{}
+{
+  "alert-dialog": {
+    "kind": "updated",
+    "description": "Focus restoration keeps the page scroll position and the scroll lock covers the root element and body."
+  },
+  "dialog": {
+    "kind": "updated",
+    "description": "Focus moves and restores without scrolling the page, the scroll lock covers the root element and body, and opaque presets skip the backdrop blur."
+  },
+  "drawer": {
+    "kind": "updated",
+    "description": "Focus moves and restores without scrolling, the root clips focus scrolling, opaque presets skip the backdrop blur and the scroll lock covers the root element and body."
+  },
+  "focus-scope": {
+    "kind": "updated",
+    "description": "Initial and restored focus keep the current page scroll position, with or without trapping Tab."
+  },
+  "lightbox": {
+    "kind": "updated",
+    "description": "The gallery scroll lock now covers both the root element and the body."
+  },
+  "modal": {
+    "kind": "updated",
+    "description": "Focus moves and restores without scrolling the page, the scroll lock covers the root element and body, and opaque presets skip the backdrop blur."
+  },
+  "navbar": {
+    "kind": "updated",
+    "description": "Drawer mode no longer exposes data-open on the header, and fullscreen menus animate by transform only without a translucent fade."
+  },
+  "tour": {
+    "kind": "updated",
+    "description": "The shared focus trap moves and restores focus without scrolling the page."
+  }
+}

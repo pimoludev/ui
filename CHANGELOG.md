@@ -4,6 +4,12 @@ All notable changes to Pimolu UI. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+- EN: Focus traps and modal surfaces no longer move the page while moving focus. `useFocusTrap`, `DrawerSurface`, `DialogSurface` and the untrapped `FocusScope` branch call `focus({ preventScroll: true })` for initial focus and restoration, so a trigger above or below the viewport no longer snaps the page during Strict Mode effect replays or closing. The body scroll lock now locks both the root element and the body while keeping the scrollbar compensation. In `Navbar`, drawer mode no longer exposes `data-open` on the header, so content left outside `NavbarMenu` cannot expand the header behind the drawer.
+- FR : Les pièges de focus et les surfaces modales ne déplacent plus la page pendant les changements de focus. `useFocusTrap`, `DrawerSurface`, `DialogSurface` et la branche `FocusScope` sans piège appellent `focus({ preventScroll: true })` pour le focus initial et la restauration : un déclencheur hors du viewport ne ramène plus la page en haut lors du rejeu des effets en Strict Mode ou à la fermeture. Le verrou de défilement verrouille désormais l'élément racine et le body tout en conservant la compensation de barre de défilement. Dans `Navbar`, le mode tiroir n'expose plus `data-open` sur l'en-tête : un contenu resté hors de `NavbarMenu` ne peut plus agrandir l'en-tête derrière le tiroir.
+
+- EN: Drawer and modal CSS now clip their root drawer container (`overflow: clip` with a `hidden` fallback), scope frosted backdrop blur to presets that opt in through the new `--pimolu-surface-backdrop-filter` visual token (the glass preset defines it, opaque presets skip the blur layer), and animate fullscreen `NavbarMenu` panels with transform only so an opaque fullscreen panel no longer fades semi-transparent over the page.
+- FR : Le CSS des tiroirs et des modales découpe désormais le conteneur racine (`overflow: clip` avec repli `hidden`), réserve le flou d'arrière-plan aux presets qui l'activent via le nouveau token visuel `--pimolu-surface-backdrop-filter` (le preset glass le définit, les presets opaques évitent la couche de flou) et anime les panneaux `NavbarMenu` plein écran uniquement par transform, pour qu'un panneau opaque ne laisse plus voir la page à travers un fondu semi-transparent.
+
 ## [0.1.0-beta.13] — 2026-12-08
 
 Preview release. Tag: `v0.1.0-beta.13`. All five library packages are published on

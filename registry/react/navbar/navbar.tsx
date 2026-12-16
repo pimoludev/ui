@@ -182,7 +182,7 @@ export function Navbar({ classNames,
         data-bordered={bordered || undefined}
         data-items-position={itemsPosition}
         data-collapsible={collapsible || undefined}
-        data-open={collapsible ? open : undefined}
+        data-open={collapsible && !overlay ? open : undefined}
         className={mergeClasses(navbarVariants({ appearance }, className), partClasses.root)}
       >
         <Drawer open={overlay && open} onOpenChange={setOpen}>

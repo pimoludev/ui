@@ -501,12 +501,14 @@ describe("Pimolu Modal", () => {
     vi.useFakeTimers();
 
     const initial = document.body.style.overflow;
+    const initialHtml = document.documentElement.style.overflow;
 
     render(<Example />);
 
     open();
 
     expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
 
     fireEvent.click(
       screen.getByRole("button", { name: "Close" })
@@ -515,6 +517,7 @@ describe("Pimolu Modal", () => {
     finishExit();
 
     expect(document.body.style.overflow).toBe(initial);
+    expect(document.documentElement.style.overflow).toBe(initialHtml);
   });
 
   it("applies the size axis and the panel class", () => {

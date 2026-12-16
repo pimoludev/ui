@@ -348,13 +348,13 @@ function DialogSurface({
         )
     );
 
-    (preferred ?? content).focus();
+    (preferred ?? content).focus({ preventScroll: true });
 
     return () => {
       const target = triggerRef.current ?? previous;
 
       if (target?.isConnected) {
-        target.focus();
+        target.focus({ preventScroll: true });
       }
     };
   }, [contentRef, triggerRef]);

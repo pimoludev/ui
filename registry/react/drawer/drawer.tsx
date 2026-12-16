@@ -377,7 +377,7 @@ function DrawerSurface({
         )
     );
 
-    (preferred ?? content).focus();
+    (preferred ?? content).focus({ preventScroll: true });
   }, [open, contentRef]);
 
   return scopeParts((

@@ -1,6 +1,7 @@
 {
   "light": {
     "glass-blur": "18px",
+    "surface-backdrop-filter": "blur(var(--pimolu-glass-blur))",
     "glass-shadow": "0 8px 32px rgba(31, 38, 135, 0.12)",
     "glass-orb-1": "#a5b4fc",
     "glass-orb-2": "#67e8f9",

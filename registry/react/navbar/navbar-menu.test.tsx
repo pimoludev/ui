@@ -82,6 +82,27 @@ describe("NavbarMenu", () => {
     expect(document.body.style.overflow).not.toBe("hidden");
   });
 
+  it("keeps the inline open attribute off the header while the drawer presents the menu", async () => {
+    render(<Example />);
+    const header = screen.getByRole("banner");
+
+    expect(header).not.toHaveAttribute("data-open");
+
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    await screen.findByRole("dialog", { name: "Workspace" });
+
+    expect(header).not.toHaveAttribute("data-open");
+  });
+
+  it("exposes the inline open attribute while the menu is not a drawer", () => {
+    width = 1100;
+    render(<Example />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+
+    expect(screen.getByRole("banner")).toHaveAttribute("data-open", "true");
+  });
+
   it("keeps portalled interactions inside the menu and closes after link activation", async () => {
     render(<Example />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));

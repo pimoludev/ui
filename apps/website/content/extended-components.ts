@@ -999,7 +999,7 @@ export const extendedComponents = [
       "Use useful alternative text and preserve the selected index in controlled workflows."
     ],
     "accessibility": [
-      "Verify Escape, previous/next controls, modal focus containment and return to the originating thumbnail."
+      "Verify Escape, previous/next controls, modal focus containment and return to the originating thumbnail. Focus moves and restores without scrolling the page, and the scroll lock covers the root element and body."
     ]
   },
   {
@@ -1299,7 +1299,7 @@ export const extendedComponents = [
       "Use a scope only when the interaction calls for managed focus; avoid trapping ordinary page content."
     ],
     "accessibility": [
-      "Check the initial focus target, Tab boundaries, Escape handling and restoration."
+      "Check the initial focus target, Tab boundaries, Escape handling and restoration. Initial and restored focus keep the current page scroll position, with or without trapping Tab."
     ]
   },
   {
@@ -1416,7 +1416,7 @@ export const extendedComponents = [
       "Reserve interruptive confirmation for consequential actions and use precise button labels."
     ],
     "accessibility": [
-      "Keep the alert dialog named and Cancel reachable. Escape dismissal defaults to disabled; verify it if explicitly enabled, along with focus restoration to the trigger."
+      "Keep the alert dialog named and Cancel reachable. Escape dismissal defaults to disabled; verify it if explicitly enabled, along with focus restoration to the trigger. Focus restoration keeps the page scroll position and the scroll lock covers the root element and body."
     ]
   },
   {
@@ -1455,7 +1455,7 @@ export const extendedComponents = [
       "Keep essential fields and actions reachable when the viewport is short or narrow."
     ],
     "accessibility": [
-      "Provide a title, a close path and verify focus containment and restoration."
+      "Provide a title, a close path and verify focus containment and restoration. Focus moves and restores without scrolling the page, and the scroll lock covers the root element and body."
     ]
   },
   {
@@ -1469,7 +1469,7 @@ export const extendedComponents = [
       "Use open/onOpenChange when your workflow owns dismissal. ModalClose wraps an existing button without creating a nested button, and a non-focusable trigger child receives tabIndex and a button role automatically.",
     ],
     "accessibility": [
-      "Use ModalTitle to name the panel and ModalDescription for context. Focus is trapped, Escape and the overlay dismiss by default, the page cannot scroll behind the panel, and focus returns to the trigger.",
+      "Use ModalTitle to name the panel and ModalDescription for context. Focus is trapped, Escape and the overlay dismiss by default, the page cannot scroll behind the panel, and focus returns to the trigger. Focus moves and restores without scrolling the page, and the scroll lock covers both the root element and the body.",
       "Keep a visible or programmatic close path when Escape and overlay dismissal are disabled. Once the modal closes, its controls become inactive during the exit animation."
     ]
   },
@@ -1548,7 +1548,7 @@ export const extendedComponents = [
       "Keep targets mounted and provide an exit path; onboarding must not block essential tasks."
     ],
     "accessibility": [
-      "Verify dialog names, step focus, Escape, completion and missing-target behavior."
+      "Verify dialog names, step focus, Escape, completion and missing-target behavior. The shared trap moves and restores focus without scrolling the page; only an explicit target scroll changes the position."
     ]
   },
   {

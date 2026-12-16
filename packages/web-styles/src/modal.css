@@ -73,15 +73,10 @@
 
   box-shadow: var(--pimolu-shadow-raised, none);
 
-  /* Presets with a translucent surface (glass) read as frosted glass; an
-     opaque surface is unaffected. */
-  -webkit-backdrop-filter: blur(
-    var(--pimolu-glass-blur, 18px)
-  );
-
-  backdrop-filter: blur(
-    var(--pimolu-glass-blur, 18px)
-  );
+  /* The glass preset opts into a backdrop filter through visual tokens;
+     opaque presets keep none so the panel pays no full-layer blur cost. */
+  -webkit-backdrop-filter: var(--pimolu-surface-backdrop-filter, none);
+  backdrop-filter: var(--pimolu-surface-backdrop-filter, none);
 
   font-family: var(--pimolu-font-body, inherit);
   font-size: 0.875rem;

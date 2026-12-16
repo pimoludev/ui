@@ -1,7 +1,9 @@
 import {
+  afterEach,
   describe,
   expect,
   it,
+  vi,
 } from "vitest";
 import {
   fireEvent,
@@ -10,6 +12,10 @@ import {
 } from "@testing-library/react";
 
 import { FocusScope } from "./focus-scope";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("Pimolu FocusScope", () => {
   it("moves focus to the first control when active", () => {
@@ -225,5 +231,32 @@ describe("Pimolu FocusScope", () => {
     fireEvent.keyDown(document, { key: "Tab" });
 
     expect(last).toHaveFocus();
+  });
+
+  it.each([true, false])("moves and restores focus without scrolling (trapped=%s)", (trapped) => {
+    function Scene({ active }: { active: boolean }) {
+      return (
+        <>
+          <button>Trigger</button>
+          <FocusScope active={active} trapped={trapped}>
+            <button>Inside</button>
+          </FocusScope>
+        </>
+      );
+    }
+
+    const { rerender } = render(<Scene active={false} />);
+    const trigger = screen.getByRole("button", { name: "Trigger" });
+    trigger.focus();
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+
+    rerender(<Scene active />);
+    expect(screen.getByRole("button", { name: "Inside" })).toHaveFocus();
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+
+    focus.mockClear();
+    rerender(<Scene active={false} />);
+    expect(trigger).toHaveFocus();
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
   });
 });

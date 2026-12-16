@@ -412,6 +412,53 @@
   border-radius: 0;
 }
 
+/* A fullscreen panel is opaque and covers the viewport while it moves: fading
+   its opacity would reveal the page through it. Animate only the transform. */
+.pimolu-drawer[data-state="open"]
+  .pimolu-drawer__content.pimolu-navbar__menu-panel--full {
+  animation-name: pimolu-navbar-fullscreen-in;
+}
+
+.pimolu-drawer[data-state="closing"]
+  .pimolu-drawer__content.pimolu-navbar__menu-panel--full {
+  animation-name: pimolu-navbar-fullscreen-out;
+}
+
+@keyframes pimolu-navbar-fullscreen-in {
+  from {
+    transform: translate(
+      var(--pimolu-drawer-shift-x),
+      var(--pimolu-drawer-shift-y)
+    );
+  }
+
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes pimolu-navbar-fullscreen-out {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(
+      var(--pimolu-drawer-shift-x),
+      var(--pimolu-drawer-shift-y)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pimolu-drawer[data-state="open"]
+    .pimolu-drawer__content.pimolu-navbar__menu-panel--full,
+  .pimolu-drawer[data-state="closing"]
+    .pimolu-drawer__content.pimolu-navbar__menu-panel--full {
+    animation: none;
+  }
+}
+
 .pimolu-navbar__menu-layer--instant,
 .pimolu-navbar__menu-layer--instant .pimolu-drawer__overlay,
 .pimolu-navbar__menu-layer--instant.pimolu-drawer__content {

@@ -113,13 +113,13 @@ export const FocusScope = forwardRef<
         ? container
         : getFocusable(container)[0] ?? container;
 
-    target.focus();
+    target.focus({ preventScroll: true });
 
     return () => {
       if (!restoreFocusRef.current) return;
 
       if (previous?.isConnected) {
-        previous.focus();
+        previous.focus({ preventScroll: true });
       }
     };
   }, [active, trapped, initialFocus]);

@@ -483,12 +483,14 @@ describe("Pimolu Dialog", () => {
     vi.useFakeTimers();
 
     const initial = document.body.style.overflow;
+    const initialHtml = document.documentElement.style.overflow;
 
     render(<Example />);
 
     open();
 
     expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
 
     fireEvent.click(
       screen.getByRole("button", { name: "Close" })
@@ -497,6 +499,34 @@ describe("Pimolu Dialog", () => {
     closeWithTimers();
 
     expect(document.body.style.overflow).toBe(initial);
+    expect(document.documentElement.style.overflow).toBe(initialHtml);
+  });
+
+  it("moves and restores focus without scrolling the page", () => {
+    vi.useFakeTimers();
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    render(<Example />);
+
+    const trigger = screen.getByRole("button", { name: "Open" });
+    trigger.focus();
+    focus.mockClear();
+
+    open();
+
+    expect(screen.getByRole("dialog")).toHaveFocus();
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+
+    focus.mockClear();
+
+    fireEvent.keyDown(screen.getByRole("dialog"), {
+      key: "Escape",
+    });
+
+    closeWithTimers();
+
+    expect(trigger).toHaveFocus();
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    focus.mockRestore();
   });
 
   it("applies the size axis and the panel class", () => {

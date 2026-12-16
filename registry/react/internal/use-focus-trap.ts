@@ -46,7 +46,7 @@ export function useFocusTrap({
         ? container
         : getFocusable(container)[0] ?? container;
 
-    target.focus();
+    target.focus({ preventScroll: true });
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== "Tab") return;
@@ -103,7 +103,7 @@ export function useFocusTrap({
         trigger?.isConnected ? trigger : previous;
 
       if (restore?.isConnected) {
-        restore.focus();
+        restore.focus({ preventScroll: true });
       }
     };
   }, [active, containerRef, returnFocusRef, initialFocus]);

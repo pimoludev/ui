@@ -18,6 +18,8 @@ export const metadata = {
 
 - `--pimolu-primary-text` and `--pimolu-link` provide a text-safe primary accent; `--pimolu-primary` remains the solid fill. FileUpload and Dropzone accept `name` and `form` for native forms and Next.js Server Actions.
 
+- Focus traps and modal surfaces preserve the page scroll position: initial focus and restoration use `preventScroll`, the scroll lock covers both the root element and the body, and drawer-mode Navbar no longer exposes `data-open` on the header. Drawer roots clip focus scrolling, frosted backdrop blur is scoped to the glass preset through `--pimolu-surface-backdrop-filter`, and fullscreen NavbarMenu panels animate with transform only.
+
 </ReleaseSection>
 
 <ReleaseSection id="before-release" label="Still in progress" title="Before a stable release">

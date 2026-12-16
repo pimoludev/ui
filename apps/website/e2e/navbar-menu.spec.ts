@@ -31,6 +31,7 @@ for (const [side, label] of [
     expect(await panel.evaluate((node) => getComputedStyle(node).animationName)).not.toBe("none");
     expect(await panel.evaluate((node) => node.contains(document.activeElement))).toBe(true);
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe("hidden");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
     await expect(toggle).toBeFocused();
@@ -51,8 +52,40 @@ for (const [side, label] of [
     await expect(panel).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe("hidden");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe("hidden");
   });
 }
+
+test("NavbarMenu: fullscreen panels animate transform only and opaque presets skip backdrop blur", async ({ page }) => {
+  await ready(page, "&preset=default");
+  await page.getByText("Full screen", { exact: true }).click();
+  const toggle = page.locator(".example-ready .pimolu-navbar__toggle");
+  await toggle.click();
+  const panel = page.getByRole("dialog", { name: "Your workspace" });
+  await expect(panel).toBeVisible();
+  expect(await panel.evaluate((node) => getComputedStyle(node).animationName)).toBe("pimolu-navbar-fullscreen-in");
+  expect(await panel.evaluate((node) => getComputedStyle(node).backdropFilter)).toBe("none");
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector(".pimolu-drawer")!).overflow)).toBe("clip");
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await toggle.click();
+  await expect(panel).toBeVisible();
+  expect(await panel.evaluate((node) => getComputedStyle(node).animationName)).toBe("none");
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+});
+
+test("NavbarMenu: glass preset opts into the surface backdrop filter", async ({ page }) => {
+  await ready(page, "&preset=glass");
+  await page.locator(".example-ready .pimolu-navbar__toggle").click();
+  const panel = page.getByRole("dialog", { name: "Your workspace" });
+  await expect(panel).toBeVisible();
+  expect(await panel.evaluate((node) => getComputedStyle(node).backdropFilter)).toBe("blur(18px)");
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+});
 
 test("NavbarMenu: enlarging the container restores inline navigation and focus", async ({ page }) => {
   await ready(page);
