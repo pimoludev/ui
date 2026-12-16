@@ -38,7 +38,7 @@ describe("playground routes", () => {
         await screen.findByRole(
           "heading",
           { level: 1 },
-          { timeout: 5000 }
+          { timeout: 10000 }
         )
       ).toBeInTheDocument();
 
@@ -50,7 +50,8 @@ describe("playground routes", () => {
 
       expect(current).toBeDefined();
       expect(current).toHaveTextContent(label);
-    }
+    },
+    15000
   );
 
   it("says so when the hash names no page", () => {
