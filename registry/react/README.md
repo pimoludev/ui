@@ -155,6 +155,6 @@ All of these install the published npm packages, not a repository checkout:
 - [Starters and showcase](https://pimolu.com/showcase)
 - [Source and issues](https://github.com/pimoludev/ui)
 
-Pimolu UI is a beta. The React registry is implemented; native, Angular and web-component registries are future directions, not current packages. The full visual and assistive-technology audit remains open, so this release is a preview rather than a stable `1.0.0`.
+Pimolu UI is a beta. The React registry is implemented; native, Angular and web-component registries are future directions, not current packages. The human visual review is validated; the assistive-technology audit remains open, so this release is a preview rather than a stable `1.0.0`.
 
 MIT © Pimolu

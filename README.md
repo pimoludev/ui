@@ -203,7 +203,7 @@ Browse all five packages in the [Pimolu npm organization](https://www.npmjs.com/
 
 The [public website](https://pimolu.com) includes guides, 143 live component references, a searchable illustrated catalogue, MDX articles and releases, and a showcase of real projects. Its Next.js App Router source is in `apps/website`.
 
-This is still a beta. APIs and visual tokens may evolve; complex-component assistive-technology reviews and the full visual quality audit remain open. Automated browser checks do not establish complete accessibility conformance. See the [quality audit](docs/ai/QUALITY_AUDIT.md), [website accessibility audit](apps/website/ACCESSIBILITY_AUDIT.md) and [changelog](CHANGELOG.md) for coverage and limits.
+This is still a beta. APIs and visual tokens may evolve; the human visual review is validated, while complex-component assistive-technology reviews remain open. Automated browser checks do not establish complete accessibility conformance. See the [quality audit](docs/ai/QUALITY_AUDIT.md), [website accessibility audit](apps/website/ACCESSIBILITY_AUDIT.md) and [changelog](CHANGELOG.md) for coverage and limits.
 
 ## Design direction and next steps
 
@@ -211,7 +211,7 @@ Since **0.1.0-beta.8**, the published Default uses the **slate/indigo** palette:
 
 The **Identity Kit** is now available on the website at [pimolu.com/identity-kit](https://pimolu.com/identity-kit). It starts from a preset, then adjusts the brand colour, radius and density, previews real components and exports CSS variables and JSON. It is a website tool in the source workspace: it generates an override for your application and does not add a second theming API to the published packages.
 
-Playground Design Lab provides real marketing, validated local form and searchable dashboard compositions, with a frozen beta.6 specimen for comparison. The optional local `/design-preview` route is ignored by Git and is not required to build the website. Use `--pimolu-control-border` for essential field boundaries and `--pimolu-border` for decorative separators; `--pimolu-primary-soft` and `--pimolu-primary-soft-foreground` provide a subtle accent surface and its text colour. These roles are available in beta.8. Human design and assistive-technology reviews remain open before a stable release.
+Playground Design Lab provides real marketing, validated local form and searchable dashboard compositions, with a frozen beta.6 specimen for comparison. The optional local `/design-preview` route is ignored by Git and is not required to build the website. Use `--pimolu-control-border` for essential field boundaries and `--pimolu-border` for decorative separators; `--pimolu-primary-soft` and `--pimolu-primary-soft-foreground` provide a subtle accent surface and its text colour. These roles are available in beta.8. The human visual review is validated; assistive-technology reviews remain open before a stable release.
 
 See the [design specification](docs/ai/pimolu-design-spec-v0.1.md), [design direction](docs/ai/DESIGN_DIRECTION.md) and [platform roadmap](docs/ai/PLATFORM_ROADMAP.md). React, Next.js and Vite are the current focus; Blocks and Electron integration come next, with React Native/Expo, Angular and a standalone HTML/JavaScript layer remaining future work. Shared CSS bundles already exist; they are not a complete framework-independent interaction library.
 

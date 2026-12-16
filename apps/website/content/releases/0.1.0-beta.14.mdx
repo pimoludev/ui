@@ -5,7 +5,7 @@ export const metadata = {
   "date": "2026-12-16",
   "tag": "v0.1.0-beta.14",
   "summary": "Scroll-safe focus, mobile scroll locking, cleaner fullscreen menus and a theme-following Identity Kit.",
-  "notice": "This preview records the verified source state. All five packages are published on npm at 0.1.0-beta.14 with the latest and beta tags. Pimolu UI remains a beta release. The human design and assistive-technology reviews stay open."
+  "notice": "This preview records the verified source state. All five packages are published on npm at 0.1.0-beta.14 with the latest and beta tags. Pimolu UI remains a beta release. The human visual review is validated with no visual issue reported; the assistive-technology review stays open."
 };
 
 <ReleaseSection id="highlights" label="At a glance" title="What matters in beta.14">
@@ -44,7 +44,7 @@ npm install @pimolu/react@beta @pimolu/web-styles@beta
 <ReleaseSection id="changed" label="Changed" title="Website and verification">
 
 - Quick Start starter links render as equal-height cards with a full-card link, an external arrow and a visible GitHub action; inherited list markers, second-item margins and hover shadow are removed. The handbook section is titled "Start from a working base".
-- `e2e/media.spec.ts` makes the VideoPlayer, AudioPlayer, PDFViewer, ImageCropper and QRCode browser checks repeatable. `docs/ai/QUALITY_AUDIT.md` records the preset matrix, accessibility runs and media coverage while keeping the remaining human reviews open.
+- `e2e/media.spec.ts` makes the VideoPlayer, AudioPlayer, PDFViewer, ImageCropper and QRCode browser checks repeatable. `docs/ai/QUALITY_AUDIT.md` records the preset matrix, accessibility runs and media coverage while keeping the remaining assistive-technology review open.
 - Component references for alert-dialog, dialog, drawer, focus-scope, lightbox, modal, navbar and tour display the Updated badge for this cycle.
 
 </ReleaseSection>
@@ -71,7 +71,7 @@ npm install @pimolu/react@beta @pimolu/web-styles@beta
 - This is a beta: component APIs and visual tokens may still change before 0.1.0 stable.
 - On older iOS versions, `overflow: hidden` can leave residual background inertia; a `position: fixed` body lock would be required there and is not applied by default.
 - Carousel navigation is measured and rendered on the client after mount; the server HTML does not contain arrows or dots.
-- The human design review and the assistive-technology review remain open. Automated checks are not a screen-reader or WCAG certification.
+- The human visual review is validated with no visual issue reported; the assistive-technology review remains open. Automated checks are not a screen-reader or WCAG certification.
 - The production website is deployed from main at https://pimolu.com; no separate preview deployment is configured.
 - React Native, Angular, direct CDN adapters and a Pimolu MCP server remain future directions.
 

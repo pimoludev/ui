@@ -120,6 +120,6 @@ Each family has its own exported subpath, from `accordion.css` to `watermark.css
 - [Customization contract](https://github.com/pimoludev/ui/blob/main/docs/CUSTOMIZATION.md)
 - [Source and issues](https://github.com/pimoludev/ui)
 
-Pimolu UI is a beta. The React registry is implemented; native, Angular and web-component registries are future directions. The full visual and assistive-technology audit remains open.
+Pimolu UI is a beta. The React registry is implemented; native, Angular and web-component registries are future directions. The human visual review is validated; the assistive-technology audit remains open.
 
 MIT © Pimolu

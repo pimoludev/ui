@@ -120,6 +120,6 @@ Chaque famille possède son sous-chemin, de `accordion.css` à `watermark.css`. 
 - [Contrat de personnalisation](https://github.com/pimoludev/ui/blob/main/docs/CUSTOMIZATION.md)
 - [Source et issues](https://github.com/pimoludev/ui)
 
-Pimolu UI est en bêta. Le registre React est implémenté ; les registres native, Angular et web components sont des directions futures. La revue visuelle et d'assistance technique complète reste ouverte.
+Pimolu UI est en bêta. Le registre React est implémenté ; les registres native, Angular et web components sont des directions futures. La revue visuelle humaine est validée ; la revue avec technologies d'assistance reste ouverte.
 
 MIT © Pimolu

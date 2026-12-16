@@ -6,9 +6,10 @@ date nor a feature that is already delivered. The general platform sequence
 in [PLATFORM_ROADMAP.md](PLATFORM_ROADMAP.md).
 
 1. **Stabilise what exists.** Track the verified work and the remaining
-   page-by-page review in [QUALITY_AUDIT.md](QUALITY_AUDIT.md). Check the 139
-   Playground pages in light/dark and the seven presets, then complete the
-   complex-component accessibility cases, forced colors, reduced motion and RTL.
+   assistive-technology review in [QUALITY_AUDIT.md](QUALITY_AUDIT.md). The
+   human visual review of the 139 Playground pages in light/dark and the seven
+   presets is validated; complete the complex-component accessibility cases,
+   forced colors, reduced motion and RTL.
 2. **Fix the design system contracts.** Document the public tokens, check
    contrast and states, establish visual references for Default and the other
    presets, then reduce the remaining isolated CSS values. The identity grammar,

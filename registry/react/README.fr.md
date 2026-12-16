@@ -122,6 +122,6 @@ Chaque famille expose des clés de parties stables. Les composants composés hé
 - [Guide des thèmes](https://pimolu.com/docs/theming)
 - [Source et issues](https://github.com/pimoludev/ui)
 
-Pimolu UI est en bêta. Le registre React est implémenté ; les registres native, Angular et web components sont des directions futures, pas des packages actuels. La revue visuelle et d'assistance technique complète reste ouverte : cette version est une prévisualisation, pas une stable `1.0.0`.
+Pimolu UI est en bêta. Le registre React est implémenté ; les registres native, Angular et web components sont des directions futures, pas des packages actuels. La revue visuelle humaine est validée ; la revue avec technologies d'assistance reste ouverte : cette version est une prévisualisation, pas une stable `1.0.0`.
 
 MIT © Pimolu

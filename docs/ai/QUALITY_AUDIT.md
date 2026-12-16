@@ -1,8 +1,9 @@
 # Quality audit in progress
 
 This is an evidence log for stabilising the existing Playground and React
-components before adding more families. It does not mark the visual or
-accessibility review as complete.
+components before adding more families. The human visual review is validated
+with no visual issue reported; the assistive-technology review remains in
+progress.
 
 ## Playground and visual coverage
 
@@ -27,11 +28,12 @@ accessibility review as complete.
   checks page-level overflow, hydration errors and runtime exceptions only;
   per-component overflow, contrast, spacing, motion and keyboard behavior
   remain manual.
-- The DashboardLayout collapsed sidebar was inspected at desktop and mobile
-  widths. A contact sheet covers its seven presets in light/dark. The rail now
-  keeps navigable shortcuts visible at desktop width; mobile uses an opening
-  bar. The other 112 pages still need a detailed human visual review in each
-  mode; the automated matrix below does not replace that review.
+- The human visual review of the 139 Playground pages across seven presets and
+  both modes is validated with no visual issue reported. The DashboardLayout
+  collapsed sidebar was inspected at desktop and mobile widths and a contact
+  sheet covers its seven presets in light/dark; the rail keeps navigable
+  shortcuts visible at desktop width and mobile uses an opening bar. The
+  automated matrix below complements that review.
 - The Playground loads its pages lazily. The largest minified JavaScript chunk
   is **777.7 kB (215.4 kB gzip, 171.7 kB brotli)**; the largest lazy page chunk
   is 28.1 kB. It contains React DOM, PimoluProvider and class tokens from the
@@ -82,8 +84,8 @@ and contrast judgment.
 
 ## Next work, in order
 
-1. Review the remaining pages visually, page by page, in seven presets and both
-   modes; add targeted RTL, forced-colors and reduced-motion interaction checks.
+1. Keep the validated visual review current as pages change, adding targeted
+   RTL, forced-colors and reduced-motion interaction checks.
 2. Complete the seven focused assistive-technology and contrast reviews above;
    automated keyboard, RTL and focus coverage is in place.
 3. Keep the media/canvas suite green and validate the same paths on real
