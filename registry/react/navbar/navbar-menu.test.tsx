@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { PimoluNavbarMenuProps } from "./navbar.types";
+import type { PimoluNavbarMenuProps, PimoluNavbarProps } from "./navbar.types";
 import { Navbar, NavbarActions, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarToggle } from "./navbar";
 
 let width: number;
@@ -175,5 +175,42 @@ describe("NavbarMenu", () => {
     const overlay = document.querySelector(".custom-scrim")!;
     fireEvent.pointerDown(overlay);
     expect(change).toHaveBeenLastCalledWith(false);
+  });
+});
+
+describe("Navbar collapseAt", () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  function renderAt(barWidth: number, collapseAt?: PimoluNavbarProps["collapseAt"]) {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      () => ({ x: 0, y: 0, top: 0, left: 0, right: barWidth, bottom: 64, width: barWidth, height: 64, toJSON: () => ({}) })
+    );
+    render(
+      <Navbar collapsible collapseAt={collapseAt}>
+        <NavbarBrand href="#home">Atlas</NavbarBrand>
+        <NavbarToggle />
+        <NavbarMenu><NavbarContent><NavbarItem href="#team">Team</NavbarItem></NavbarContent></NavbarMenu>
+      </Navbar>
+    );
+    return screen.getByRole("button", { name: "Open menu" }).hasAttribute("aria-haspopup");
+  }
+
+  it.each([
+    [undefined, 700, true], [undefined, 701, false],
+    ["md", 700, true], ["md", 701, false],
+    ["lg", 960, true], ["lg", 961, false],
+    ["xl", 1200, true], ["xl", 1201, false],
+  ] as const)("with %s, a %ipx bar uses the modal menu: %s", (step, barWidth, modal) => {
+    expect(renderAt(barWidth, step)).toBe(modal);
+    expect(screen.getByRole("banner")).toHaveAttribute("data-collapse-at", step ?? "md");
+  });
+
+  it("marks only collapsible navbars", () => {
+    render(<Navbar collapseAt="lg"><NavbarBrand href="/">Atlas</NavbarBrand></Navbar>);
+
+    expect(screen.getByRole("banner")).not.toHaveAttribute("data-collapse-at");
   });
 });

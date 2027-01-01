@@ -3,6 +3,9 @@ export { Button } from "./button/button";
 export type { PimoluClassNames, PimoluComponentParts } from "./customization/customization.types";
 export type { ButtonProps } from "./button/button";
 
+export { ButtonLink } from "./button/button-link";
+export type { PimoluButtonLinkProps } from "./button/button-link";
+
 export { buttonVariantMap } from "./button/button.variants";
 export type {
   ButtonVariant,
@@ -25,6 +28,10 @@ export type {
   PimoluDensity,
 } from "./provider/pimolu-provider";
 
+export type {
+  PimoluLinkComponent,
+  PimoluLinkComponentProps,
+} from "./internal/link-component";
 
 /* Input */
 export { Input } from "./input/input";
@@ -547,6 +554,7 @@ export {
 
 export type {
   PimoluNavbarProps,
+  PimoluNavbarCollapseAt,
   PimoluNavbarBrandProps,
   PimoluNavbarToggleProps,
   PimoluNavbarMenuProps,

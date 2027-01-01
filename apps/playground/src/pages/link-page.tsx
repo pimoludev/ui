@@ -1,4 +1,5 @@
 import { CustomizationExample } from "./link-customization-demo";
+import { LinkComponentDemo } from "./link-component-demo";
 import {
   Card,
   CardContent,
@@ -82,6 +83,13 @@ export function LinkPage() {
             Disabled link
           </Link>
         </div>
+      </Section>
+
+      <Section
+        title="Router links"
+        hint="linkComponent on PimoluProvider sends internal URLs through your router, here a small stand-in. External URLs, hashes, downloads and new tabs stay native."
+      >
+        <LinkComponentDemo />
       </Section>
 
       <Section

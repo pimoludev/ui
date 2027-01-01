@@ -24,6 +24,15 @@
 }
 
 
+/* ButtonLink: an anchor lacks the native button defaults. */
+
+.pimolu-button--anchor {
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+}
+
+
 /* Full Width */
 
 .pimolu-button--full-width {
@@ -319,6 +328,16 @@
   opacity: 1;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+/* Same look as a disabled button. Without pointer events, no hover tone. */
+
+.pimolu-button--anchor[aria-disabled="true"] {
+  background: var(--pimolu-muted);
+  color: var(--pimolu-muted-foreground);
+  border-color: transparent;
+  box-shadow: none;
+  pointer-events: none;
 }
 
 

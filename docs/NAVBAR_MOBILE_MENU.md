@@ -26,8 +26,13 @@ import {
 Use **one NavbarMenu** per Navbar, with the brand and toggle outside it. Group
 both navigation and trailing actions inside the menu. `collapsible` is required
 for the modal presentation. Desktop layout remains inline. The breakpoint is the
-navbar's **content width** (700px), matching its CSS container query, so a narrow
-navbar inside a desktop application can also offer this menu.
+navbar's **content width**, matching its CSS container query, so a narrow navbar
+inside a desktop application can also offer this menu.
+
+`collapseAt` on `Navbar` chooses that width: `md` (700px, the default), `lg`
+(960px) or `xl` (1200px). Use a wider step when the brand, links and actions need
+more room, for example on a portrait tablet. It requires
+0.1.0-beta.15 or later; earlier versions always collapse at 700px.
 
 | Prop | Default | Behavior |
 | --- | --- | --- |

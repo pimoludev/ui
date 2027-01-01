@@ -11,6 +11,9 @@ import type {
   ReactNode,
 } from "react";
 
+/** Content width at which a collapsible navbar collapses: 700, 960 or 1200 pixels. */
+export type PimoluNavbarCollapseAt = "md" | "lg" | "xl";
+
 export interface PimoluNavbarProps
   extends HTMLAttributes<HTMLElement> {
   /** Additive classes for stable named parts, including composed descendants. */
@@ -33,6 +36,13 @@ export interface PimoluNavbarProps
 
   /** Collapse links and actions behind NavbarToggle in narrow containers. */
   collapsible?: boolean;
+
+  /**
+   * Content width of the bar at which a collapsible navbar collapses:
+   * "md" (700px, the default), "lg" (960px) or "xl" (1200px). Choose a wider
+   * step when the brand, links and actions need more room than 700px.
+   */
+  collapseAt?: PimoluNavbarCollapseAt;
 
   /** Controlled mobile menu state. */
   open?: boolean;

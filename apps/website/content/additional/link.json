@@ -4,5 +4,11 @@
     "title": "Named-part customization",
     "description": "Use typed named-part hooks on this real composition. Dashed boundaries illustrate the customized root; built-in focus states remain.",
     "append": true
+  },
+  {
+    "file": "link-router.tsx",
+    "title": "Links through your router",
+    "description": "Set linkComponent once on PimoluProvider. Internal URLs use your router; the browser keeps everything else. Requires 0.1.0-beta.15 or later.",
+    "append": true
   }
 ]

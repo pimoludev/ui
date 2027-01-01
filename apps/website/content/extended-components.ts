@@ -1571,7 +1571,8 @@ export const extendedComponents = [
     },
     "description": "Navigation links with consistent tone and emphasis.",
     "usage": [
-      "Use Link for a destination and Button for a command; preserve href and normal browser link behavior."
+      "Use Link for a destination and Button for a command; preserve href and normal browser link behavior.",
+      "Set linkComponent on PimoluProvider to send internal URLs through your router, such as next/link. External URLs, hashes, downloads and new tabs stay native. This option requires 0.1.0-beta.15 or later."
     ],
     "accessibility": [
       "Write meaningful link text and explain external destinations when needed without relying on an icon alone."

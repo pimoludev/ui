@@ -7,6 +7,7 @@ import {
   buttonVariants,
 } from "../demo-data";
 import { PageHeader, Section } from "../section";
+import { ButtonLinkDemo, ButtonLinkExample } from "./button-link-demo";
 
 function CustomizedParts() {
   return (
@@ -129,6 +130,12 @@ export function ButtonPage() {
           <Button loading loadingIndicator={<span>⌛</span>}>Custom content</Button>
           <Button loading loadingIndicator={null}>Text only</Button>
         </div>
+      </Section>
+      <Section title="ButtonLink" hint="A real anchor with the Button axes, for navigation. Every variant, appearance and size, then icons, external, disabled and full width. Each size sits next to its Button.">
+        <ButtonLinkDemo />
+      </Section>
+      <Section title="Example: plan call to action" hint="Both choices open a page, so both are links.">
+        <ButtonLinkExample />
       </Section>
       <Section
         title="Example: project actions"

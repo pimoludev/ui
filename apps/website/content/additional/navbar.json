@@ -10,5 +10,11 @@
     "title": "Directional mobile menu",
     "description": "Choose four opening edges, full screen and optional animation. Links and actions stay together.",
     "append": true
+  },
+  {
+    "file": "navbar-collapse.tsx",
+    "title": "Choose the collapse width",
+    "description": "Pick a wider collapseAt step when the brand, links and actions no longer fit at 700px. Requires 0.1.0-beta.15 or later.",
+    "append": true
   }
 ]

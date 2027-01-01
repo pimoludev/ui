@@ -25,5 +25,11 @@
     "title": "Icon-only actions",
     "description": "Pass the visible icon through startIcon or endIcon and keep an aria-label. children are visually hidden in icon-only mode.",
     "append": true
+  },
+  {
+    "file": "button-link.tsx",
+    "title": "Links that look like buttons",
+    "description": "Use ButtonLink when the control opens a page. It renders a real anchor with the Button variants. Requires 0.1.0-beta.15 or later.",
+    "append": true
   }
 ]

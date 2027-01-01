@@ -1,6 +1,10 @@
 "use client";
 import { usePartClasses } from "../internal/use-part-classes";
 import { mergeClasses } from "../internal/merge-classes";
+import {
+  useLinkElement,
+  type PimoluLinkComponentProps,
+} from "../internal/link-component";
 
 
 import {
@@ -273,9 +277,12 @@ export function ToolbarLink({ classNames,
   const disabled =
     toolbar.disabled || ariaDisabled === "true";
 
+  const Element = useLinkElement(props);
+
   return scopeParts((
-    <a
+    <Element
       {...props}
+      href={props.href as PimoluLinkComponentProps["href"]}
       data-pimolu-toolbar-item=""
       tabIndex={disabled ? -1 : tabIndex ?? -1}
       aria-disabled={disabled || undefined}
@@ -294,7 +301,7 @@ export function ToolbarLink({ classNames,
       }}
     >
       {children}
-    </a>
+    </Element>
   ));
 }
 

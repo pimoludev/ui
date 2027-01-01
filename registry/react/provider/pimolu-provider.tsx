@@ -3,6 +3,10 @@
 import type { PimoluClassNames } from "../customization/customization.types";
 import { usePartClasses } from "../internal/use-part-classes";
 import { mergeClasses } from "../internal/merge-classes";
+import {
+  LinkComponentContext,
+  type PimoluLinkComponent,
+} from "../internal/link-component";
 
 
 import {
@@ -205,6 +209,13 @@ export interface PimoluProviderProps {
   ) => void;
   onBrandColorChange?: (color: string | undefined) => void;
 
+  /**
+   * Router link used by every Pimolu link with an internal URL, such as
+   * `next/link`. External URLs, hashes, downloads and new tabs keep a native
+   * anchor. Nested providers inherit it; "a" restores native anchors.
+   */
+  linkComponent?: PimoluLinkComponent;
+
   persist?: boolean;
   storageKey?: string;
 
@@ -234,6 +245,8 @@ export function PimoluProvider({ classNames,
   onDensityChange,
   onBrandColorChange,
 
+  linkComponent,
+
   persist = false,
   storageKey = DEFAULT_STORAGE_KEY,
 
@@ -242,6 +255,7 @@ export function PimoluProvider({ classNames,
   const [partClasses, scopeParts] = usePartClasses("provider", classNames, true);
 
   const parent = useContext(PimoluContext);
+  const parentLinkComponent = useContext(LinkComponentContext);
 
   const [localTheme, setLocalTheme] =
     useState<PimoluThemeMode | undefined>(defaultTheme);
@@ -509,7 +523,11 @@ export function PimoluProvider({ classNames,
         style={brandStyle}
         className={mergeClasses(className, partClasses.root)}
       >
-        {children}
+        <LinkComponentContext.Provider
+          value={linkComponent ?? parentLinkComponent}
+        >
+          {children}
+        </LinkComponentContext.Provider>
       </div>
     </PimoluContext.Provider>
   ));

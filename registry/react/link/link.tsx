@@ -1,6 +1,10 @@
 "use client";
 import { usePartClasses } from "../internal/use-part-classes";
 import { mergeClasses } from "../internal/merge-classes";
+import {
+  useLinkElement,
+  type PimoluLinkComponentProps,
+} from "../internal/link-component";
 
 
 import {
@@ -36,6 +40,14 @@ export const Link = forwardRef<
 ) {
   const [partClasses, scopeParts] = usePartClasses("link", classNames, true);
 
+  const resolvedHref = disabled ? undefined : href;
+  const resolvedTarget = external ? target ?? "_blank" : target;
+  const Element = useLinkElement({
+    href: resolvedHref,
+    target: resolvedTarget,
+    download: props.download,
+  });
+
   function handleClick(
     event: MouseEvent<HTMLAnchorElement>
   ) {
@@ -48,12 +60,12 @@ export const Link = forwardRef<
   }
 
   return scopeParts((
-    <a
+    <Element
       {...props}
       ref={ref}
-      href={disabled ? undefined : href}
+      href={resolvedHref as PimoluLinkComponentProps["href"]}
       role={disabled ? "link" : undefined}
-      target={external ? target ?? "_blank" : target}
+      target={resolvedTarget}
       rel={
         external ? rel ?? "noopener noreferrer" : rel
       }
@@ -75,6 +87,6 @@ export const Link = forwardRef<
           ↗
         </span>
       )}
-    </a>
+    </Element>
   ));
 });

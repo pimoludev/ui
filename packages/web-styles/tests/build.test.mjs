@@ -1821,6 +1821,38 @@ test("drawer clips focus scrolling, skips opaque backdrop blur and animates full
   assert.doesNotMatch(navbar, /@keyframes pimolu-navbar-fullscreen-in\s*\{[^}]*opacity/s);
 });
 
+test("navbar collapse steps repeat the same rules at wider widths", async () => {
+  const source = (
+    await readFile(new URL("../src/navbar.css", import.meta.url), "utf8")
+  ).replaceAll("\r\n", "\n");
+  const step = (size, width) => {
+    const start = source.indexOf(
+      `@container pimolu-navbar (max-width: ${width}px) {`
+    );
+    assert.notEqual(start, -1, `missing ${size} step`);
+    return source
+      .slice(start, source.indexOf("\n}\n", start))
+      .replaceAll(`${width}px`, "WIDTH")
+      .replaceAll(`data-collapse-at="${size}"`, "STEP");
+  };
+
+  assert.equal(step("lg", 960), step("xl", 1200));
+  assert.match(step("lg", 960), /\[STEP\] \.pimolu-navbar__toggle/);
+});
+
+test("anchor buttons reset link defaults without losing the link appearance", async () => {
+  const button = await load("button.css");
+
+  assert.match(
+    button,
+    /\.pimolu-button--anchor\s*\{[^}]*box-sizing:\s*border-box;[^}]*text-decoration:\s*none/s
+  );
+  assert.ok(
+    button.indexOf(".pimolu-button--anchor") <
+      button.indexOf(".pimolu-button--link {")
+  );
+});
+
 test("layered bundle fixes the order and separates tokens from components", async () => {
   const css = await load("layered.css");
 

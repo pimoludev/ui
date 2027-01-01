@@ -1,5 +1,6 @@
 import { CustomizationExample } from "./navbar-customization-demo";
 import { NavbarMenuDemo } from "./navbar-menu-demo";
+import { NavbarCollapseDemo } from "./navbar-collapse-demo";
 import {
   navbarVariantMap,
   Button,
@@ -166,6 +167,13 @@ export function NavbarPage() {
       </Section>
 
       <Section
+        title="Collapse width"
+        hint="collapseAt chooses the content width where a collapsible bar folds: md 700px, lg 960px or xl 1200px. Use a wider step when the brand, links and actions need more room."
+      >
+        <NavbarCollapseDemo />
+      </Section>
+
+      <Section
         title="Item position"
         hint="itemsPosition moves the navigation cluster while the brand stays at the start and the actions stay at the end. Defaults to left."
       >
@@ -233,7 +241,7 @@ export function NavbarPage() {
         </Card>
       </Section>
     <Section title="Named-part customization" hint="This example supplies classNames on the real component. Named parts keep their built-in states and can be overridden without internal selectors."><CustomizationExample /></Section>
-    <Section title="Directional mobile menu" hint="NavbarMenu groups navigation and actions into a modal panel when the navbar's content width is at most 700px. Choose an opening edge, size, full screen and animation. The same children stay inline in wider bars."><NavbarMenuDemo /></Section>
+    <Section title="Directional mobile menu" hint="NavbarMenu groups navigation and actions into a modal panel when the navbar reaches its collapseAt width, 700px by default. Choose an opening edge, size, full screen and animation. The same children stay inline in wider bars."><NavbarMenuDemo /></Section>
 </>
   );
 }

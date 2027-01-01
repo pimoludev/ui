@@ -1,6 +1,10 @@
 "use client";
 import { usePartClasses } from "../internal/use-part-classes";
 import { mergeClasses } from "../internal/merge-classes";
+import {
+  useLinkElement,
+  type PimoluLinkComponentProps,
+} from "../internal/link-component";
 
 
 import { navbarVariants } from "./navbar.variants";
@@ -19,6 +23,7 @@ import {
 import type {
   PimoluNavbarActionsProps,
   PimoluNavbarBrandProps,
+  PimoluNavbarCollapseAt,
   PimoluNavbarContentProps,
   PimoluNavbarItemProps,
   PimoluNavbarMenuProps,
@@ -48,6 +53,13 @@ interface NavbarContextValue {
   overlay: boolean;
   setHasMenu: (present: boolean) => void;
 }
+
+/** Content widths in pixels. Keep in sync with the container queries in navbar.css. */
+const collapseWidths: Record<PimoluNavbarCollapseAt, number> = {
+  md: 700,
+  lg: 960,
+  xl: 1200,
+};
 
 const NavbarContext = createContext<NavbarContextValue | null>(null);
 
@@ -79,6 +91,7 @@ export function Navbar({ classNames,
   bordered = true,
   itemsPosition = "left",
   collapsible = false,
+  collapseAt = "md",
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
@@ -107,7 +120,7 @@ export function Navbar({ classNames,
       const width = node.getBoundingClientRect().width
         - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0)
         - (parseFloat(style.borderLeftWidth) || 0) - (parseFloat(style.borderRightWidth) || 0);
-      setNarrow(width <= 700);
+      setNarrow(width <= collapseWidths[collapseAt]);
     };
     measure();
     if (typeof ResizeObserver === "undefined") {
@@ -117,7 +130,7 @@ export function Navbar({ classNames,
     const observer = new ResizeObserver(measure);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hasMenu]);
+  }, [hasMenu, collapseAt]);
 
   const setOpen = useCallback(
     (next: boolean) => {
@@ -182,6 +195,7 @@ export function Navbar({ classNames,
         data-bordered={bordered || undefined}
         data-items-position={itemsPosition}
         data-collapsible={collapsible || undefined}
+        data-collapse-at={collapsible ? collapseAt : undefined}
         data-open={collapsible && !overlay ? open : undefined}
         className={mergeClasses(navbarVariants({ appearance }, className), partClasses.root)}
       >
@@ -200,16 +214,19 @@ export function NavbarBrand({ classNames,
 }: PimoluNavbarBrandProps) {
   const [partClasses, scopeParts] = usePartClasses("navbar", classNames, false);
 
+  const Element = useLinkElement(props);
+
   return scopeParts((
-    <a
+    <Element
       {...props}
+      href={props.href as PimoluLinkComponentProps["href"]}
       className={mergeClasses(classes(
         "pimolu-navbar__brand",
         className
       ), partClasses.brand, classNames?.root)}
     >
       {children}
-    </a>
+    </Element>
   ));
 }
 
