@@ -1,0 +1,73 @@
+export const metadata = {
+  "slug": "0.1.0-beta.15",
+  "title": "0.1.0-beta.15",
+  "status": "Preview",
+  "date": "2027-01-01",
+  "tag": "v0.1.0-beta.15",
+  "summary": "Router navigation without page reloads, links that look like buttons and a configurable Navbar collapse width.",
+  "notice": "This preview records the verified source state. All five packages are published on npm at 0.1.0-beta.15 with the latest and beta tags. Pimolu UI remains a beta release. The assistive-technology review stays open."
+};
+
+<ReleaseSection id="highlights" label="At a glance" title="What matters in beta.15">
+
+- **Links can use your router.** Pass `next/link` or another router link to `linkComponent` on `PimoluProvider`, and internal Pimolu links navigate without reloading the page.
+- **Navigation can look like a button.** `ButtonLink` renders a real anchor with the Button variants, sizes and icons.
+- **You choose where the Navbar folds.** `collapseAt` accepts `md` (700px, the default), `lg` (960px) or `xl` (1200px) of content width.
+
+</ReleaseSection>
+
+<ReleaseSection id="packages" label="npm beta" title="Published packages">
+
+- Five library packages share the 0.1.0-beta.15 version: design-tokens, themes, core, react and web-styles.
+- All five are published on npm. The latest and beta dist-tags point to 0.1.0-beta.15.
+- Install the React surface with npm install @pimolu/react@beta @pimolu/web-styles@beta.
+- The tag v0.1.0-beta.15 marks the source state.
+
+```bash
+npm install @pimolu/react@beta @pimolu/web-styles@beta
+```
+
+</ReleaseSection>
+
+<ReleaseSection id="added" label="Added" title="Router links, ButtonLink and collapse steps">
+
+- `linkComponent` applies to Link, ButtonLink, Navbar, Sidebar, Breadcrumbs, NavigationMenu, Toolbar, PageHeader and Footer. External URLs, hashes, downloads and new tabs keep a native anchor.
+- Nested providers inherit `linkComponent`; `"a"` restores native anchors. `PimoluLinkComponent` and `PimoluLinkComponentProps` type a custom wrapper.
+- `ButtonLink` supports the Button variants, appearances, sizes, radius, icons, full width and icon-only mode, plus `external` and `disabled`. It has no loading state.
+- `collapseAt` applies the same step to the Navbar styles and to the `NavbarMenu` modal panel. A wider step keeps long brands and actions from being cut off on tablets.
+
+</ReleaseSection>
+
+<ReleaseSection id="fixed" label="Fixed" title="Complete theme package">
+
+- `@pimolu/themes` ships `radius.css` and `density.css`, so importing `@pimolu/themes/presets.css` from npm no longer fails. The `@pimolu/web-styles` bundles already included them.
+
+</ReleaseSection>
+
+<ReleaseSection id="evidence" label="Evidence" title="What was verified">
+
+- `pnpm verify` passes with 1,668 React tests, 14 theme tests, 41 CSS tests, typecheck, the theme audit and the playground build.
+- The website passes 54 documentation tests, lint and typecheck, and its production build completes.
+- The 688 Chromium browser checks pass against the production build. Firefox and WebKit were not run for this preview.
+- The five packages pass `release:pack-check`. Installed from their archives in a separate project, they import, typecheck with bundler module resolution and bundle, including `@pimolu/themes/presets.css`.
+
+</ReleaseSection>
+
+<ReleaseSection id="migration" label="Migration" title="Upgrading from beta.14">
+
+- No component, prop or hook was removed. Without `linkComponent`, links stay native anchors, and a collapsible Navbar still folds at 700px.
+- Update `@pimolu/react` and `@pimolu/web-styles` together: `ButtonLink` and `collapseAt` need the styles from the same version.
+- The component status baseline now matches beta.15, so no reference keeps an Updated badge from the previous cycle.
+
+</ReleaseSection>
+
+<ReleaseSection id="limits" label="Preview" title="Known limits">
+
+- This is a beta: component APIs and visual tokens may still change before 0.1.0 stable.
+- On older iOS versions, `overflow: hidden` can leave residual background inertia; a `position: fixed` body lock would be required there and is not applied by default.
+- Carousel navigation is measured and rendered on the client after mount; the server HTML does not contain arrows or dots.
+- The assistive-technology review remains open. Automated checks are not a screen-reader or WCAG certification.
+- The production website is deployed from main at https://pimolu.com; no separate preview deployment is configured.
+- React Native, Angular, direct CDN adapters and a Pimolu MCP server remain future directions.
+
+</ReleaseSection>

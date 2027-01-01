@@ -1,6 +1,6 @@
 {
   "name": "@pimolu/themes",
-  "version": "0.1.0-beta.14",
+  "version": "0.1.0-beta.15",
   "description": "Pimolu colour themes, style presets and visual token data.",
   "license": "MIT",
   "repository": {
@@ -44,6 +44,6 @@
 
   },
   "dependencies": {
-    "@pimolu/design-tokens": "0.1.0-beta.14"
+    "@pimolu/design-tokens": "0.1.0-beta.15"
   }
 }

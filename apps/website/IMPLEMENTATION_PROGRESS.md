@@ -1,5 +1,13 @@
 # Pimolu Website — État et vérifications
 
+## Release 0.1.0-beta.15 — 1er janvier 2027
+
+- Synchronisation de la racine, du site et des cinq packages sur 0.1.0-beta.15, dépendances internes et lockfile compris.
+- Changelog bilingue et release MDX beta.15 : `linkComponent`, `ButtonLink`, `collapseAt` et fichiers manquants de `@pimolu/themes`. La page Unreleased repart de beta.15 et le sitemap passe à 328 chemins.
+- Baseline des statuts avancée à beta.15, overrides `updated` supprimés et catalogue régénéré sans badge obsolète.
+- Validation : `pnpm verify` (1 668 tests React, 14 tests thèmes, 41 tests CSS), 54 tests de documentation, lint, typecheck, build de production du site, `release:pack-check`, installation des cinq archives dans un projet séparé et 688 contrôles Chromium. Firefox et WebKit n'ont pas été lancés.
+- Le tag v0.1.0-beta.15, la release GitHub et la publication npm restent à confirmer séparément.
+
 ## Release 0.1.0-beta.14 — 16 décembre 2026
 
 - Synchronisation de la racine, du site et des cinq packages sur 0.1.0-beta.14, dépendances internes et lockfile compris.

@@ -59,7 +59,7 @@ grammar and the Identity Kit direction live in
   root verify. Other examples and non-React registries are not implemented yet.
 - The five library packages (`@pimolu/design-tokens`, `@pimolu/themes`,
   `@pimolu/core`, `@pimolu/react`, `@pimolu/web-styles`) are published on npm
-  at `0.1.0-beta.14`; both `latest` and `beta` dist-tags point to it.
+  at `0.1.0-beta.15`; both `latest` and `beta` dist-tags point to it.
   `@pimolu/react` is a single ESM bundle with `"use client"` and declarations;
   `@pimolu/core` compiles to ESM. Install the beta with
   `pnpm add @pimolu/react@beta @pimolu/web-styles@beta`. The website stays
@@ -123,12 +123,21 @@ features present in the repository.
   `docs/NATIVE_MOTION_AUDIT.md` and the website progress for coverage and limits.
 
 - Navbar adds optional `NavbarMenu` (available in 0.1.0-beta.5): group NavbarContent and
-  NavbarActions inside it, leaving the brand/toggle outside. At content widths
-  <=700px in a collapsible Navbar it uses Drawer for a modal panel; otherwise
+  NavbarActions inside it, leaving the brand/toggle outside. At the collapseAt
+  content width of a collapsible Navbar it uses Drawer for a modal panel; otherwise
   it preserves inline composition. Props: side, size, fullScreen, animated,
   label/closeLabel, style/className and six menu named-part hooks. Existing
   navbars keep their inline mobile behavior. See `docs/NAVBAR_MOBILE_MENU.md`
   and the latest website implementation progress for verification and limits.
+  `collapseAt` (since 0.1.0-beta.15) selects 700px (`md`,
+  default), 960px (`lg`) or 1200px (`xl`). The widths live in both navbar.tsx
+  and navbar.css because container queries cannot read custom properties.
+
+- `linkComponent` on PimoluProvider (since 0.1.0-beta.15) sends
+  internal hrefs through a router link. New components that render navigation
+  anchors must use Link or `useLinkElement` from `internal/link-component.tsx`.
+  External URLs, hashes, downloads and new tabs stay native. `ButtonLink` is the
+  anchor counterpart of Button and belongs to the button family.
 
 - Button now accepts an optional `loadingIndicator` React node; FormSubmit
   inherits it. Omission preserves the ring, while null/false hides the visual
@@ -196,7 +205,7 @@ features present in the repository.
 - Kanban full columns no longer mark operable cards aria-disabled. Capacity checks remain on additions/moves.
 - Scheduler exposes one grid Tab entry, arrows including RTL, Home/End, Control+Home/End and F2/Escape.
   Returning from a cell action with Shift+Tab restores grid navigation. Timed events are separate controls.
-- Website references now provide **741 component example snippets and 745 copied snippets including guides**. Additional compositions are extracted
+- Website references now provide **744 component example snippets and 748 copied snippets including guides**. Additional compositions are extracted
   from Playground sections or authored in `apps/website/components/docs/additional/`, selected by
   `apps/website/content/additional/*.json`. Generator: `scripts/build-additional-examples.mjs` in that app.
   Generated files remain ignored. Source API accepts generated ids only; unknown previews return 404.
@@ -243,8 +252,8 @@ runs in an isolated preview document to prevent the outer tab styles from changi
 `ScrollOutline` controls TableOfContents for catalogue categories and article sections; article
 outlines are keyed by route. Application-layout CSS details are not shown to readers.
 `SiteAppearance` owns header preset selection and the light/dark icon toggle; device mode remains
-available in its popup. `/themes` redirects to `/docs/theming`. Search has 319 destinations and the sitemap 326 paths.
-The docs generator runs `scripts/simplify-example.mjs` on all 745 copied examples: variant maps are
+available in its popup. `/themes` redirects to `/docs/theming`. Search has 325 destinations and the sitemap 328 paths.
+The docs generator runs `scripts/simplify-example.mjs` on all 748 copied examples: variant maps are
 expanded at build time, Playground layout classes become Tailwind utilities and sibling sections
 receive a gap. Supplemental previews render the same generated modules. Tests compile every copied
 snippet as an independent TypeScript module. TabsDemo owns presentation controls; TabsExample is
@@ -259,7 +268,7 @@ DropdownMenu focuses the first enabled command from its actual portal mount call
 preventScroll, rather than an effect that can run before the portal exists.
 
 Website examples also run through `apps/website/scripts/format-example.mjs` (syntax-aware wrapping
-and TypeScript indentation). All 745 outputs must be stable, independently compilable and have no
+and TypeScript indentation). All 748 outputs must be stable, independently compilable and have no
 line over 140 characters. Preserve the exact values of strings and embedded assets when wrapping.
 A viewport-edge SplitButton demonstration is in its Playground page; the website browser regression
 checks menu visibility, disabled commands, initial focus, Escape and RTL.
@@ -278,11 +287,11 @@ Its larger palette-panel geometry is local website CSS, not a public Popover API
 anchors before the usual docs generator runs. `content/releases.ts` is only a typed
 adapter over the generated index; generated MDX modules remain Server Components with
 Pimolu component mappings. Fenced code uses the client CodeBlock for copy support.
-The repository preview is `0.1.0-beta.14` and is tagged `v0.1.0-beta.14`; the root
+The repository preview is `0.1.0-beta.15` and is tagged `v0.1.0-beta.15`; the root
 `CHANGELOG.md` is the release source of truth. All five library packages are published on npm
 at this version; the public website is deployed from main at https://pimolu.com. `/llms.txt` maps the actual guides, component references and articles; the AI
 guide states that a Pimolu MCP server is future work.
-The search index contains 316 generated entries plus four top-level destinations. Source files,
+The search index contains 321 generated entries plus four top-level destinations. Source files,
 validation scope and actual screenshots are recorded in the website's implementation progress.
 
 Quick start targets consumers of the published npm packages, with React 18/19,
@@ -313,7 +322,7 @@ live in `AGENTS.md` and `.agents/skills/`.
 ### Website demo navigation and compact appearance (2026-10-22)
 
 `readyExample` in `apps/website/components/docs/example-ready.tsx` provides the common website-only
-link boundary for all 745 examples. It cancels site/external navigation, including React portals,
+link boundary for all 748 examples. It cancels site/external navigation, including React portals,
 without stopping component event handlers; valid example-local fragments and genuine downloads
 remain functional. Keep this mechanism out of the generated copyable snippets and public library.
 The site header is sticky; section/sidebar/outline offsets account for its height. The appearance

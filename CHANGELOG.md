@@ -4,6 +4,25 @@ All notable changes to Pimolu UI. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.1.0-beta.15] — 2027-01-01
+
+Preview release. Tag: `v0.1.0-beta.15`. All five library packages are published on
+npm at this version with `latest` and `beta` dist-tags. The website builds 481
+pages, including 143 component references across 137 source families. Pimolu UI
+remains a beta release: the assistive-technology review stays open.
+
+- EN: `PimoluProvider` accepts `linkComponent`, such as `next/link`. Internal links in Link, ButtonLink, Navbar, Sidebar, Breadcrumbs, NavigationMenu, Toolbar, PageHeader and Footer then navigate through the router instead of reloading the page. External URLs, hashes, downloads and new tabs keep a native anchor, nested providers inherit the choice, and `"a"` restores native anchors. Without `linkComponent`, nothing changes.
+- FR : `PimoluProvider` accepte `linkComponent`, par exemple `next/link`. Les liens internes de Link, ButtonLink, Navbar, Sidebar, Breadcrumbs, NavigationMenu, Toolbar, PageHeader et Footer passent alors par le routeur au lieu de recharger la page. Les URL externes, ancres, téléchargements et nouveaux onglets gardent un lien natif, les providers imbriqués héritent du choix et `"a"` rétablit les liens natifs. Sans `linkComponent`, rien ne change.
+
+- EN: New `ButtonLink` renders a real anchor with the Button variants, sizes, icons, full width and icon-only mode, plus `external` and `disabled`.
+- FR : Nouveau `ButtonLink` : un vrai lien avec les variantes, tailles, icônes, pleine largeur et mode icône seule de Button, plus `external` et `disabled`.
+
+- EN: `Navbar` accepts `collapseAt`: `md` (700px of content width, the default), `lg` (960px) or `xl` (1200px). A wider step keeps long brands and actions from being cut off on tablets.
+- FR : `Navbar` accepte `collapseAt` : `md` (700px de largeur de contenu, par défaut), `lg` (960px) ou `xl` (1200px). Un palier plus large évite de couper les marques longues et les actions sur tablette.
+
+- EN: `@pimolu/themes` now ships `radius.css` and `density.css`. Importing `@pimolu/themes/presets.css` from the npm package no longer fails on these two missing files. `@pimolu/web-styles` already bundled them and was not affected.
+- FR : `@pimolu/themes` contient désormais `radius.css` et `density.css`. L'import de `@pimolu/themes/presets.css` depuis le paquet npm n'échoue plus sur ces deux fichiers absents. `@pimolu/web-styles` les intégrait déjà et n'était pas concerné.
+
 - EN: Documentation records the validated human visual review with no visual issue reported; the assistive-technology review and older-iOS hardware validation remain open.
 - FR : La documentation consigne la revue visuelle humaine validée sans problème visuel signalé ; la revue avec technologies d'assistance et la validation matérielle sur anciens iOS restent ouvertes.
 

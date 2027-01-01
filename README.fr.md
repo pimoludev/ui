@@ -66,9 +66,9 @@ npm install @pimolu/react@latest @pimolu/web-styles@latest
 pnpm add @pimolu/react@latest @pimolu/web-styles@latest
 ```
 
-La version actuelle est **0.1.0-beta.14**. Importez `@pimolu/web-styles/styles.css` une fois au point d'entrée et placez votre interface dans `PimoluProvider` (voir « L'utiliser » ci-dessous). Core, thèmes et tokens sont installés comme dépendances ; ajoutez-les directement seulement si vous importez leurs API. Les packages publiés contiennent les fichiers ESM compilés, les types et le CSS : aucun clonage, build Pimolu ou réglage Next.js `transpilePackages` n'est nécessaire. Tailwind CSS reste facultatif.
+La version actuelle est **0.1.0-beta.15**. Importez `@pimolu/web-styles/styles.css` une fois au point d'entrée et placez votre interface dans `PimoluProvider` (voir « L'utiliser » ci-dessous). Core, thèmes et tokens sont installés comme dépendances ; ajoutez-les directement seulement si vous importez leurs API. Les packages publiés contiennent les fichiers ESM compilés, les types et le CSS : aucun clonage, build Pimolu ou réglage Next.js `transpilePackages` n'est nécessaire. Tailwind CSS reste facultatif.
 
-`@latest` suit le canal de publication recommandé, qui contient actuellement une bêta. Pour une version précise, remplacez `@latest` par exemple par `@0.1.0-beta.14` et ajoutez `--save-exact`. Le [Quick start](https://pimolu.com/docs/quick-start#versions) fournit les exemples npm et pnpm. Conservez le lockfile de votre application dans Git.
+`@latest` suit le canal de publication recommandé, qui contient actuellement une bêta. Pour une version précise, remplacez `@latest` par exemple par `@0.1.0-beta.15` et ajoutez `--save-exact`. Le [Quick start](https://pimolu.com/docs/quick-start#versions) fournit les exemples npm et pnpm. Conservez le lockfile de votre application dans Git.
 
 Pour mettre à jour une installation existante vers la version recommandée :
 
@@ -148,6 +148,20 @@ export function App() {
 
 L'import CSS de l'exemple React est une alternative à `@import` dans la feuille globale ; choisissez un seul point d'intégration. Avec Next.js App Router, placez `@import` dans `app/globals.css`, importez ce fichier depuis le layout racine et placez `PimoluProvider` dans un Client Component. Consultez le [guide Next.js](https://pimolu.com/docs/nextjs).
 
+Pour naviguer sans recharger la page, passez le lien de votre routeur à `linkComponent` dans ce Client Component. Les liens internes de `Link`, `ButtonLink`, `Navbar`, `Sidebar`, `Breadcrumbs`, `NavigationMenu`, `Toolbar`, `PageHeader` et `Footer` l'utilisent alors. Cette option demande la 0.1.0-beta.15 ou une version plus récente.
+
+```tsx
+"use client";
+
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { PimoluProvider } from "@pimolu/react";
+
+export function Providers({ children }: { children: ReactNode }) {
+  return <PimoluProvider linkComponent={Link}>{children}</PimoluProvider>;
+}
+```
+
 Les tokens sont également disponibles en JSON et les données visuelles en JavaScript. Ces fondations préparent un futur rendu React Native ; Pimolu ne fournit pas encore de composants React Native. Le natif partagera les données de design avec son propre rendu, plutôt que les composants React DOM.
 
 Les guides d’intégration expliquent comment utiliser Pimolu UI avec Next.js. Cinq intégrations indépendantes installent les packages publiés et fonctionnent hors de ce monorepo : le [starter Next.js](https://github.com/pimoludev/nextjs-starter), le [starter React + Vite](https://github.com/pimoludev/react-vite-starter), le [starter dashboard](https://github.com/pimoludev/dashboard-starter), [Project Workspace](https://saas-landing.pimolu.com/) et [Pimolu Headset](https://pimolu-headset.pimolu.com/). Le [showcase](https://pimolu.com/showcase) présente aussi MECANES, un site d'agence construit avec Pimolu UI.
@@ -194,7 +208,7 @@ Un auditeur dédié, en lecture seule, protège spécifiquement le système de t
 
 ## État du projet
 
-Pimolu UI est en développement actif et a publié sa dernière prévisualisation publique, **`0.1.0-beta.14`**. La chaîne de tokens, deux thèmes de couleur, sept presets visuels et 137 familles de composants React sont présents, avec des tests et des pages de démonstration. Le registre React est la priorité actuelle ; les autres registres de plateforme ne sont pas encore implémentés. Les cinq packages de la bibliothèque sont disponibles sur npm en `0.1.0-beta.14`, avec les tags `latest` et `beta` :
+Pimolu UI est en développement actif et a publié sa dernière prévisualisation publique, **`0.1.0-beta.15`**. La chaîne de tokens, deux thèmes de couleur, sept presets visuels et 137 familles de composants React sont présents, avec des tests et des pages de démonstration. Le registre React est la priorité actuelle ; les autres registres de plateforme ne sont pas encore implémentés. Les cinq packages de la bibliothèque sont disponibles sur npm en `0.1.0-beta.15`, avec les tags `latest` et `beta` :
 
 ```bash
 pnpm add @pimolu/react@latest @pimolu/web-styles@latest

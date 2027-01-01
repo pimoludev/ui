@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-beta.14",
+  "version": "0.1.0-beta.15",
   "references": [
     "theme-builder",
     "button",
@@ -156,9 +156,10 @@
       ]
     },
     "button": {
-      "fingerprint": "a922a1dc0f638b61e16ad8ae82cd5b454c53cdf2e6ceec0a508361de1edb4a3f",
+      "fingerprint": "6e363dbe280bd14e59e428c4a949a58ac9c4164280b5d1666ebb1f0dd01a9dd6",
       "exports": [
         "Button",
+        "ButtonLink",
         "buttonVariantMap"
       ]
     },
@@ -190,7 +191,7 @@
       ]
     },
     "toolbar": {
-      "fingerprint": "dccb0cf781fb4651976e2585d779c9370c43b12534c1ea860b2fc32725c2aa04",
+      "fingerprint": "fd904fa3d7b42fc14c7ab8119f84afb3bf5c2afe4b74c6ebc3be081fc95b1865",
       "exports": [
         "Toolbar",
         "ToolbarGroup",
@@ -225,7 +226,7 @@
       ]
     },
     "link": {
-      "fingerprint": "129e9a81355583caf4951d7a09f0d6da5d870029d317024de2580b1273555765",
+      "fingerprint": "f0eb83725d0388e7c3c57c2916afe73b382cd865256ff5d4a842ad5981b45ac2",
       "exports": [
         "Link",
         "linkVariantMap"
@@ -492,7 +493,7 @@
       ]
     },
     "form-submit": {
-      "fingerprint": "0fb8dce29113fbdc910dbcab6ded6a4b2d640ac2b126f80573340f4363d9f3c0",
+      "fingerprint": "42f47a138a3c65bf510f1760dd3bc8c29421885c182a8974ea92e7b03dd0fc6c",
       "exports": [
         "FormSubmit"
       ]
@@ -846,7 +847,7 @@
       ]
     },
     "navbar": {
-      "fingerprint": "78ed926dee022eab885a58b2b75d8d48f53790e8b852b0a636171fc7978219a5",
+      "fingerprint": "eebe1acefb9603cd71d14f0f9d44493edb7caff1113f8b321d26ec8fb0e15b0b",
       "exports": [
         "Navbar",
         "NavbarBrand",
