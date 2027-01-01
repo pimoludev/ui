@@ -16,6 +16,8 @@
   "files": [
     "dist",
     "style-*.css",
+    "radius.css",
+    "density.css",
     "src/presets",
     "src/visual"
   ],
